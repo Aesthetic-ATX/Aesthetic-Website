@@ -1,8 +1,8 @@
 /**
  * The invitation image a visitor sends (2026-12-08, from the user's design "Modern Lime Christmas
  * Invitation.png"), redone in the brand on 2026-12-08: sheet stock, black ink, sky for the hand marks.
- * 1128x1394: a double rule frame, the friend's name and the greeting inside a sky brush loop, WHAT / WHEN /
- * WHERE with divider ticks, FROM with a sky ✕ and underline, the pine branch printed in black only
+ * 1128x1394: a double rule frame, the friend's name and the greeting, WHAT / WHEN /
+ * WHERE with divider ticks, FROM with a sky ✕ on an ink signing line, the pine branch printed in black only
  * (/images/invite-pine-ink-v1.png), and the domain. Only the words change per card.
  */
 export type CardInput = {
@@ -17,7 +17,7 @@ export type CardInput = {
 };
 
 export const CARD_W = 1128, CARD_H = 1394;
-/* Brand inks only (DESIGN.md): black, the sheet stock, and sky for the hand-drawn marks. */
+/* Brand inks only (DESIGN.md): black, the sheet stock, and sky for the hand-drawn ✕. */
 const INK = "#000000", SKY = "#66CCFF", PAPER = "#FEFCF9";
 const STAR = "M50 6 L57 43 L94 50 L57 57 L50 94 L43 57 L6 50 L43 43 Z";
 
@@ -55,21 +55,6 @@ function brush(x: C2, pts: [number, number][], width: number, seed = 1) {
   x.restore();
 }
 
-/** The loop round the greeting: a rounded, hand-drawn box (a superellipse) that holds the measured
- *  text with clear space on every side (exponent 8: straight-ish sides, round corners), drawn as one stroke that runs a little past where it began.
- *  An ellipse cannot hold two full-width lines without cutting them (user's note, 2026-12-08). */
-function loop(l: number, t: number, r: number, b: number) {
-  const cx = (l + r) / 2, cy = (t + b) / 2, rx = (r - l) / 2, ry = (b - t) / 2, e = 2 / 8;
-  const pts: [number, number][] = [];
-  const a0 = Math.PI * 0.6, a1 = a0 + Math.PI * 2.1, n = 200;
-  for (let i = 0; i <= n; i++) {
-    const a = a0 + (a1 - a0) * (i / n), drift = 1 + 0.025 * (i / n) - 0.012;   // the end lands just outside the start
-    const c = Math.cos(a), s = Math.sin(a);
-    pts.push([cx + Math.sign(c) * Math.abs(c) ** e * rx * drift, cy + Math.sign(s) * Math.abs(s) ** e * ry * drift]);
-  }
-  return pts;
-}
-
 export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
   k.width = CARD_W; k.height = CARD_H;
   const x = k.getContext("2d")!;
@@ -92,34 +77,20 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
   x.restore();
   x.fillStyle = INK; x.fillRect(L, 155, R - L - 0, 3);
 
-  // the friend's name, then the greeting in two lines, inside the loop
+  // the friend's name, then the greeting in two lines
   const [g1, ...rest] = c.greeting.split(/(?<=\.)\s+/);
   const g2 = rest.join(" ");
   const name = `${c.to},`;
   const ns = fit(x, name, 176, 96, R - L - 20, true);
   const ny = 332 - (176 - ns) * 0.35;
   const nameBottom = ny + x.measureText(name).actualBoundingBoxDescent;
-  const gs = fit(x, g1, 80, 52, R - 140 - 40, true);
-  const m1 = x.measureText(g1), m2 = g2 ? x.measureText(g2) : null;
-  const PAD = 20, STROKE = 10;                              // clear space between the words and the loop's inner edge
-  // At exponent 8 the curve crosses the diagonal at 2^(-1/8) = 0.917 of its half-size, so scaling the
-  // padded text box by 1/0.917 puts its corners exactly on the curve, never inside it.
-  const sk = 1 / 0.917;
-  const right = 138 + Math.max(m1.width, m2 ? m2.width : 0);
-  const asc = m1.actualBoundingBoxAscent, desc = (m2 ?? m1).actualBoundingBoxDescent, lead = gs * 1.1;
-  const halfH = (asc + (m2 ? lead : 0) + desc) / 2 + PAD;
-  // first line's baseline: where the design puts it, or lower if the name's descender would meet the loop
-  const g1y = Math.max(448, nameBottom + 10 + STROKE / 2 + halfH * sk - halfH + PAD + asc);
-  const g2y = g1y + lead;
-  const top = g1y - asc, bot = (m2 ? g2y : g1y) + desc;
-  const hx = (right - 138) / 2 + PAD, hy = halfH;
-  const cx = (138 + right) / 2, cy = (top + bot) / 2;
-  const lx = Math.max(52, cx - hx * sk), rx2 = Math.min(CARD_W - 52, cx + hx * sk);
-  brush(x, loop(lx, cy - hy * sk, rx2, cy + hy * sk), 10, 7);
+  const gs = fit(x, g1, 80, 52, R - 140 - 20, true);
+  // the greeting stands plain, below the name's descender (no loop: user, 2026-12-08)
+  const g1y = Math.max(442, nameBottom + 24 + x.measureText(g1).actualBoundingBoxAscent);
   x.fillStyle = INK;
   font(x, ns, true); x.fillText(name, L - 8, ny);
   font(x, gs, true); x.fillText(g1, 138, g1y);
-  if (g2) x.fillText(g2, 140, g2y);
+  if (g2) x.fillText(g2, 140, g1y + gs * 1.1);
 
   // what / when / where
   x.fillRect(82, 652, R - 82 + 2, 3);
@@ -151,12 +122,10 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
     const sc = Math.min(maxW / w, maxH / h);
     x.drawImage(s, l * d, t * d, w * d, h * d, sx, base + 12 - h * sc, w * sc, h * sc);
   }
-  // sky ✕ and the underline
-  brush(x, [[78, base + 30], [96, base + 8], [114, base - 14], [128, base - 30]], 9, 3);
-  brush(x, [[80, base - 24], [100, base - 2], [124, base + 26]], 9, 5);
-  const ul: [number, number][] = [];
-  for (let i = 0; i <= 40; i++) { const t = i / 40; ul.push([112 + t * 278, base + 50 - t * 20 - Math.sin(t * Math.PI) * 6]); }
-  brush(x, ul, 8, 9);
+  // sky ✕ on a plain ink signing line, like the card on the page
+  brush(x, [[84, base + 6], [98, base - 10], [112, base - 26], [122, base - 38]], 8, 3);
+  brush(x, [[86, base - 34], [102, base - 16], [120, base + 4]], 8, 5);
+  x.fillStyle = INK; x.fillRect(L - 4, base + 24, 432, 3);
 
   // domain
   x.fillStyle = INK; font(x, 27, false, 700); track(x, 8); x.textAlign = "right";

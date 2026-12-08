@@ -803,25 +803,27 @@ a.gw-day.gw-past{background:var(--c-past);}
 .qi-dl div:last-child{border-bottom:0;}
 .qi-dl dt{font-size:12px;font-weight:700;letter-spacing:.14em;padding-top:4px;}
 .qi-dl dd{margin:0;font-size:17px;font-weight:500;line-height:1.35;border-left:2px solid var(--ink);padding-left:16px;}   /* the divider tick */
-.qi-from{display:grid;gap:4px;margin-top:4px;position:relative;z-index:1;}
-.qi-from-h{display:flex;justify-content:space-between;align-items:center;min-height:32px;max-width:60%;}
+.qi-sign{container-type:inline-size;display:grid;gap:12px;margin-top:4px;}
+@container (min-width:440px){.qi-sign{grid-template-columns:minmax(0,1fr) 40%;align-items:end;}}
+.qi-from{display:grid;gap:4px;min-width:0;align-content:start;}
+.qi-from-h{display:flex;justify-content:space-between;align-items:center;min-height:32px;}
 .qi-from-h .lbl{margin:0;font-size:12px;}
-.qi-pad{position:relative;height:clamp(100px,20cqw,136px);border-bottom:2px solid var(--ink);}   /* a plain signing line */
+.qi-pad{position:relative;height:112px;border-bottom:2px solid var(--ink);}   /* a plain signing line */
 .qi-pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;}   /* only the pad keeps the finger; the page still scrolls around it */
-.qi-x{position:absolute;left:-4px;bottom:4px;width:28px;height:28px;pointer-events:none;}
+.qi-x{position:absolute;left:0;bottom:8px;width:24px;height:24px;pointer-events:none;}   /* the X sits on the line, the name goes after it */
 .qi-x path{fill:none;stroke:var(--sky);stroke-width:5px;stroke-linecap:round;vector-effect:non-scaling-stroke;}
-.qi-ph{position:absolute;left:40px;bottom:16px;font-size:15px;color:var(--muted-exp);pointer-events:none;}
+.qi-ph{position:absolute;left:36px;bottom:8px;font-size:15px;line-height:24px;color:var(--muted-exp);pointer-events:none;}
 .qi-pad.done .qi-ph{display:none;}
 /* the branch has its own row (it used to sit over the pad and covered the typed-name link on phones);
    on a wide card it rises beside the signature, clear of the pad's left half where people sign */
-.qi-pine{justify-self:end;width:min(46%,280px);height:auto;pointer-events:none;margin-top:-8px;}
-@container (min-width:860px){.qi-pine{margin-top:-96px;} .qi-pad{max-width:70%;}}
+.qi-pine{justify-self:end;width:min(60%,240px);height:auto;pointer-events:none;}
+@container (min-width:440px){.qi-pine{width:100%;max-width:260px;}}
 .qi-dom{margin:0;justify-self:end;font-size:12px;font-weight:700;letter-spacing:.24em;position:relative;z-index:1;}
 .qi-mini{background:none;border:0;padding:0;min-height:32px;justify-self:start;font:700 12px/1.2 'Jost','Futura',system-ui,sans-serif;
   letter-spacing:.14em;color:var(--violet);cursor:pointer;text-decoration:underline 1px;text-underline-offset:4px;}
 .qi-mini:hover{text-decoration-thickness:3px;}
 .qi-mini:focus-visible{outline:3px solid var(--violet);outline-offset:4px;}
-.qi-me{margin-top:8px;}
+.qi-me{grid-area:auto;margin-top:8px;}   /* not the ask slot: that opened a phantom column inside FROM and pushed the pad onto the branch */
 .qi-act{grid-area:act;display:grid;gap:12px;}
 .qi-btns{display:flex;flex-wrap:wrap;gap:8px;}
 .qi .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;}

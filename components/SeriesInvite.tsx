@@ -234,6 +234,8 @@ export function SeriesInvite({ today }: { today: string }) {
               <div><dt>WHEN</dt><dd>{when(wk)}</dd></div>
               <div><dt>WHERE</dt><dd>{WHERE}</dd></div>
             </dl>
+            {/* FROM and the branch side by side, as on the image; the branch drops below on a narrow card */}
+            <div className="qi-sign">
             <div className="qi-from">
               <div className="qi-from-h">
                 <span className="lbl">FROM</span>
@@ -257,6 +259,7 @@ export function SeriesInvite({ today }: { today: string }) {
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element -- decoration, printed in black like the image */}
             <img className="qi-pine" src="/images/invite-pine-ink-v1.png" alt="" width={530} height={320} loading="lazy" />
+            </div>
             <p className="qi-dom">{DOMAIN.toUpperCase()}</p>
           </div>
 
