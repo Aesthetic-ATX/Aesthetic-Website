@@ -19,14 +19,14 @@ const weekOf = (today: string) => {
 const clean = (v: string) => v.replace(/\s+/g, " ").trim().slice(0, 18);
 
 const LAST = series.weeks.length - 1;
-const party = series.weeks[LAST];
-const WHAT = `${series.title}, week ${LAST + 1}: ${party.title}`;
-const WHEN = `${long(party.date)} · ${site.service.time}`;
+/** The Sunday the card invites to: week `i` of the series. */
+const what = (i: number) => `${series.title}, week ${i + 1}: ${series.weeks[i].title}`;
+const when = (i: number) => `${long(series.weeks[i].date)} · ${site.service.time}`;
 const WHERE = `${site.address.street}, East Austin`;
 const DOMAIN = "aestheticatx.org";
 const STAR = "M50 6 L57 43 L94 50 L57 57 L50 94 L43 57 L6 50 L43 43 Z";
-const message = (to: string) =>
-  `${to}, ${invite.greeting} ${series.title} at Aesthetic: ${long(party.date)} at ${site.service.time}, ${WHERE}. https://${DOMAIN}`;
+const message = (to: string, i: number) =>
+  `${to}, ${invite.greeting} ${series.title} at Aesthetic: ${long(series.weeks[i].date)} at ${site.service.time}, ${WHERE}. https://${DOMAIN}`;
 
 type Box = { l: number; t: number; r: number; b: number };
 
@@ -48,7 +48,7 @@ const track = (x: CanvasRenderingContext2D, px: number) => {
   if ("letterSpacing" in x) (x as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${px}px`;
 };
 
-function drawCard(to: string, sig: HTMLCanvasElement, box: Box) {
+function drawCard(to: string, wk: number, sig: HTMLCanvasElement, box: Box) {
   const W = 1080, H = 1350, M = 72, IW = W - 2 * M;
   const k = document.createElement("canvas");
   k.width = W; k.height = H;
@@ -73,7 +73,7 @@ function drawCard(to: string, sig: HTMLCanvasElement, box: Box) {
   setFont(g, 62, true);
   for (const l of wrap(g, invite.greeting, IW)) { y += 74; g.fillText(l, M, y); }
   y += 48; g.fillRect(M, y, IW, 8);
-  for (const [a, b] of [["WHAT", WHAT], ["WHEN", WHEN], ["WHERE", WHERE]]) {
+  for (const [a, b] of [["WHAT", what(wk)], ["WHEN", when(wk)], ["WHERE", WHERE]]) {
     setFont(g, 24, false, 700); track(g, 4); g.fillText(a, M, y + 56); track(g, 0);
     setFont(g, 40); g.fillText(b, M + 190, y + 60);
     y += 96; g.fillRect(M, y, IW, 3);
@@ -97,7 +97,7 @@ function drawCard(to: string, sig: HTMLCanvasElement, box: Box) {
  * The Quest on the homepage (2026-12-08, the user's pick from prototype round 5, J2 "Sign the
  * invitation"). Dec 13 is "A name and a mission": giving a name is saying yes. The visitor names a
  * friend, signs the card with a finger (or types their name), and sends it from their own phone:
- * the card is drawn to a PNG in the browser and handed to the share sheet (WhatsApp, Messages...).
+ * the card (to this coming Sunday by default, or a later one the visitor picks) is drawn to a PNG in the browser and handed to the share sheet (WhatsApp, Messages...).
  * Where the browser cannot share files (desktop, Instagram's in-app browser) the image appears with
  * a save link. Nothing is stored or sent by the site. No motion of its own: the only thing that
  * moves is the visitor's pen.
@@ -110,6 +110,8 @@ export function SeriesInvite({ today }: { today: string }) {
   const [typing, setTyping] = useState(false);
   const [me, setMe] = useState("");
   const [card, setCard] = useState<{ url: string; note: string } | null>(null);
+  // Which Sunday the card invites to: this coming Sunday unless the visitor picks a later one.
+  const [pick, setPick] = useState<number | null>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const box = useRef<Box | null>(null);
   const pen = useRef<{ x: number; y: number; t: number; w: number } | null>(null);
@@ -152,6 +154,8 @@ export function SeriesInvite({ today }: { today: string }) {
   if (over) return null;
 
   const now = cur <= LAST ? cur : null;
+  const wk = pick !== null && pick >= cur ? pick : Math.min(cur, LAST);
+  const later = series.weeks.map((w, i) => ({ w, i })).filter(({ i }) => i >= cur);
   const name = clean(to);
   const ready = !!name && signed;
   const ctx = () => cv.current!.getContext("2d")!;
@@ -208,14 +212,14 @@ export function SeriesInvite({ today }: { today: string }) {
   const send = async () => {
     if (!ready || !box.current || !cv.current) return;
     await Promise.all([document.fonts.load("italic 500 60px Spectral"), document.fonts.load("500 40px Jost"), document.fonts.load("700 24px Jost")]);
-    const k = drawCard(name, cv.current, box.current);
+    const k = drawCard(name, wk, cv.current, box.current);
     const blob = await new Promise<Blob | null>((r) => k.toBlob(r, "image/png"));
     if (!blob) return;
     const url = URL.createObjectURL(blob);
     const file = new File([blob], "christmas-invitation.png", { type: "image/png" });
     try {
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text: message(name) });
+        await navigator.share({ files: [file], text: message(name, wk) });
         setCard({ url, note: "Sent. Here is a copy if you want to send it to someone else too." });
         return;
       }
@@ -242,16 +246,25 @@ export function SeriesInvite({ today }: { today: string }) {
         <div className="qi-grid">
           <div className="qi-head">
             <p className="lbl">
-              {series.kicker} &middot; {short(series.weeks[0].date)} TO {short(party.date)}
+              {series.kicker} &middot; {short(series.weeks[0].date)} TO {short(series.weeks[LAST].date)}
             </p>
             <h2 id="series-title" className="sp qi-title">{series.title}</h2>
             <p className="sp qi-lead">{series.subtitle} {invite.question}</p>
           </div>
 
           <div className="qi-ask">
-            <label className="lbl" htmlFor="qi-to">WHO ARE YOU INVITING TO {short(party.date)}?</label>
+            <label className="lbl" htmlFor="qi-to">WHO ARE YOU INVITING TO {short(series.weeks[wk].date)}?</label>
             <input id="qi-to" value={to} onChange={(e) => setTo(e.target.value)} maxLength={18}
               autoComplete="off" autoCapitalize="words" spellCheck={false} placeholder="Their first name" />
+            {later.length > 1 && (
+              <div className="qi-sun" role="group" aria-label="Which Sunday">
+                {later.map(({ w, i }) => (
+                  <button key={w.date} type="button" aria-pressed={i === wk} onClick={() => { setPick(i); setCard(null); }}>
+                    {short(w.date)}{i === cur ? " · THIS SUNDAY" : ""}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* The card. What it says is what the image says. */}
@@ -263,8 +276,8 @@ export function SeriesInvite({ today }: { today: string }) {
             <p className={`sp qi-to${name ? "" : " empty"}`}>{name || "Friend"},</p>
             <p className="sp qi-greet">{invite.greeting}</p>
             <dl className="qi-dl">
-              <div><dt>WHAT</dt><dd>{WHAT}</dd></div>
-              <div><dt>WHEN</dt><dd>{WHEN}</dd></div>
+              <div><dt>WHAT</dt><dd>{what(wk)}</dd></div>
+              <div><dt>WHEN</dt><dd>{when(wk)}</dd></div>
               <div><dt>WHERE</dt><dd>{WHERE}</dd></div>
             </dl>
             <div className="qi-from">
@@ -294,7 +307,7 @@ export function SeriesInvite({ today }: { today: string }) {
             <div className="qi-btns">
               <button type="button" className="btn btn-v" onClick={send} aria-disabled={!ready}>SEND THE INVITATION</button>
               {name ? (
-                <a className="btn btn-o" href={`https://wa.me/?text=${encodeURIComponent(message(name))}`} target="_blank" rel="noopener noreferrer">
+                <a className="btn btn-o" href={`https://wa.me/?text=${encodeURIComponent(message(name, wk))}`} target="_blank" rel="noopener noreferrer">
                   TEXT ON WHATSAPP
                 </a>
               ) : (
