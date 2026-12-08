@@ -106,7 +106,7 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
   x.fillRect(82, y, R - 82 + 2, 3);
 
   // the pine branch, lower right
-  if (c.pine && c.pine.complete && c.pine.naturalWidth) x.drawImage(c.pine, 540, y - 8, 530, 320);
+  if (c.pine && c.pine.complete && c.pine.naturalWidth) x.drawImage(c.pine, 580, y + 28, 480, 290);   // clear of the rule above it (user, 2026-12-08)
 
   // from
   font(x, 26, false, 700); track(x, 5); x.fillText("FROM", L + 2, y + 92); track(x, 0);
@@ -123,9 +123,11 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
     x.drawImage(s, l * d, t * d, w * d, h * d, sx, base + 12 - h * sc, w * sc, h * sc);
   }
   // sky ✕ on a plain ink signing line, like the card on the page
-  brush(x, [[84, base + 6], [98, base - 10], [112, base - 26], [122, base - 38]], 8, 3);
-  brush(x, [[86, base - 34], [102, base - 16], [120, base + 4]], 8, 5);
-  x.fillStyle = INK; x.fillRect(L - 4, base + 24, 432, 3);
+  // the line sits a clear 36px under the name's baseline (user, 2026-12-08); the ✕ rests on it
+  const ln = base + 40;
+  brush(x, [[84, ln - 8], [98, ln - 24], [112, ln - 40], [122, ln - 52]], 8, 3);
+  brush(x, [[86, ln - 48], [102, ln - 30], [120, ln - 10]], 8, 5);
+  x.fillStyle = INK; x.fillRect(L - 4, ln, 432, 3);
 
   // domain
   x.fillStyle = INK; font(x, 27, false, 700); track(x, 8); x.textAlign = "right";
