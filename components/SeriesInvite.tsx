@@ -204,13 +204,8 @@ export function SeriesInvite({ today }: { today: string }) {
           </div>
         )}
         <div className="qi-grid">
-          <div className="qi-head">
-            <p className="lbl">
-              {series.kicker} &middot; {short(series.weeks[0].date)} TO {short(series.weeks[LAST].date)}
-            </p>
-            <h2 id="series-title" className="sp qi-title">{series.title}</h2>
-            <p className="sp qi-lead">{series.subtitle} {invite.question}</p>
-          </div>
+          {/* no visible heading: the poster carries the title (user, 2026-12-08); the name stays for screen readers */}
+          <h2 id="series-title" className="sr-only">{series.title}: {series.subtitle}</h2>
 
           <div className="qi-ask">
             <label className="lbl" htmlFor="qi-to">WHO ARE YOU INVITING TO {short(series.weeks[wk].date)}?</label>
