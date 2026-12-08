@@ -25,6 +25,20 @@ const what = (i: number) => `${series.title}, week ${i + 1}: ${series.weeks[i].t
 const when = (i: number) => `${long(series.weeks[i].date)} · ${site.service.time}`;
 const WHERE = `${site.address.street}, East Austin`;
 const DOMAIN = "aestheticatx.org";
+/** The greeting's two lines (split at the full stop), and the loop drawn round them: one hand stroke
+ *  that runs a little past where it started. Normalised to a 100x40 box the SVG stretches to fit. */
+const [G1, ...GR] = invite.greeting.split(/(?<=\.)\s+/);
+const G2 = GR.join(" ");
+const LOOP = (() => {
+  const pts: string[] = [];
+  const a0 = Math.PI * 0.62, a1 = a0 + Math.PI * 2.12, n = 64;
+  for (let i = 0; i <= n; i++) {
+    const a = a0 + (a1 - a0) * (i / n), g = 1 + 0.05 * (i / n), r = -0.06;
+    const ex = Math.cos(a) * 48 * g, ey = Math.sin(a) * 17 * g;
+    pts.push(`${(50 + ex * Math.cos(r) - ey * Math.sin(r)).toFixed(2)} ${(20 + ex * Math.sin(r) + ey * Math.cos(r)).toFixed(2)}`);
+  }
+  return `M${pts.join(" L")}`;
+})();
 const STAR = "M50 6 L57 43 L94 50 L57 57 L50 94 L43 57 L6 50 L43 43 Z";
 const message = (to: string, i: number) =>
   `${to}, ${invite.greeting} ${series.title} at Aesthetic: ${long(series.weeks[i].date)} at ${site.service.time}, ${WHERE}. https://${DOMAIN}`;
@@ -155,7 +169,7 @@ export function SeriesInvite({ today }: { today: string }) {
     if (!ready || !box.current || !cv.current) return;
     await Promise.all([document.fonts.load("italic 500 60px Spectral"), document.fonts.load("500 40px Jost"), document.fonts.load("700 24px Jost")]);
     const pine = new window.Image();
-    pine.src = "/images/invite-pine-v1.png";
+    pine.src = "/images/invite-pine-ink-v1.png";
     await pine.decode().catch(() => {});
     const typed = clean(me);
     const k = drawInviteCard(document.createElement("canvas"), {
@@ -224,7 +238,13 @@ export function SeriesInvite({ today }: { today: string }) {
               <svg viewBox="0 0 100 100" aria-hidden="true"><path d={STAR} /></svg>
             </div>
             <p className={`sp qi-to${name ? "" : " empty"}`}>{name || "Friend"},</p>
-            <p className="sp qi-greet">{invite.greeting}</p>
+            {/* the greeting inside a hand-drawn sky loop, as on the sent image */}
+            <div className="qi-gw">
+              <svg className="qi-loop" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+                <path d={LOOP} /><path d={LOOP} className="dry" />
+              </svg>
+              <p className="sp qi-greet">{G1}{G2 && <><br />{G2}</>}</p>
+            </div>
             <dl className="qi-dl">
               <div><dt>WHAT</dt><dd>{what(wk)}</dd></div>
               <div><dt>WHEN</dt><dd>{when(wk)}</dd></div>
@@ -238,7 +258,8 @@ export function SeriesInvite({ today }: { today: string }) {
               <div className={`qi-pad${signed ? " done" : ""}`}>
                 <canvas ref={cv} role="img" aria-label="Signature pad: sign with your finger or mouse"
                   onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
-                <span className="qi-x" aria-hidden="true">✕</span>
+                <svg className="qi-x" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27 L27 5 M6 6 L26 26" /></svg>
+                <svg className="qi-ul" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 Q100 1 197 4" /></svg>
                 <span className="qi-ph" aria-hidden="true">Sign here with your finger</span>
               </div>
               {typing ? (
@@ -251,6 +272,9 @@ export function SeriesInvite({ today }: { today: string }) {
                 <button type="button" className="qi-mini" onClick={() => setTyping(true)}>TYPE MY NAME INSTEAD</button>
               )}
             </div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- decoration, printed in black like the image */}
+            <img className="qi-pine" src="/images/invite-pine-ink-v1.png" alt="" width={530} height={320} loading="lazy" />
+            <p className="qi-dom">{DOMAIN.toUpperCase()}</p>
           </div>
 
           <div className="qi-act">

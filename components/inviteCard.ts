@@ -1,9 +1,9 @@
 /**
  * The invitation image a visitor sends (2026-12-08, from the user's design "Modern Lime Christmas
- * Invitation.png"). Drawn on the visitor's device, 1128x1394 like the design: cream paper, a double
- * rule frame, the friend's name and the greeting inside a lime brush loop, WHAT / WHEN / WHERE with
- * divider ticks, FROM with a lime ✕ and underline, the pine branch (lifted from the design as
- * /images/invite-pine-v1.png), and the domain. Only the words change per card.
+ * Invitation.png"), redone in the brand on 2026-12-08: sheet stock, black ink, sky for the hand marks.
+ * 1128x1394: a double rule frame, the friend's name and the greeting inside a sky brush loop, WHAT / WHEN /
+ * WHERE with divider ticks, FROM with a sky ✕ and underline, the pine branch printed in black only
+ * (/images/invite-pine-ink-v1.png), and the domain. Only the words change per card.
  */
 export type CardInput = {
   to: string;
@@ -17,7 +17,8 @@ export type CardInput = {
 };
 
 export const CARD_W = 1128, CARD_H = 1394;
-const INK = "#141414", LIME = "#D2EE0A", PAPER = "#FAF5EF";
+/* Brand inks only (DESIGN.md): black, the sheet stock, and sky for the hand-drawn marks. */
+const INK = "#000000", SKY = "#66CCFF", PAPER = "#FEFCF9";
 const STAR = "M50 6 L57 43 L94 50 L57 57 L50 94 L43 57 L6 50 L43 43 Z";
 
 type C2 = CanvasRenderingContext2D;
@@ -40,7 +41,7 @@ function brush(x: C2, pts: [number, number][], width: number, seed = 1) {
   let s = seed;
   const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
   x.save();
-  x.strokeStyle = LIME; x.lineCap = "round"; x.lineJoin = "round";
+  x.strokeStyle = SKY; x.lineCap = "round"; x.lineJoin = "round";
   for (let pass = 0; pass < 4; pass++) {
     const ox = (rnd() - 0.5) * width * 0.35, oy = (rnd() - 0.5) * width * 0.35;
     x.globalAlpha = pass === 0 ? 0.95 : 0.4;
@@ -71,11 +72,8 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
   const x = k.getContext("2d")!;
   const L = 92, R = CARD_W - 82;
 
-  // paper, a little darker towards the lower middle, like the design's light
+  // flat sheet stock, the way the bulletin is printed
   x.fillStyle = PAPER; x.fillRect(0, 0, CARD_W, CARD_H);
-  const glow = x.createRadialGradient(CARD_W * 0.55, CARD_H * 0.72, 80, CARD_W * 0.55, CARD_H * 0.72, CARD_W * 0.8);
-  glow.addColorStop(0, "rgba(160,120,80,0.07)"); glow.addColorStop(1, "rgba(160,120,80,0)");
-  x.fillStyle = glow; x.fillRect(0, 0, CARD_W, CARD_H);
 
   // double rule frame
   x.strokeStyle = INK; x.lineWidth = 3; x.strokeRect(22, 22, CARD_W - 44, CARD_H - 44);
@@ -132,7 +130,7 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
     const sc = Math.min(maxW / w, maxH / h);
     x.drawImage(s, l * d, t * d, w * d, h * d, sx, base + 12 - h * sc, w * sc, h * sc);
   }
-  // lime ✕ and the underline
+  // sky ✕ and the underline
   brush(x, [[78, base + 30], [96, base + 8], [114, base - 14], [128, base - 30]], 9, 3);
   brush(x, [[80, base - 24], [100, base - 2], [124, base + 26]], 9, 5);
   const ul: [number, number][] = [];
