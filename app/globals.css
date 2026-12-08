@@ -797,11 +797,7 @@ a.gw-day.gw-past{background:var(--c-past);}
 .qi-top svg{width:24px;height:24px;flex:none;fill:var(--sheet);stroke:var(--ink);stroke-width:7;stroke-linejoin:round;}
 .qi-to{margin:0;font-size:clamp(48px,9cqw,84px);line-height:1.05;overflow-wrap:anywhere;}
 .qi-to.empty{color:var(--muted-exp);}
-.qi-gw{position:relative;padding:12px 0 20px clamp(20px,5cqw,48px);}
-.qi-loop{position:absolute;inset:-12px -4px -4px -4px;width:calc(100% + 8px);height:calc(100% + 16px);overflow:visible;z-index:-1;}
-.qi-loop path{fill:none;stroke:var(--sky);stroke-width:6px;stroke-linecap:round;vector-effect:non-scaling-stroke;}
-.qi-loop path.dry{stroke-width:3px;opacity:.5;transform:translate(.6px,.8px);}
-.qi-greet{margin:0;font-size:clamp(24px,4.4cqw,38px);line-height:1.15;}
+.qi-greet{margin:0;padding-left:clamp(20px,5cqw,48px);font-size:clamp(24px,4.4cqw,38px);line-height:1.15;}
 .qi-dl{margin:4px 0 0;border-top:var(--key);border-bottom:var(--key);}
 .qi-dl div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding-block:8px;border-bottom:var(--hair);}
 .qi-dl div:last-child{border-bottom:0;}
@@ -810,17 +806,16 @@ a.gw-day.gw-past{background:var(--c-past);}
 .qi-from{display:grid;gap:4px;margin-top:4px;position:relative;z-index:1;}
 .qi-from-h{display:flex;justify-content:space-between;align-items:center;min-height:32px;max-width:60%;}
 .qi-from-h .lbl{margin:0;font-size:12px;}
-.qi-pad{position:relative;height:clamp(100px,20cqw,136px);}
+.qi-pad{position:relative;height:clamp(100px,20cqw,136px);border-bottom:2px solid var(--ink);}   /* a plain signing line */
 .qi-pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;}   /* only the pad keeps the finger; the page still scrolls around it */
 .qi-x{position:absolute;left:-4px;bottom:4px;width:28px;height:28px;pointer-events:none;}
-.qi-ul{position:absolute;left:12px;bottom:-4px;width:min(60%,280px);height:12px;pointer-events:none;}
-.qi-x path,.qi-ul path{fill:none;stroke:var(--sky);stroke-width:5px;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+.qi-x path{fill:none;stroke:var(--sky);stroke-width:5px;stroke-linecap:round;vector-effect:non-scaling-stroke;}
 .qi-ph{position:absolute;left:40px;bottom:16px;font-size:15px;color:var(--muted-exp);pointer-events:none;}
 .qi-pad.done .qi-ph{display:none;}
 /* the branch has its own row (it used to sit over the pad and covered the typed-name link on phones);
    on a wide card it rises beside the signature, clear of the pad's left half where people sign */
 .qi-pine{justify-self:end;width:min(46%,280px);height:auto;pointer-events:none;margin-top:-8px;}
-@container (min-width:860px){.qi-pine{margin-top:-96px;}}
+@container (min-width:860px){.qi-pine{margin-top:-96px;} .qi-pad{max-width:70%;}}
 .qi-dom{margin:0;justify-self:end;font-size:12px;font-weight:700;letter-spacing:.24em;position:relative;z-index:1;}
 .qi-mini{background:none;border:0;padding:0;min-height:32px;justify-self:start;font:700 12px/1.2 'Jost','Futura',system-ui,sans-serif;
   letter-spacing:.14em;color:var(--violet);cursor:pointer;text-decoration:underline 1px;text-underline-offset:4px;}

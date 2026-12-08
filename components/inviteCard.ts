@@ -55,14 +55,17 @@ function brush(x: C2, pts: [number, number][], width: number, seed = 1) {
   x.restore();
 }
 
-/** The loop round the greeting: an ellipse drawn as one hand stroke that overshoots its start. */
-function loop(cx: number, cy: number, rx: number, ry: number, rot: number) {
+/** The loop round the greeting: a rounded, hand-drawn box (a superellipse) that holds the measured
+ *  text with clear space on every side (exponent 8: straight-ish sides, round corners), drawn as one stroke that runs a little past where it began.
+ *  An ellipse cannot hold two full-width lines without cutting them (user's note, 2026-12-08). */
+function loop(l: number, t: number, r: number, b: number) {
+  const cx = (l + r) / 2, cy = (t + b) / 2, rx = (r - l) / 2, ry = (b - t) / 2, e = 2 / 8;
   const pts: [number, number][] = [];
-  const a0 = Math.PI * 0.62, a1 = a0 + Math.PI * 2.12, n = 160;
+  const a0 = Math.PI * 0.6, a1 = a0 + Math.PI * 2.1, n = 200;
   for (let i = 0; i <= n; i++) {
-    const a = a0 + (a1 - a0) * (i / n), grow = 1 + 0.05 * (i / n);
-    const ex = Math.cos(a) * rx * grow, ey = Math.sin(a) * ry * grow;
-    pts.push([cx + ex * Math.cos(rot) - ey * Math.sin(rot), cy + ex * Math.sin(rot) + ey * Math.cos(rot)]);
+    const a = a0 + (a1 - a0) * (i / n), drift = 1 + 0.025 * (i / n) - 0.012;   // the end lands just outside the start
+    const c = Math.cos(a), s = Math.sin(a);
+    pts.push([cx + Math.sign(c) * Math.abs(c) ** e * rx * drift, cy + Math.sign(s) * Math.abs(s) ** e * ry * drift]);
   }
   return pts;
 }
@@ -93,12 +96,30 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
   const [g1, ...rest] = c.greeting.split(/(?<=\.)\s+/);
   const g2 = rest.join(" ");
   const name = `${c.to},`;
-  brush(x, loop(566, 452, 470, 130, -0.12), 11, 7);   // under the words, as in the design
   const ns = fit(x, name, 176, 96, R - L - 20, true);
-  x.fillStyle = INK; x.fillText(name, L - 8, 332 - (176 - ns) * 0.35);
-  const gs = fit(x, g1, 80, 52, R - 140 - 20, true);
-  x.fillText(g1, 138, 442);
-  if (g2) { font(x, gs, true); x.fillText(g2, 140, 530); }
+  const ny = 332 - (176 - ns) * 0.35;
+  const nameBottom = ny + x.measureText(name).actualBoundingBoxDescent;
+  const gs = fit(x, g1, 80, 52, R - 140 - 40, true);
+  const m1 = x.measureText(g1), m2 = g2 ? x.measureText(g2) : null;
+  const PAD = 20, STROKE = 10;                              // clear space between the words and the loop's inner edge
+  // At exponent 8 the curve crosses the diagonal at 2^(-1/8) = 0.917 of its half-size, so scaling the
+  // padded text box by 1/0.917 puts its corners exactly on the curve, never inside it.
+  const sk = 1 / 0.917;
+  const right = 138 + Math.max(m1.width, m2 ? m2.width : 0);
+  const asc = m1.actualBoundingBoxAscent, desc = (m2 ?? m1).actualBoundingBoxDescent, lead = gs * 1.1;
+  const halfH = (asc + (m2 ? lead : 0) + desc) / 2 + PAD;
+  // first line's baseline: where the design puts it, or lower if the name's descender would meet the loop
+  const g1y = Math.max(448, nameBottom + 10 + STROKE / 2 + halfH * sk - halfH + PAD + asc);
+  const g2y = g1y + lead;
+  const top = g1y - asc, bot = (m2 ? g2y : g1y) + desc;
+  const hx = (right - 138) / 2 + PAD, hy = halfH;
+  const cx = (138 + right) / 2, cy = (top + bot) / 2;
+  const lx = Math.max(52, cx - hx * sk), rx2 = Math.min(CARD_W - 52, cx + hx * sk);
+  brush(x, loop(lx, cy - hy * sk, rx2, cy + hy * sk), 10, 7);
+  x.fillStyle = INK;
+  font(x, ns, true); x.fillText(name, L - 8, ny);
+  font(x, gs, true); x.fillText(g1, 138, g1y);
+  if (g2) x.fillText(g2, 140, g2y);
 
   // what / when / where
   x.fillRect(82, 652, R - 82 + 2, 3);
