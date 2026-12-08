@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { series, seriesOver, invite } from "@/data/series";
 import { austinNow } from "@/components/austin";
+import { drawInviteCard } from "@/components/inviteCard";
 
 /** "2026-12-06" -> "DEC 6". Parsed as UTC so no time zone shifts the day. */
 const short = (iso: string) =>
@@ -30,68 +31,9 @@ const message = (to: string, i: number) =>
 
 type Box = { l: number; t: number; r: number; b: number };
 
-/* ── the card as an image (1080x1350, the same words as the card on the page) ── */
-function wrap(x: CanvasRenderingContext2D, text: string, maxW: number) {
-  const out: string[] = [];
-  let line = "";
-  for (const w of text.split(" ")) {
-    const t = line ? `${line} ${w}` : w;
-    if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t;
-  }
-  if (line) out.push(line);
-  return out;
-}
 const setFont = (x: CanvasRenderingContext2D, size: number, serif = false, weight = 500) => {
   x.font = `${serif ? "italic " : ""}${weight} ${size}px ${serif ? "Spectral, Georgia, serif" : "Jost, Futura, sans-serif"}`;
 };
-const track = (x: CanvasRenderingContext2D, px: number) => {
-  if ("letterSpacing" in x) (x as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${px}px`;
-};
-
-function drawCard(to: string, wk: number, sig: HTMLCanvasElement, box: Box) {
-  const W = 1080, H = 1350, M = 72, IW = W - 2 * M;
-  const k = document.createElement("canvas");
-  k.width = W; k.height = H;
-  const g = k.getContext("2d")!;
-  g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
-  g.lineWidth = 12; g.strokeStyle = "#000"; g.strokeRect(24, 24, W - 48, H - 48);
-  g.fillStyle = "#000";
-  setFont(g, 26, false, 700); track(g, 4);
-  g.fillText(`AN INVITATION · ${series.kicker}`, M, M + 54);
-  track(g, 0);
-  g.save(); g.translate(W - M - 56, M + 14); g.scale(0.6, 0.6);
-  const star = new Path2D(STAR);
-  g.fillStyle = "#fff"; g.fill(star); g.lineWidth = 8; g.lineJoin = "round"; g.stroke(star);
-  g.restore(); g.fillStyle = "#000";
-  g.fillRect(M, M + 84, IW, 3);
-  let size = 150;
-  for (; size > 72; size -= 4) { setFont(g, size, true); if (g.measureText(`${to},`).width <= IW) break; }
-  setFont(g, size, true);
-  let y = M + 124 + size * 0.9;
-  g.fillText(`${to},`, M, y);
-  y += 20;
-  setFont(g, 62, true);
-  for (const l of wrap(g, invite.greeting, IW)) { y += 74; g.fillText(l, M, y); }
-  y += 48; g.fillRect(M, y, IW, 8);
-  for (const [a, b] of [["WHAT", what(wk)], ["WHEN", when(wk)], ["WHERE", WHERE]]) {
-    setFont(g, 24, false, 700); track(g, 4); g.fillText(a, M, y + 56); track(g, 0);
-    setFont(g, 40); g.fillText(b, M + 190, y + 60);
-    y += 96; g.fillRect(M, y, IW, 3);
-  }
-  y += 50;
-  setFont(g, 24, false, 700); track(g, 4); g.fillText("FROM", M, y); track(g, 0);
-  const sy = y + 20, sh = 190;
-  const d = sig.width / sig.getBoundingClientRect().width || 1, m = 6;
-  const l = Math.max(0, box.l - m), t = Math.max(0, box.t - m);
-  const w = Math.min(sig.width / d, box.r + m) - l, h = Math.min(sig.height / d, box.b + m) - t;
-  const sc = Math.min((IW - 90) / w, sh / h);
-  g.drawImage(sig, l * d, t * d, w * d, h * d, M + 80, sy + sh - h * sc, w * sc, h * sc);
-  setFont(g, 64, false, 400); g.fillText("✕", M, sy + sh - 8);
-  g.fillRect(M, sy + sh + 6, IW, 8);
-  setFont(g, 24, false, 700); track(g, 4); g.textAlign = "right";
-  g.fillText(DOMAIN.toUpperCase(), W - M, H - M + 10);
-  return k;
-}
 
 /**
  * The Quest on the homepage (2026-12-08, the user's pick from prototype round 5, J2 "Sign the
@@ -212,7 +154,15 @@ export function SeriesInvite({ today }: { today: string }) {
   const send = async () => {
     if (!ready || !box.current || !cv.current) return;
     await Promise.all([document.fonts.load("italic 500 60px Spectral"), document.fonts.load("500 40px Jost"), document.fonts.load("700 24px Jost")]);
-    const k = drawCard(name, wk, cv.current, box.current);
+    const pine = new window.Image();
+    pine.src = "/images/invite-pine-v1.png";
+    await pine.decode().catch(() => {});
+    const typed = clean(me);
+    const k = drawInviteCard(document.createElement("canvas"), {
+      to: name, greeting: invite.greeting, kicker: series.kicker, domain: DOMAIN, pine,
+      rows: [["WHAT", what(wk)], ["WHEN", when(wk)], ["WHERE", WHERE]],
+      sig: typed ? { text: typed } : { canvas: cv.current, box: box.current },
+    });
     const blob = await new Promise<Blob | null>((r) => k.toBlob(r, "image/png"));
     if (!blob) return;
     const url = URL.createObjectURL(blob);
@@ -319,7 +269,7 @@ export function SeriesInvite({ today }: { today: string }) {
               <div className="qi-out" aria-live="polite">
                 <p className="lbl">YOUR INVITATION</p>
                 {/* eslint-disable-next-line @next/next/no-img-element -- a blob made on this device */}
-                <img src={card.url} alt={`Your invitation to ${name}`} width={1080} height={1350} />
+                <img src={card.url} alt={`Your invitation to ${name}`} width={1128} height={1394} />
                 <p className="qi-hint">{card.note}</p>
                 <a className="btn btn-o" href={card.url} download="christmas-invitation.png">SAVE THE CARD</a>
               </div>
