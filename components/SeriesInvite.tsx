@@ -302,15 +302,16 @@ export function SeriesInvite({ today }: { today: string }) {
         </div>
       </div>
 
-      <div className="ser-note xw-note">
-        <div>
-          {now !== null && (
+      {/* this Sunday on the left, the series on the right (the poster used to hold the left column) */}
+      <div className="ser-note xw-note qi-note">
+        {now !== null && (
             <div className="xw-this">
               <p className="lbl">THIS SUNDAY &middot; {short(series.weeks[now].date)} &middot; WEEK {now + 1} OF {series.weeks.length}</p>
               <h3 className="sp xw-this-t">{series.weeks[now].title}</h3>
               <p className="bd"><b>{series.weeks[now].ref}</b>. {series.weeks[now].gist}</p>
             </div>
-          )}
+        )}
+        <div>
           <p className="lbl">{series.noteLabel}</p>
           {series.note.map((para, i) => <p key={i} className="bd">{para}</p>)}
           <p className="sp qi-closer">{series.weeks.map((w) => w.line).join(" ")}</p>

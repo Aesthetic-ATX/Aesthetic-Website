@@ -754,6 +754,8 @@ a.gw-day.gw-past{background:var(--c-past);}
 .xw-this{display:grid;gap:8px;padding-bottom:24px;margin-bottom:24px;border-bottom:var(--hair);}
 .xw-this .lbl{margin:0;}
 .xw-this-t{margin:0;font-size:clamp(30px,3.6vw,42px);line-height:1.1;}
+/* the series note: this Sunday beside the series blurb; stacked (with its rule) on a narrow sheet */
+@media (min-width:721px){.qi-note .xw-this{border-bottom:0;padding-bottom:0;margin-bottom:0;}}
 /* Motion: plays once on arrival (usePlayOnce). The grid rules across, the letters ink in square by
    square, this Sunday's green goes down last; about two seconds. A word filled in by hand inks at once. */
 .xw.armed .xw-grid,.xw.armed .xw-key,.xw.armed .xw-side .ink{clip-path:inset(0 100% 0 0);}

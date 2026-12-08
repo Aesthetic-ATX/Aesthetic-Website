@@ -25,8 +25,13 @@ type C2 = CanvasRenderingContext2D;
 const font = (x: C2, size: number, serif = false, weight = 500) => {
   x.font = `${serif ? "italic " : ""}${weight} ${size}px ${serif ? "Spectral, Georgia, serif" : "Jost, Futura, sans-serif"}`;
 };
-const track = (x: C2, px: number) => {
-  if ("letterSpacing" in x) (x as C2 & { letterSpacing: string }).letterSpacing = `${px}px`;
+/** Letter-spaced capitals, set one letter at a time: canvas letterSpacing is ignored by some phone
+ *  browsers (the user's iPhone card came out untracked, 2026-12-08), so the spacing is drawn by hand. */
+const spaced = (x: C2, text: string, px: number, X: number, Y: number, align: "left" | "right" = "left") => {
+  const ch = [...text], ws = ch.map((c) => x.measureText(c).width);
+  const total = ws.reduce((a, b) => a + b, 0) + px * (ch.length - 1);
+  let cx = align === "right" ? X - total : X;
+  ch.forEach((c, i) => { x.fillText(c, cx, Y); cx += ws[i] + px; });
 };
 /** Shrink a line until it fits. */
 const fit = (x: C2, text: string, max: number, min: number, width: number, serif: boolean, weight = 500) => {
@@ -68,9 +73,8 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
   x.lineWidth = 2; x.strokeRect(40, 40, CARD_W - 80, CARD_H - 80);
 
   // header
-  x.fillStyle = INK; font(x, 27, false, 700); track(x, 5.5);
-  x.fillText(`AN INVITATION · ${c.kicker}`, L, 118);
-  track(x, 0);
+  x.fillStyle = INK; font(x, 27, false, 700);
+  spaced(x, `AN INVITATION · ${c.kicker}`, 5.5, L, 118);
   x.save(); x.translate(985, 76); x.scale(0.64, 0.64);
   const star = new Path2D(STAR);
   x.fillStyle = PAPER; x.fill(star); x.lineWidth = 7; x.lineJoin = "round"; x.strokeStyle = INK; x.stroke(star);
@@ -97,7 +101,7 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
   let y = 655;
   c.rows.forEach(([k2, v], i) => {
     const h = i === c.rows.length - 1 ? 92 : 90;
-    font(x, 26, false, 700); track(x, 5); x.fillText(k2, L + 2, y + h / 2 + 10); track(x, 0);
+    font(x, 26, false, 700); spaced(x, k2, 5, L + 2, y + h / 2 + 10);
     x.fillRect(274, y + 22, 2, h - 44);
     fit(x, v, 40, 28, R - 326, false, 500); x.fillText(v, 326, y + h / 2 + 14);
     y += h;
@@ -109,10 +113,13 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
   if (c.pine && c.pine.complete && c.pine.naturalWidth) x.drawImage(c.pine, 580, y + 28, 480, 290);   // clear of the rule above it (user, 2026-12-08)
 
   // from
-  font(x, 26, false, 700); track(x, 5); x.fillText("FROM", L + 2, y + 92); track(x, 0);
-  const sx = 138, base = y + 268, maxW = 400, maxH = 170;
+  font(x, 26, false, 700); spaced(x, "FROM", 5, L + 2, y + 92);
+  // the signature starts a clear 48px after the ✕ (user, 2026-12-08)
+  const sx = 168, base = y + 252, maxW = 352, maxH = 160;
+  let desc = 12;                                           // how far the signature hangs below its baseline
   if ("text" in c.sig) {
-    fit(x, c.sig.text, 172, 80, maxW + 20, true);
+    fit(x, c.sig.text, 172, 80, maxW, true);
+    desc = x.measureText(c.sig.text).actualBoundingBoxDescent;
     x.fillStyle = INK; x.fillText(c.sig.text, sx, base);
   } else {
     const { canvas: s, box } = c.sig;
@@ -122,16 +129,15 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
     const sc = Math.min(maxW / w, maxH / h);
     x.drawImage(s, l * d, t * d, w * d, h * d, sx, base + 12 - h * sc, w * sc, h * sc);
   }
-  // sky ✕ on a plain ink signing line, like the card on the page
-  // the line sits a clear 36px under the name's baseline (user, 2026-12-08); the ✕ rests on it
-  const ln = base + 40;
-  brush(x, [[84, ln - 8], [98, ln - 24], [112, ln - 40], [122, ln - 52]], 8, 3);
-  brush(x, [[86, ln - 48], [102, ln - 30], [120, ln - 10]], 8, 5);
+  // the signing line runs under the lowest stroke (a j or g included) with room to spare, and the sky ✕
+  // stands above it at the start, clear of both the line and the name (user, 2026-12-08)
+  const ln = base + Math.max(36, desc + 28);
+  brush(x, [[90, ln - 24], [102, ln - 38], [114, ln - 52], [124, ln - 64]], 8, 3);
+  brush(x, [[92, ln - 62], [106, ln - 44], [122, ln - 26]], 8, 5);
   x.fillStyle = INK; x.fillRect(L - 4, ln, 432, 3);
 
   // domain
-  x.fillStyle = INK; font(x, 27, false, 700); track(x, 8); x.textAlign = "right";
-  x.fillText(c.domain.toUpperCase(), R + 4, CARD_H - 101);
-  x.textAlign = "left"; track(x, 0);
+  x.fillStyle = INK; font(x, 27, false, 700);
+  spaced(x, c.domain.toUpperCase(), 8, R + 4, CARD_H - 101, "right");
   return k;
 }
