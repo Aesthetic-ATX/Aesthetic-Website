@@ -2,7 +2,7 @@ import { getImageProps } from "next/image";
 import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
 import { site } from "@/data/site";
-import { SeriesCrossword } from "@/components/SeriesCrossword";
+import { SeriesInvite } from "@/components/SeriesInvite";
 import { seriesOver } from "@/data/series";
 import { hats } from "@/data/hats";
 import { HatsTeaser } from "@/components/HatsTeaser";
@@ -130,11 +130,11 @@ export default function Home() {
       </AboutViewfinder>
 
       {/* The current series (2026-10-19, replaced the weekly message card; a crossword for Good
-          Company, 2026-11-09). Above the tagline so the newest thing on the page comes first. Left out between series. */}
+          Company, 2026-11-09; the signed invitation for The Quest, 2026-12-08). Above the tagline so the newest thing on the page comes first. Left out between series. */}
       {showSeries && (
         <section className="sec sec-series">
           <div className="wrap">
-            <SeriesCrossword today={today} />
+            <SeriesInvite today={today} />
           </div>
         </section>
       )}

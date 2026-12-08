@@ -764,6 +764,67 @@ a.gw-day.gw-past{background:var(--c-past);}
 .xw.play .xw-cell.late:not(.empty) .xw-ch{transition-delay:calc(var(--k,0) * 2 * var(--t-step));}
 .xw.play .xw-cell.now::before,.xw.play .xw-chip{opacity:1;transition:opacity var(--t-quick) var(--feed) calc(2 * var(--t-slow));}
 
+/* The series as a signed invitation (2026-12-08, The Quest; DESIGN.md "The series invitation").
+   Name a friend, sign the card, send it from your phone. The card is the picture; on a wide sheet it
+   sits left with the name field, buttons and weeks beside it. No motion of its own: the pen is it. */
+.qi-box{container-type:inline-size;}
+.qi-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:24px 32px;
+  grid-template-areas:"head" "ask" "card" "act" "weeks";}
+@container (min-width:860px){
+  .qi-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:48px;row-gap:24px;align-items:start;
+    grid-template-areas:"head head" "card ask" "card act" "card weeks";}
+  .qi-card{align-self:start;}
+}
+.qi-head{grid-area:head;display:grid;gap:8px;}
+.qi-head .lbl{margin:0;}
+.qi-title{margin:0;font-size:clamp(56px,9cqw,104px);line-height:1;}
+.qi-lead{margin:0;font-size:clamp(22px,2.6cqw,28px);line-height:1.3;text-wrap:balance;}
+.qi-ask{grid-area:ask;display:flex;flex-direction:column;gap:4px;}
+.qi-ask .lbl{font-size:12px;}
+.qi-ask input{width:100%;min-width:0;min-height:48px;padding:8px 12px;border:var(--key);border-radius:0;
+  background:var(--sheet);color:var(--ink);font:500 17px/1.3 'Jost','Futura',system-ui,sans-serif;}
+.qi-ask input:focus-visible{outline:3px solid var(--sky);outline-offset:2px;}
+.qi-card{grid-area:card;background:var(--white);border:var(--key);padding:clamp(20px,5cqw,36px);display:grid;gap:12px;max-width:640px;}
+.qi-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:var(--hair);padding-bottom:8px;
+  font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1.3;}
+.qi-top svg{width:24px;height:24px;flex:none;fill:var(--white);stroke:var(--ink);stroke-width:7;stroke-linejoin:round;}
+.qi-to{margin:0;font-size:clamp(44px,8cqw,76px);line-height:1.05;overflow-wrap:anywhere;}
+.qi-to.empty{color:var(--muted-exp);}
+.qi-greet{margin:0;font-size:clamp(24px,3.6cqw,34px);line-height:1.15;}
+.qi-dl{margin:4px 0 0;border-top:var(--key);}
+.qi-dl div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding-block:8px;border-bottom:var(--hair);}
+.qi-dl dt{font-size:12px;font-weight:700;letter-spacing:.14em;padding-top:4px;}
+.qi-dl dd{margin:0;font-size:17px;font-weight:500;line-height:1.35;}
+.qi-from{display:grid;gap:4px;margin-top:4px;}
+.qi-from-h{display:flex;justify-content:space-between;align-items:center;min-height:32px;}
+.qi-from-h .lbl{margin:0;font-size:12px;}
+.qi-pad{position:relative;height:clamp(96px,20cqw,132px);border-bottom:3px solid var(--ink);}
+.qi-pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;}   /* only the pad keeps the finger; the page still scrolls around it */
+.qi-x{position:absolute;left:0;bottom:4px;font-size:32px;line-height:1;pointer-events:none;}
+.qi-ph{position:absolute;left:40px;bottom:12px;font-size:15px;color:var(--muted-exp);pointer-events:none;}
+.qi-pad.done .qi-ph{display:none;}
+.qi-mini{background:none;border:0;padding:0;min-height:32px;justify-self:start;font:700 12px/1.2 'Jost','Futura',system-ui,sans-serif;
+  letter-spacing:.14em;color:var(--violet);cursor:pointer;text-decoration:underline 1px;text-underline-offset:4px;}
+.qi-mini:hover{text-decoration-thickness:3px;}
+.qi-mini:focus-visible{outline:3px solid var(--violet);outline-offset:4px;}
+.qi-me{margin-top:8px;}
+.qi-act{grid-area:act;display:grid;gap:12px;}
+.qi-btns{display:flex;flex-wrap:wrap;gap:8px;}
+.qi .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;}
+.qi .btn-v[aria-disabled="true"]:hover{background:var(--violet);}
+.qi .btn-o[aria-disabled="true"]:hover{background:transparent;color:var(--violet);}
+.qi-hint{margin:0;font-size:15px;line-height:1.45;color:var(--muted-exp);max-width:52ch;}
+.qi-out{display:grid;gap:12px;border-top:var(--key);padding-top:16px;justify-items:start;}
+.qi-out .lbl{margin:0;}
+.qi-out img{display:block;width:100%;max-width:320px;height:auto;border:var(--key);}
+.qi-weeks{grid-area:weeks;list-style:none;margin:0;padding:0;display:grid;border-top:var(--key);}
+.qi-weeks li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding-block:12px;border-bottom:var(--hair);}
+.qi-weeks .lbl{margin:0;font-size:12px;}
+.qi-wt{margin:0;font-size:clamp(19px,2cqw,22px);line-height:1.25;font-weight:700;}
+.qi-wp{margin:0;font-size:15px;line-height:1.4;}
+.qi-weeks li.past .qi-wp{color:var(--muted-exp);}
+.qi-closer{margin:16px 0 0;font-size:20px;line-height:1.35;}
+
 /* plan your visit teaser: heading and copy over two staggered photo plates.
    Structure from ~/Desktop/Reference Design Style.png (2026-09-23); the second
    plate drops by about a tenth of its height, as in the reference. */

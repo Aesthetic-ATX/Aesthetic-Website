@@ -15,58 +15,65 @@ export type SeriesWeek = {
   gist?: string;
   /** The title as a crossword clue: the words before the blank, the answer, then any words after it. */
   clue?: [string, string, string?];
+  /** The passage for the week. */
+  ref?: string;
 };
 
-/* Good Company (2026-11-09). Titles from the final poster; week 3 is "Come and see" (it was "Make room",
-   then "There's room"). Summaries: week 2 from 2026-11-03, weeks 1 and 3 and the series blurb as the user
-   sent them on 2026-11-09. Their em dashes became commas, and "Come and See" inside week 3's summary is
-   set in the site's sentence case. Each `line` is a sentence of that week's own summary. The lead is the
-   last clause of the blurb. */
+/* The Quest (Christmas at Aesthetic, Dec 6, 13 and 20; the user pasted it 2026-12-01). Titles,
+   passages, one-line summaries, lead and blurb are the church's. `line` is the church's own closing
+   sentence for that Sunday ("He came down. He came to save. He came for you."). The section is an
+   invitation to the last Sunday (components/SeriesInvite.tsx, user's pick 2026-12-08, prototype
+   round 5, J2). */
 export const series = {
-  kicker: "A NEW SERIES",
-  title: "Good Company",
-  subtitle: "Love people genuinely and talk about Jesus naturally, without pressure or pretense.",
+  kicker: "CHRISTMAS AT AESTHETIC",
+  title: "The Quest",
+  subtitle: "Love came looking for us.",
   weeks: [
     {
-      date: "2026-11-08",
-      title: "Let’s hang",
-      clue: ["Let’s ", "hang"],
-      line: "Jesus meets people where they are, and invites us to do the same.",
-      gist: "Jesus meets people where they are, and invites us to do the same. Through the story of Jesus at Levi’s table, we’ll explore what it means to move beyond our familiar circles, enter someone else’s world, and love people genuinely. Whether we’re sharing a meal, watching a game, or joining in something they enjoy, ordinary time together can become a meaningful expression of Jesus’ love.",
+      date: "2026-12-06",
+      title: "The distance love travels",
+      ref: "Philippians 2:5–11",
+      line: "He came down.",
+      gist: "Jesus’ coming reveals a love willing to humble itself and give everything.",
     },
     {
-      date: "2026-11-15",
-      title: "More than small talk",
-      clue: ["More than small ", "talk"],
-      line: "Meaningful conversations don’t have to follow a script.",
-      gist: "How do we talk about faith without making it awkward or forced? We’ll explore how to ask thoughtful questions, listen with genuine curiosity, and share our hope in Jesus with honesty and grace. Meaningful conversations don’t have to follow a script. They can begin with care for the person in front of us.",
+      date: "2026-12-13",
+      title: "A name and a mission",
+      ref: "Matthew 1:18–25",
+      line: "He came to save.",
+      gist: "Before Jesus is born, his name announces his purpose: to save.",
     },
     {
-      date: "2026-11-22",
-      title: "Come and see",
-      clue: ["", "Come", " and see"],
-      line: "There’s something beautiful about discovering God’s goodness together.",
-      gist: "There’s something beautiful about discovering God’s goodness together. In Come and see, we’ll explore how to invite others into a community learning to know, love, and follow Jesus. More than an invitation to attend a service, it’s an invitation to discover God’s beauty with us, and to offer a genuine welcome as people explore for themselves.",
+      date: "2026-12-20",
+      title: "A Savior for you",
+      ref: "Luke 2:1–20",
+      line: "He came for you.",
+      gist: "The great announcement of Christmas becomes personal: a Savior has been born “for you.”",
     },
   ] satisfies SeriesWeek[],
-  /** The label over the note. This series' blurb is from the host script, so it is not bylined to John. */
   noteLabel: "ABOUT THE SERIES",
   note: [
-    "Following Jesus moves us toward people, right where they are. Join us for Good Company, a three-week series about sharing everyday life, moving beyond small talk, and inviting others to discover the goodness and beauty of God with us. Together, we’ll explore how to love people genuinely and talk about Jesus naturally, without pressure or pretense.",
+    "Christmas is more than a beautiful birth story. It is the arrival of a Savior, a love that crossed the distance between heaven and earth to bring us close. This December, join us for The Quest, a three-week series exploring the wonder of Jesus coming into our world, the mission that led him from the manger to the cross, and the love that made him willing to give everything for us.",
   ],
   byline: null as string | null,
-  /** Optional (set to null for a series without one). Source: the original the user sent on 2026-11-09
-   *  (1535x1024). Version the filename on every swap: a reused name stays cached. */
+  /** Source: ~/Desktop/IMG_9763.png, only 836x470; the original is still owed (then bump to -v2). */
   poster: {
-    src: "/images/series-good-company-v1.jpg",
-    width: 1535,
-    height: 1024,
-    alt: "Series poster: Good Company in blue and green lettering on dark green, with neon drawings of an ATX sign, a guitar, an armadillo, a bat and a paddleboarder. November 8, Let’s hang. November 15, More than small talk. November 22, Come and see.",
+    src: "/images/series-the-quest-v1.jpg",
+    width: 836,
+    height: 470,
+    alt: "Series poster: The Quest in glowing gold lettering over a night sky, a single star sending a beam of light down to a small hillside town. Love came looking for us. Christmas at Aesthetic, December 6, 13 and 20.",
   } as { src: string; width: number; height: number; alt: string } | null,
 };
 
+/** The invitation the homepage section makes (components/SeriesInvite.tsx), always to the series'
+ *  last Sunday. My draft wording (2026-12-08), for John to approve. */
+export const invite = {
+  question: "Who are you looking for?",
+  greeting: "love came looking for you. Come with me.",
+};
+
 /**
- * The crossword on the homepage (components/SeriesCrossword.tsx, user's pick 2026-11-09, prototype
+ * KEPT, NOT SHOWN since The Quest (2026-12-08): Good Company's grid. The crossword on the homepage (components/SeriesCrossword.tsx, user's pick 2026-11-09, prototype
  * round 4, concept L). GOOD and COMPANY run across; one word from each Sunday's title runs down
  * through them, and they do interlock. Columns 1 to 7, rows 1 to 9; x and y are where a word starts.
  * `n` is the clue number, counted the way a crossword counts (left to right, top to bottom).

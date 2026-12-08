@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/data/site";
-import { series, seriesOver, crossword } from "@/data/series";
+import { series, seriesOver, crossword, type SeriesWeek } from "@/data/series";
 import { austinNow } from "@/components/austin";
 import { usePlayOnce } from "@/components/usePlayOnce";
 
@@ -125,7 +125,7 @@ export function SeriesCrossword({ today }: { today: string }) {
             <ol className="xw-clues" aria-label="In this series">
               {series.weeks.map((w, i) => {
                 const d = down.get(i);
-                const [before, answer, after = ""] = w.clue ?? [w.title ?? "", ""];
+                const [before, answer, after = ""] = (w as SeriesWeek).clue ?? [w.title ?? "", ""];
                 return (
                   <li key={w.date} className={i === now ? "now" : i < cur ? "past" : undefined} aria-current={i === now ? "true" : undefined}>
                     <p className="xw-lbl">
