@@ -196,6 +196,13 @@ export function SeriesInvite({ today }: { today: string }) {
       </div>
 
       <div className="qi-box">
+        {/* the series poster leads the section; the invitation follows it (user, 2026-12-08) */}
+        {series.poster && (
+          <div className="qi-poster">
+            <Image src={series.poster.src} alt={series.poster.alt} width={series.poster.width} height={series.poster.height}
+              sizes="(max-width: 1240px) 100vw, 1180px" />
+          </div>
+        )}
         <div className="qi-grid">
           <div className="qi-head">
             <p className="lbl">
@@ -301,12 +308,6 @@ export function SeriesInvite({ today }: { today: string }) {
       </div>
 
       <div className="ser-note xw-note">
-        {series.poster && (
-          <div className="ser-poster">
-            <Image src={series.poster.src} alt={series.poster.alt} width={series.poster.width} height={series.poster.height}
-              sizes="(max-width: 720px) min(420px, 100vw), 400px" fetchPriority="low" />
-          </div>
-        )}
         <div>
           {now !== null && (
             <div className="xw-this">

@@ -768,6 +768,8 @@ a.gw-day.gw-past{background:var(--c-past);}
    Name a friend, sign the card, send it from your phone. The card is the picture; on a wide sheet it
    sits left with the name field, buttons and weeks beside it. No motion of its own: the pen is it. */
 .qi-box{container-type:inline-size;}
+.qi-poster{border:var(--key);line-height:0;margin-top:24px;}
+.qi-poster img{width:100%;height:auto;}
 .qi-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:24px 32px;
   grid-template-areas:"head" "ask" "card" "act" "weeks";}
 @container (min-width:860px){

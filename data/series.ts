@@ -56,11 +56,11 @@ export const series = {
     "Christmas is more than a beautiful birth story. It is the arrival of a Savior, a love that crossed the distance between heaven and earth to bring us close. This December, join us for The Quest, a three-week series exploring the wonder of Jesus coming into our world, the mission that led him from the manger to the cross, and the love that made him willing to give everything for us.",
   ],
   byline: null as string | null,
-  /** Source: ~/Desktop/IMG_9763.png, only 836x470; the original is still owed (then bump to -v2). */
+  /** Source: ~/Downloads/IMG_9763.PNG, 1672x941 (2026-12-08). Shown as the banner at the top of the section. */
   poster: {
-    src: "/images/series-the-quest-v1.jpg",
-    width: 836,
-    height: 470,
+    src: "/images/series-the-quest-v2.jpg",
+    width: 1672,
+    height: 941,
     alt: "Series poster: The Quest in glowing gold lettering over a night sky, a single star sending a beam of light down to a small hillside town. Love came looking for us. Christmas at Aesthetic, December 6, 13 and 20.",
   } as { src: string; width: number; height: number; alt: string } | null,
 };
