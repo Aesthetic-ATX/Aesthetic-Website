@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
+import { eventsPageOn } from "@/data/pages";
 
 const links = [
   { href: "/", label: "Home" },
@@ -11,7 +12,7 @@ const links = [
   { href: "/groups", label: "Groups" },
   { href: "/events", label: "Events" },   // added 2026-10-19 (user: main nav)
   { href: "/give", label: "Give" },
-];
+].filter((l) => l.href !== "/events" || eventsPageOn);
 
 export function Nav() {
   const [open, setOpen] = useState(false);

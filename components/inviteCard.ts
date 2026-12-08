@@ -74,23 +74,25 @@ export function drawInviteCard(k: HTMLCanvasElement, c: CardInput) {
 
   // header
   x.fillStyle = INK; font(x, 27, false, 700);
-  spaced(x, `AN INVITATION · ${c.kicker}`, 5.5, L, 118);
-  x.save(); x.translate(985, 76); x.scale(0.64, 0.64);
+  // two tiers: a small AN INVITATION over a large CHRISTMAS AT AESTHETIC (user, 2026-12-08)
+  spaced(x, "AN INVITATION", 5.5, L, 100);
+  fit(x, c.kicker, 46, 30, 860, false, 700); spaced(x, c.kicker, 4, L, 154);
+  x.save(); x.translate(985, 86); x.scale(0.68, 0.68);
   const star = new Path2D(STAR);
   x.fillStyle = PAPER; x.fill(star); x.lineWidth = 7; x.lineJoin = "round"; x.strokeStyle = INK; x.stroke(star);
   x.restore();
-  x.fillStyle = INK; x.fillRect(L, 155, R - L - 0, 3);
+  x.fillStyle = INK; x.fillRect(L, 182, R - L - 0, 3);
 
   // the friend's name, then the greeting in two lines
   const [g1, ...rest] = c.greeting.split(/(?<=\.)\s+/);
   const g2 = rest.join(" ");
   const name = `${c.to},`;
   const ns = fit(x, name, 176, 96, R - L - 20, true);
-  const ny = 332 - (176 - ns) * 0.35;
+  const ny = 356 - (176 - ns) * 0.35;
   const nameBottom = ny + x.measureText(name).actualBoundingBoxDescent;
   const gs = fit(x, g1, 80, 52, R - 140 - 20, true);
   // the greeting stands plain, below the name's descender (no loop: user, 2026-12-08)
-  const g1y = Math.max(442, nameBottom + 24 + x.measureText(g1).actualBoundingBoxAscent);
+  const g1y = Math.max(462, nameBottom + 24 + x.measureText(g1).actualBoundingBoxAscent);
   x.fillStyle = INK;
   font(x, ns, true); x.fillText(name, L - 8, ny);
   font(x, gs, true); x.fillText(g1, 138, g1y);

@@ -225,7 +225,8 @@ export function SeriesInvite({ today }: { today: string }) {
           {/* The card. What it says is what the image says. */}
           <div className="qi-card">
             <div className="qi-top">
-              <span>AN INVITATION &middot; {series.kicker}</span>
+              {/* CHRISTMAS AT AESTHETIC carries the weight: it is a Christmas invitation (user, 2026-12-08) */}
+              <p className="qi-kick"><span>AN INVITATION</span><b>{series.kicker}</b></p>
               <svg viewBox="0 0 100 100" aria-hidden="true"><path d={STAR} /></svg>
             </div>
             <p className={`sp qi-to${name ? "" : " empty"}`}>{name || "Friend"},</p>

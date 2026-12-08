@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/data/site";
+import { eventsPageOn } from "@/data/pages";
 import DecodeHeadline from "@/components/DecodeHeadline";
 import { FootPlace } from "@/components/FootPlace";
 import { SeeYouSunday } from "@/components/SeeYouSunday";
@@ -10,7 +11,7 @@ const explore = [
   { href: "/groups", label: "Groups" },
   { href: "/events", label: "Events" },
   { href: "/give", label: "Give" },
-];
+].filter((l) => l.href !== "/events" || eventsPageOn);
 
 function InstagramIcon() {
   return (

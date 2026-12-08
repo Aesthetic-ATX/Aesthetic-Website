@@ -1,5 +1,7 @@
 import { EventsBoard } from "@/components/EventsBoard";
+import { redirect } from "next/navigation";
 import { calendar, phaseOf } from "@/data/calendar";
+import { eventsPageOn } from "@/data/pages";
 import { metaFor } from "@/data/meta";
 import { site } from "@/data/site";
 
@@ -16,6 +18,7 @@ function austinToday() {
 }
 
 export default function Events() {
+  if (!eventsPageOn) redirect("/");   // hidden for now (data/pages.ts)
   const now = austinToday();
   /* Event schema for whatever is still to come at build time, so search results can show the date. */
   const schema = calendar
