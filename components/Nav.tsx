@@ -16,7 +16,11 @@ const links = [
 
 export function Nav() {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  /* Vercel's hourly rebuild of the home page (revalidate = 3600) renders it as "/index", not "/"
+     (live payload, 2026-12-11). The page then shipped with no current link, and hydration does not
+     repair attributes, so the violet pill sat behind a violet "Home". Treat both as home. */
+  const raw = usePathname();
+  const pathname = raw === "/index" ? "/" : raw;
   const active = links.findIndex((l) => l.href === pathname);
   const onVisit = pathname === "/visit" ? "page" : undefined;
   const header = useRef<HTMLElement>(null);
