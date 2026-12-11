@@ -149,6 +149,27 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .nav-desk{display:flex;align-items:center;gap:16px;flex:1;min-width:0;}
 .nav-desk .capsule{margin-inline:auto;}
 .nav-desk .nav-cta{flex:none;}
+/* "New here?" is printed off-register (variant C, the user's pick, 2026-12-11): a sky block sits
+   behind the button, offset down and right like the flyers on Groups. It is a printed block, not a
+   shadow (no blur, no elevation). Pressing pushes the button into its block; on /visit, the page it
+   opens, it stays pressed and prints in ink. The block uses z-index -1 inside the nav's own stacking
+   context (.nav is sticky with z-index 50), so it paints over the bar but under the button. The button
+   moves with top/left, not transform: a transform would make it a stacking context of its own and the
+   block would paint over its violet. 2px keyline here, not 3px, as shown in the prototype. */
+.nav-cta,.nav-cta-mob{--off:6px;position:relative;top:0;left:0;border-width:2px;
+  transition:background-color var(--t-quick) var(--feed),color var(--t-quick) var(--feed),
+    top var(--t-quick) var(--feed),left var(--t-quick) var(--feed);}
+.nav-cta::before,.nav-cta-mob::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--sky);
+  transform:translate(var(--off),var(--off));transition:transform var(--t-quick) var(--feed);}
+@media (hover:hover){
+  .nav-cta:hover,.nav-cta-mob:hover{background:var(--violet);top:var(--off);left:var(--off);}
+  .nav-cta:hover::before,.nav-cta-mob:hover::before{transform:none;}
+}
+.nav-cta:active,.nav-cta-mob:active,.nav-cta[aria-current="page"],.nav-cta-mob[aria-current="page"]{top:var(--off);left:var(--off);}
+.nav-cta:active::before,.nav-cta-mob:active::before,
+.nav-cta[aria-current="page"]::before,.nav-cta-mob[aria-current="page"]::before{transform:none;}
+.nav-cta[aria-current="page"],.nav-cta-mob[aria-current="page"]{background:var(--ink);}
+@media (prefers-reduced-motion:reduce){.nav-cta,.nav-cta-mob,.nav-cta::before,.nav-cta-mob::before{transition:none;}}
 .nav-cta{min-height:48px;padding:12px 24px;}
 .nav-cta-mob{display:none;}
 .ser-read{display:none;}
@@ -1397,7 +1418,7 @@ a.gw-day.gw-past{background:var(--c-past);}
    earlier with the same specificity would lose to them. */
 @media (max-width:1023px){
   /* the one call to action stays in the bar, beside the menu */
-  .nav-cta-mob{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;margin-left:auto;font-size:12px;letter-spacing:.08em;}
+  .nav-cta-mob{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;margin-left:auto;font-size:12px;letter-spacing:.08em;--off:4px;}
   .nav-in{gap:12px;}
 }
 @media (max-width:600px){
