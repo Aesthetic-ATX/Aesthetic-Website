@@ -3,23 +3,29 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/data/site";
 import { austinNow } from "@/components/austin";
+import { addDays, isClosed, nextOpenSunday } from "@/data/holidays";
 import { usePlayOnce } from "@/components/usePlayOnce";
 
 const hm = (t: string) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const OPENS = hm(site.serviceHours.opens), CLOSES = hm(site.serviceHours.closes);
 const DOORS = site.service.doors.replace(/am$/i, "");   // "10:30"
 
-/** The countdown under "See you Sunday.", in Austin time. Words near the day, a count before it. */
+/** The countdown under "See you Sunday.", in Austin time. Words near the day, a count before it.
+ *  Sundays with no service (data/holidays.ts, closedSundays) are skipped: on one, the board says so
+ *  and points at the next service (2026-12-11, for the Dec 27 break). */
 function line(): string {
   const n = austinNow();
+  const time = site.service.time.toUpperCase();
   const sunday = n.wd === 6;   // austin.ts counts Monday as 0
-  if (sunday && n.min >= OPENS && n.min < CLOSES) return `WE ARE IN THE ROOM RIGHT NOW · ${site.address.street.toUpperCase()}`;
-  if (sunday && n.min < OPENS) return `TODAY AT ${site.service.time.toUpperCase()} · DOORS ${DOORS}`;
-  if (n.wd === 5) return `TOMORROW AT ${site.service.time.toUpperCase()} · DOORS ${DOORS}`;
-  const days = sunday ? 7 : 6 - n.wd;
-  const next = new Date(n.today); next.setUTCDate(next.getUTCDate() + days);
-  const date = next.toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric" }).toUpperCase();
-  return `IN ${days} DAYS · ${date} · ${site.service.time.toUpperCase()}`;
+  const closedToday = sunday && isClosed(n.iso);
+  if (sunday && !closedToday && n.min >= OPENS && n.min < CLOSES) return `WE ARE IN THE ROOM RIGHT NOW · ${site.address.street.toUpperCase()}`;
+  if (sunday && !closedToday && n.min < OPENS) return `TODAY AT ${time} · DOORS ${DOORS}`;
+  const next = nextOpenSunday(addDays(n.iso, 1));
+  const days = Math.round((Date.parse(next) - Date.parse(n.iso)) / 864e5);
+  const date = new Date(`${next}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric" }).toUpperCase();
+  if (closedToday) return `NO SERVICE TODAY · BACK ${date} · ${time}`;
+  if (days === 1) return `TOMORROW AT ${time} · DOORS ${DOORS}`;
+  return `IN ${days} DAYS · ${date} · ${time}`;
 }
 
 /** The sign's capitals, read aloud in sentence case: "In 6 days · October 25 · 11am". */

@@ -3,6 +3,7 @@ import { preload } from "react-dom";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
+import { HolidayNotice } from "@/components/HolidayNotice";
 import { Footer } from "@/components/Footer";
 import { site } from "@/data/site";
 import { metaFor } from "@/data/meta";
@@ -38,6 +39,10 @@ const schema = {
   sameAs: [site.instagram.url, site.youtube.url],
 };
 
+/* Every page rebuilds hourly (2026-12-11) so the date-driven pieces (the holiday notice under the nav,
+   the holiday board on / and /visit) switch on and off by the Austin date without a deploy. */
+export const revalidate = 3600;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Both faces are self-hosted and small (41KB together). Preloading them means they are
   // usually in hand before first paint, so large type never reflows from a fallback font
@@ -53,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <a className="skip" href="#main">Skip to content</a>
         <Nav />
+        <HolidayNotice />
         <main id="main">{children}</main>
         <Footer />
         {/* Vercel Web Analytics (2026-09-29): cookieless page views, so no consent banner */}

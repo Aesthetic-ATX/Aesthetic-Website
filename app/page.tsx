@@ -1,6 +1,6 @@
 import { getImageProps } from "next/image";
 import Link from "next/link";
-import { Fragment, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { site } from "@/data/site";
 import { SeriesInvite } from "@/components/SeriesInvite";
 import { seriesOver } from "@/data/series";
@@ -8,12 +8,14 @@ import { hats } from "@/data/hats";
 import { HatsTeaser } from "@/components/HatsTeaser";
 import { TaglineBlank } from "@/components/TaglineBlank";
 import { VisitTeaser } from "@/components/VisitTeaser";
-import { AboutViewfinder } from "@/components/AboutViewfinder";
+import { PlayOnce } from "@/components/PlayOnce";
+import { HolidayBoard } from "@/components/HolidayBoard";
+import { FastingWeek } from "@/components/FastingWeek";
+import { austinToday } from "@/components/today";
+import { fasting, holidays, inRange } from "@/data/holidays";
 
-/** DUMMY COPY, drawn from the existing About text until the church writes the final line.
- *  Both phrases come from the approved .docx. "Take a next step" was cut in the 2026-09-22
- *  anti-slop pass: stock church phrasing, and it was mine, not the church's. */
-const statement = ["Explore faith", "Grow at your own pace"];
+/** The church sentence as pairs: each wrong idea beside the true one (DUMMY COPY, from the approved .docx). */
+const ledger: [string, string][] = [["distant", "present"], ["boring", "creative"], ["disconnected", "actively involved"]];
 
 const heroAlt =
   "A musician plays bass on stage at a table of pedals, in front of green and yellow chevron projections, beside the words come as you are";
@@ -24,12 +26,11 @@ const { props: { srcSet: heroMobile, ...heroRest } } = getImageProps({ ...heroCo
 /* Rebuilt hourly, so the series section drops out on the Monday after its last Sunday without a deploy. */
 export const revalidate = 3600;
 
-/** Today in Austin as "YYYY-MM-DD", on the server (components/austin.ts is browser-only). */
-const austinToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date());
-
 export default function Home() {
   const today = austinToday();
   const showSeries = !seriesOver(today);
+  const showHolidays = inRange(today, holidays.from, holidays.to);
+  const showFasting = inRange(today, fasting.from, fasting.to);
   // No preload() for the hero (removed 2026-10-28): every page prefetches "/" for the nav, and the
   // prefetch carried the hint, so each page downloaded this photo at high priority. The <picture> is
   // in the first HTML with fetchPriority high, which the browser's preload scanner already finds.
@@ -74,60 +75,47 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About preview. Text only: label left, two-line heading right, paragraph
-          under the label, then a centred closing statement. Background #F8FFEF was
-          added to the palette (tried 2026-09-16, approved 2026-09-28). */}
-      {/* Motion (2026-11-10, user's pick, the viewfinder): the crop marks find the word "beauty",
-          widen to the first line, then to the whole heading, and the type turns to ink as the frame
-          reaches it; the paragraph corrects itself, the closing lines ink in. Plays once; tokens only. */}
-      <AboutViewfinder className="about f-about ab" aria-labelledby="about-title">
-        <div className="wrap">
-          <div className="about-grid">
-            <span className="lbl about-lbl">ABOUT AESTHETIC</span>
-            <h2 className="about-title" id="about-title">
-              <span className="crop">
-                <i className="cm tl" aria-hidden /><i className="cm tr" aria-hidden /><i className="cm bl" aria-hidden /><i className="cm br" aria-hidden />
-                {/* DUMMY COPY: shortened from the mission so it sets on two lines. */}
-                {/* three pieces so the frame can find "beauty" first (vf-line = what it widens to next) */}
-                <span className="vf-line"><span className="vf">The</span> <span className="vf vf-word">beauty</span> <span className="vf">of God,</span></span>
-                <br />
-                {/* two inks, in register with a hairline sky trap left showing */}
-                <em className="sp reg">
-                  <span className="reg-sky" aria-hidden>in life and culture.</span>
-                  <span className="reg-ink">in life and culture.</span>
-                </em>
-              </span>
-            </h2>
-            <div className="about-copy">
-              {/* DUMMY COPY: final wording to be decided by the church. */}
-              {/* the paragraph corrects itself: the old words struck, the true ones inked green */}
-              <p className="bd">
-                We believe God is not <span className="pm-x" style={{ "--k": 0 } as CSSProperties}>distant</span>,{" "}
-                <span className="pm-x" style={{ "--k": 1 } as CSSProperties}>boring</span>, or{" "}
-                <span className="pm-x" style={{ "--k": 2 } as CSSProperties}>disconnected</span> from everyday life. He is{" "}
-                <span className="pm-y" style={{ "--k": 0 } as CSSProperties}>creative</span>,{" "}
-                <span className="pm-y" style={{ "--k": 1 } as CSSProperties}>present</span>, and{" "}
-                <span className="pm-y" style={{ "--k": 2 } as CSSProperties}>actively involved</span> in people&rsquo;s stories.
-              </p>
-              <Link href="/about" className="btn btn-o">Meet the church</Link>
-            </div>
-          </div>
+      {/* Holiday schedule (2026-12-11): straight after the hero while the window is open, because it is
+          time-sensitive (Dec 14 to Jan 3), then the Week of Prayer & Fasting strip (Jan 4 to 10). */}
+      {showHolidays && (
+        <section className="sec sec-holidays" id="holidays">
+          <div className="wrap"><HolidayBoard today={today} /></div>
+        </section>
+      )}
+      {showFasting && (
+        <section className="sec sec-holidays" id="fasting">
+          <div className="wrap"><FastingWeek today={today} /></div>
+        </section>
+      )}
 
-          {/* DUMMY COPY */}
-          <p className="sp statement">
-            {statement.map((part, i) => (
-              <Fragment key={part}>
-                {i > 0 && <span className="statement-dot" aria-hidden>&middot;</span>}
-                <span className="statement-part">{part}</span>
-              </Fragment>
+      {/* About preview, "Not / Is" (variant B, the user's pick, 2026-12-11; replaces the viewfinder of
+          2026-11-10). One left edge: label, heading, then the church's sentence as a ledger of three
+          wrong ideas about God, each beside the true one. The ledger is decoration for sighted readers;
+          the sr-only paragraph keeps the church's own sentence for screen readers and search. Motion,
+          once: row by row, the wrong word is struck, then the true one is inked over its green mark. */}
+      <PlayOnce className="about f-about lg" aria-labelledby="about-title" threshold={0.3}>
+        <div className="wrap">
+          <span className="lbl">ABOUT AESTHETIC</span>
+          {/* DUMMY COPY: shortened from the mission so it sets on two lines. */}
+          <h2 className="about-title" id="about-title">The beauty of God, <em className="sp">in life and culture.</em></h2>
+          {/* DUMMY COPY: final wording to be decided by the church. */}
+          <p className="sr-only">We believe God is not distant, boring, or disconnected from everyday life. He is creative, present, and actively involved in people&rsquo;s stories.</p>
+          <div className="ledger" aria-hidden="true">
+            <span className="lg-h">GOD IS NOT</span><span className="lg-h" /><span className="lg-h">HE IS</span>
+            {ledger.map(([no, yes], k) => (
+              <div className="lg-row" key={no} style={{ "--k": k } as CSSProperties}>
+                <span className="lg-no"><s>{no}</s></span>
+                <span className="lg-to">&rarr;</span>
+                <span className="lg-yes sp">{yes.split(" ").map((w) => <span className="lg-w" key={w}>{w}</span>)}</span>
+              </div>
             ))}
-          </p>
-          <div className="highlight-row">
-            <span className="lbl highlight-lbl">FAITH IS NOT MEANT TO FEEL FORCED</span>{" "}
-            <span className="sp highlight">make room to explore it.</span>
+          </div>
+          <div className="lg-foot">
+            <p aria-hidden="true">in people&rsquo;s stories.</p>
+            <Link href="/about" className="btn btn-o">Meet the church</Link>
           </div>
         </div>
-      </AboutViewfinder>
+      </PlayOnce>
 
       {/* The current series (2026-10-19, replaced the weekly message card; a crossword for Good
           Company, 2026-11-09; the signed invitation for The Quest, 2026-12-08). Above the tagline so the newest thing on the page comes first. Left out between series. */}

@@ -294,69 +294,97 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 @media (max-width:820px){ .mv{--seal:min(320px,calc(100vw - 40px));grid-template-columns:1fr;} .seal{justify-self:center;} .mv-vision{padding-top:0;} }
 @media (prefers-reduced-motion:reduce){ .seal-ring{animation:none;} }   /* usePlayOnce never arms the stamp under reduced motion */
 
-/* about preview: text only ------------------------------------------ */
+/* about preview: "Not / Is" (variant B, the user's pick, 2026-12-11) --------------------------
+   One left edge: the label, the heading, then the church's sentence as a ledger: three wrong ideas
+   about God struck in grey, each beside the true one inked over a green mark (black on green 15.87:1),
+   then "in people's stories." beside the button. It replaces the 2026-11-10 viewfinder and drops the
+   crop marks, the sky trap and the two closing lines (six effects, three alignments; audit 2026-12-11). */
 .f-about{background:var(--about-exp);}
 /* #F8FFEF measures 1.0:1 against the sheet, so the hairline marks where the field ends */
 .about{padding:clamp(72px,9vw,120px) var(--pad);border-bottom:var(--hair);}
-.about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(24px,4.5vw,64px);row-gap:48px;}
-.about-lbl{grid-column:1 / 5;grid-row:1;padding-top:16px;}
-.about-title{grid-column:6 / 13;grid-row:1;margin:0;font-size:clamp(38px,5vw,64px);font-weight:700;
-  line-height:1.02;letter-spacing:-.03em;text-wrap:balance;}
-.about-title em{display:inline-block;margin-top:.08em;font-size:1.06em;letter-spacing:-.01em;}
-.about-copy{grid-column:1 / 6;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;gap:24px;}
-.about-copy .bd{max-width:48ch;}
-.statement{margin:clamp(72px,9vw,112px) 0 0;text-align:center;font-size:clamp(26px,2.6vw,36px);line-height:1.25;}
-.statement-part{white-space:nowrap;}
-.statement-dot{display:inline-block;margin:0 .45em;font-family:'Jost',system-ui,sans-serif;font-style:normal;}
-.highlight-row{margin-top:32px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 24px;}
-.highlight-lbl{letter-spacing:.18em;text-align:center;text-wrap:balance;}
-.highlight{background:var(--green);padding:8px 24px;font-size:clamp(22px,2vw,28px);line-height:1.2;}
-/* About story: the viewfinder (2026-11-10, user's pick, prototypes/home-about-motion option A; it replaced
-   the 2026-10-19 wipe and two-plate registration, which the user found too slow, with the paragraph and
-   closing lines lagging). The finished print is the default (server, reduced motion); .armed hides,
-   .play runs once. Beats, all from the tokens: the heading waits as a faint ghost; the crop marks find
-   the word "beauty", widen to the first line, then to the whole heading, and the type turns to ink as
-   the frame reaches it; the paragraph inks in while the frame is still widening and corrects itself
-   (struck, then inked green); the closing lines ink in. About 2.3 seconds. Where each mark starts and
-   pauses is measured by components/AboutViewfinder.tsx (--x0/--y0, --x1/--y1: offsets from its corner);
-   without them the marks simply draw in place. */
-.ab{--d:calc(1.75 * var(--t-slow));--copy:calc(var(--t-base) + 4 * var(--t-step));
-  --fix:calc(var(--t-slow) + 4 * var(--t-step));--close:calc(var(--t-slow) + 2 * var(--t-step));}
-.crop{position:relative;display:inline-block;padding:.16em .22em;margin-left:-.22em;}
-/* crop marks are hairlines (--hair), as on a press sheet; the strike matches the /about proof marks (.09em) */
-.cm{position:absolute;width:clamp(14px,1.6vw,22px);height:clamp(14px,1.6vw,22px);border:0 solid var(--ink);}
-.cm.tl{left:0;top:0;border-left-width:1px;border-top-width:1px;transform-origin:0 0;}
-.cm.tr{right:0;top:0;border-right-width:1px;border-top-width:1px;transform-origin:100% 0;}
-.cm.bl{left:0;bottom:0;border-left-width:1px;border-bottom-width:1px;transform-origin:0 100%;}
-.cm.br{right:0;bottom:0;border-right-width:1px;border-bottom-width:1px;transform-origin:100% 100%;}
-.reg{position:relative;}
-.reg-sky{position:absolute;left:0;top:0;right:0;color:var(--sky);transform:translate(.04em,.035em);}   /* wraps with the black line (it ran on as one line at 320px until 2026-11-10) */
-.reg-ink{position:relative;display:inline-block;}
-.about-copy .bd{position:relative;z-index:0;}
-.pm-x{position:relative;}
-.pm-x::after{content:"";position:absolute;left:-.05em;right:-.05em;top:55%;height:.09em;background:var(--ink);transform-origin:left;}
-.pm-y{position:relative;padding:0 .1em;white-space:nowrap;}   /* a highlight that wrapped lost its green (seen at 320px, 2026-11-10) */
-.pm-y::before{content:"";position:absolute;inset:.1em -.02em 0;background:var(--green);z-index:-1;transform-origin:left;}   /* black on green 15.87:1 */
-.ab.armed .cm{transform:translate(var(--x0,0px),var(--y0,0px)) scale(0);}
-.ab.armed .about-lbl,.ab.armed .about-copy,.ab.armed .statement,.ab.armed .highlight-row{clip-path:inset(-20% 100% -20% -6%);}
-.ab.armed .crop .vf,.ab.armed .reg{opacity:.14;}
-.ab.armed .pm-x::after,.ab.armed .pm-y::before{transform:scaleX(0);}
-.ab.play .cm{transform:none;animation:vf var(--d) var(--feed) both;}
-@keyframes vf{
-  0%{transform:translate(var(--x0,0px),var(--y0,0px)) scale(0);}
-  14%,32%{transform:translate(var(--x0,0px),var(--y0,0px)) scale(1);}
-  58%,70%{transform:translate(var(--x1,0px),var(--y1,0px)) scale(1);}
-  100%{transform:none;}
+.about-title{margin:16px 0 0;font-size:clamp(38px,5vw,64px);font-weight:700;line-height:1.02;letter-spacing:-.03em;text-wrap:balance;}
+.about-title em{font-size:1.06em;letter-spacing:-.01em;}
+.ledger{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);margin-top:clamp(32px,4vw,48px);border-top:var(--key);}
+.lg-row{display:contents;}
+.ledger>.lg-h,.lg-row>*{display:flex;align-items:center;min-height:clamp(56px,7vw,88px);border-bottom:var(--hair);}
+.ledger>.lg-h{min-height:48px;font-size:13px;font-weight:700;letter-spacing:.12em;}
+.lg-no{font-size:clamp(20px,3.2vw,40px);font-weight:700;color:var(--muted-exp);}   /* 7:1 on the field */
+.lg-no s{position:relative;text-decoration:none;}
+.lg-no s::after{content:"";position:absolute;left:-.04em;right:-.04em;top:52%;height:.08em;background:var(--ink);transform-origin:left;}
+.lg-to{justify-content:center;padding:0 clamp(12px,3vw,40px);font-size:clamp(18px,2vw,24px);}
+.lg-yes{flex-wrap:wrap;column-gap:.25em;font-size:clamp(24px,3.8vw,52px);line-height:1.1;}
+.lg-w{position:relative;z-index:0;padding:0 .08em;white-space:nowrap;}
+.lg-w::before{content:"";position:absolute;inset:.48em 0 .06em;background:var(--green);z-index:-1;transform-origin:left;}
+.lg-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 32px;margin-top:clamp(24px,3vw,32px);}
+.lg-foot p{margin:0;font-size:clamp(18px,1.6vw,20px);}
+/* motion, once: row by row the wrong word is struck, then the true one inks in over its mark (~1.6s) */
+.lg{--row:calc(var(--t-base) + 2 * var(--t-step));}
+.lg.armed .lg-no s::after,.lg.armed .lg-w::before{transform:scaleX(0);}
+.lg.armed .lg-yes{opacity:.14;}
+.lg.play .lg-no s::after{transform:none;transition:transform var(--t-base) var(--feed) calc(var(--k) * var(--row));}
+.lg.play .lg-yes{opacity:1;transition:opacity var(--t-base) var(--feed) calc(var(--k) * var(--row) + 4 * var(--t-step));}
+.lg.play .lg-w::before{transform:none;transition:transform var(--t-base) var(--feed) calc(var(--k) * var(--row) + 4 * var(--t-step));}
+
+/* holiday schedule (2026-12-11) ------------------------------------------------------------------
+   The notice: one line on a stone slip under the nav, every page, Dec 14 to Jan 3, torn along the
+   bottom (the site's tear line). */
+.hn{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 16px;padding:12px var(--pad);
+  background:var(--neutral);border-bottom:2px dashed var(--ink);font-size:15px;font-weight:500;text-align:center;}
+.hn-k{font-size:12px;letter-spacing:.12em;}
+.hn a{font-weight:700;}
+/* The board (variant H2): the footer's plastic letters on plain black felt, in an ink frame on the
+   sheet. Rows left-aligned, the list centred. A closed or past Sunday prints grey (#A3A3A3, 8.3:1 on
+   ink); the fasting line prints sky (11.65:1 on ink); the fallen letters lie at the foot. */
+.sec-holidays{padding-bottom:0;}
+.hb{border:var(--key);padding:clamp(8px,1.2vw,16px);background:var(--sheet);}
+.hb-felt{position:relative;background:var(--ink);padding:clamp(28px,4vw,56px) clamp(16px,3vw,40px) clamp(32px,4vw,56px);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2vw,28px);}
+.hb-felt p{margin:0;}
+.hb b{display:inline-block;width:.74em;text-align:center;font-weight:700;line-height:1;color:var(--sheet);}
+.hb .lb-word{display:inline-flex;gap:.06em;white-space:nowrap;}
+.hb b.n{width:.4em;}
+.hb-title{font-size:clamp(20px,3.4vw,44px);display:flex;flex-wrap:wrap;justify-content:center;gap:.2em .5em;}
+.hb-list{display:grid;gap:clamp(12px,1.6vw,20px);}
+.hb-row{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:1.2em;font-size:clamp(15px,2.4vw,30px);}
+.hb-row span{display:flex;flex-wrap:wrap;gap:.2em .5em;}
+.hb-row.dim b{color:var(--quiet-dark-exp);}
+.hb-next{font-size:clamp(14px,1.9vw,24px);display:flex;flex-wrap:wrap;justify-content:center;gap:.2em .5em;}
+.hb-next b{color:var(--sky);}
+.hb-fallen{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(8px,1.2vw,16px);display:flex;gap:4px;font-size:clamp(12px,1.2vw,16px);}
+.hb-fallen b{color:var(--quiet-dark-exp);}
+.hb-fallen b:nth-child(1){transform:rotate(16deg);}
+.hb-fallen b:nth-child(2){transform:rotate(-24deg) translateY(2px);}
+.hb-fallen b:nth-child(3){transform:rotate(80deg);}
+.hb-fallen b:nth-child(4){transform:rotate(-8deg) translateY(1px);}
+/* the compact board on /visit, under the opener */
+.visit-hb{margin:clamp(32px,4vw,48px) 0;}
+.hb-sm .hb-title{font-size:clamp(16px,2.2vw,28px);}
+.hb-sm .hb-row{font-size:clamp(13px,1.7vw,20px);}
+.hb-sm .hb-next{font-size:clamp(12px,1.4vw,17px);}
+@media (max-width:600px){
+  .hb-row{grid-template-columns:auto;row-gap:8px;}   /* date over note: the two together outgrow a phone */
+  .hb-row+.hb-row{padding-top:12px;}
 }
-.ab.play .about-lbl,.ab.play .about-copy,.ab.play .statement,.ab.play .highlight-row{clip-path:inset(-20% -6% -20% -6%);transition:clip-path var(--t-slow) var(--feed);}
-.ab.play .crop .vf,.ab.play .reg{opacity:1;transition:opacity var(--t-base) var(--feed) calc(var(--d) * .5);}
-.ab.play .crop .vf-word{transition-delay:calc(var(--d) * .12);}
-.ab.play .reg{transition-delay:calc(var(--d) * .88);}
-.ab.play .about-copy{transition-delay:var(--copy);}
-.ab.play .pm-x::after{transform:none;transition:transform var(--t-base) var(--feed) calc(var(--fix) + var(--k) * 2 * var(--t-step));}
-.ab.play .pm-y::before{transform:none;transition:transform var(--t-base) var(--feed) calc(var(--fix) + 6 * var(--t-step) + var(--k) * 2 * var(--t-step));}
-.ab.play .statement{transition-delay:var(--close);}
-.ab.play .highlight-row{transition-delay:calc(var(--close) + 4 * var(--t-step));}
+/* The fasting week (variant F1): seven days in one keylined strip; days gone by on stone, today in ink. */
+.fw-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;margin-bottom:16px;}
+.fw-head .lbl{margin:0;}
+.fw-h{margin:8px 0 0;font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;}
+.fw-line{margin:0;font-size:clamp(17px,1.6vw,20px);}
+.fw-days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:var(--key);}
+.fw-days li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-right:var(--hair);background:var(--white);text-align:center;}
+.fw-days li:last-child{border-right:0;}
+.fw-n{font-size:12px;font-weight:700;letter-spacing:.1em;}
+.fw-d{font-size:clamp(24px,3.6vw,40px);font-weight:700;line-height:1.1;}
+.fw-k{font-size:12px;font-weight:700;letter-spacing:.06em;}
+.fw-days li.done{background:var(--neutral);color:var(--muted-exp);}
+.fw-days li.today{background:var(--ink);color:var(--white);}
+.fw-notes{display:none;}
+@media (max-width:600px){
+  .fw-n{letter-spacing:.02em;}
+  .fw-days .fw-k{display:none;}
+  .fw-notes{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:12px 0 0;padding:0;font-size:13px;font-weight:500;letter-spacing:.04em;}
+  .fw-notes b{letter-spacing:.08em;}
+}
 
 /* about page: values as an order of service, beliefs as a wall ---------- */
 /* page grounds: --page also colours anything cut out of the page, like ticket notches */
@@ -1081,10 +1109,6 @@ a.gw-day.gw-past{background:var(--c-past);}
   .found{grid-template-columns:1fr;}
   .course:nth-child(even){padding:0 4%;}
   .value-row{grid-template-columns:1fr;}
-  .about-lbl,.about-title,.about-copy{grid-column:1 / -1;grid-row:auto;}
-  .about-lbl{padding-top:0;}
-  .about-grid{row-gap:24px;}
-  .about-copy{margin-top:16px;}
   .s-even,.s-bio{grid-template-columns:1fr;}
   .s-bio-flip>:first-child{order:0;}
 }
@@ -1098,11 +1122,8 @@ a.gw-day.gw-past{background:var(--c-past);}
   .course{flex-wrap:wrap;}
   .stone{flex-basis:48%;margin-top:-3px;}
   .stone.base{flex-basis:100%;}
-  .statement-part{display:block;}
-  .statement-dot{display:none;}
-  .highlight-row{flex-direction:column;}
   .btn{width:100%;}
-  .hero-actions .btn,.about-copy .btn,.teaser-body .btn,.hats-tz-btn{width:auto;}   /* full width read as a pop-up bar */
+  .hero-actions .btn,.lg-foot .btn,.teaser-body .btn,.hats-tz-btn{width:auto;}   /* full width read as a pop-up bar */
   .foot-top{grid-template-columns:1fr;gap:36px;}
   .foot-refs{grid-template-columns:1fr;}
   /* phones: the pause button moves under the headline instead of over it */
