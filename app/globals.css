@@ -332,38 +332,34 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
   background:var(--neutral);border-bottom:2px dashed var(--ink);font-size:15px;font-weight:500;text-align:center;}
 .hn-k{font-size:12px;letter-spacing:.12em;}
 .hn a{font-weight:700;}
-/* The board (variant H2): the footer's plastic letters on plain black felt, in an ink frame on the
-   sheet. Rows left-aligned, the list centred. A closed or past Sunday prints grey (#A3A3A3, 8.3:1 on
-   ink); the fasting line prints sky (11.65:1 on ink); the fallen letters lie at the foot. */
+/* The board (variant H1, "leaves on the wire"; it replaced the letterboard the same day): three Sunday
+   leaves clipped to the Groups page's 3px ink wire, each a degree or so off true. The closed Sunday is
+   stone with grey type (#595959, 6.2:1 on stone) under an ink stamp; past Sundays the same without the
+   stamp; the next Sunday wears an ink NEXT tag. The clip is a square ink tab (square corners only). */
 .sec-holidays{padding-bottom:0;}
-.hb{border:var(--key);padding:clamp(8px,1.2vw,16px);background:var(--sheet);}
-.hb-felt{position:relative;background:var(--ink);padding:clamp(28px,4vw,56px) clamp(16px,3vw,40px) clamp(32px,4vw,56px);
-  display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2vw,28px);}
-.hb-felt p{margin:0;}
-.hb b{display:inline-block;width:.74em;text-align:center;font-weight:700;line-height:1;color:var(--sheet);}
-.hb .lb-word{display:inline-flex;gap:.06em;white-space:nowrap;}
-.hb b.n{width:.4em;}
-.hb-title{font-size:clamp(20px,3.4vw,44px);display:flex;flex-wrap:wrap;justify-content:center;gap:.2em .5em;}
-.hb-list{display:grid;gap:clamp(12px,1.6vw,20px);}
-.hb-row{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:1.2em;font-size:clamp(15px,2.4vw,30px);}
-.hb-row span{display:flex;flex-wrap:wrap;gap:.2em .5em;}
-.hb-row.dim b{color:var(--quiet-dark-exp);}
-.hb-next{font-size:clamp(14px,1.9vw,24px);display:flex;flex-wrap:wrap;justify-content:center;gap:.2em .5em;}
-.hb-next b{color:var(--sky);}
-.hb-fallen{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(8px,1.2vw,16px);display:flex;gap:4px;font-size:clamp(12px,1.2vw,16px);}
-.hb-fallen b{color:var(--quiet-dark-exp);}
-.hb-fallen b:nth-child(1){transform:rotate(16deg);}
-.hb-fallen b:nth-child(2){transform:rotate(-24deg) translateY(2px);}
-.hb-fallen b:nth-child(3){transform:rotate(80deg);}
-.hb-fallen b:nth-child(4){transform:rotate(-8deg) translateY(1px);}
-/* the compact board on /visit, under the opener */
+.hw-lbl{margin:0;}
+.hw-wire{position:relative;list-style:none;margin:0;padding:36px 8px 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,32px);}
+.hw-wire::before{content:"";position:absolute;left:0;right:0;top:16px;border-top:var(--key);}
+.hw-leaf{position:relative;display:flex;flex-direction:column;align-items:center;padding:20px 16px 16px;background:var(--white);border:var(--key);text-align:center;transform:rotate(var(--t,0deg));}
+.hw-leaf::before{content:"";position:absolute;top:-24px;left:50%;width:12px;height:28px;margin-left:-6px;background:var(--ink);}
+.hw-m{font-size:13px;font-weight:700;letter-spacing:.14em;}
+.hw-d{font-size:clamp(48px,7vw,84px);font-weight:800;line-height:1;}
+.hw-w{margin-top:4px;font-size:13px;font-weight:700;letter-spacing:.12em;}
+.hw-s{margin-top:8px;font-size:clamp(17px,1.6vw,20px);line-height:1.25;}
+.hw-leaf.off,.hw-leaf.past{background:var(--neutral);color:var(--muted-exp);border-color:var(--muted-exp);}
+.hw-stamp{margin-top:4px;padding:4px 12px;border:var(--key);color:var(--ink);font-size:15px;font-weight:800;letter-spacing:.14em;line-height:1.2;transform:rotate(-6deg);}
+.hw-next{position:absolute;top:-12px;right:-12px;padding:4px 8px;background:var(--ink);color:var(--white);font-size:12px;font-weight:700;letter-spacing:.12em;line-height:1.2;}
+.hw-then{margin:32px 0 0;text-align:center;font-size:clamp(17px,1.6vw,20px);}
+.hw-then .sp{font-size:1.2em;white-space:nowrap;}
+/* the compact version on /visit, under the opener */
 .visit-hb{margin:clamp(32px,4vw,48px) 0;}
-.hb-sm .hb-title{font-size:clamp(16px,2.2vw,28px);}
-.hb-sm .hb-row{font-size:clamp(13px,1.7vw,20px);}
-.hb-sm .hb-next{font-size:clamp(12px,1.4vw,17px);}
+.hw-sm .hw-d{font-size:clamp(40px,5vw,60px);}
+.hw-sm .hw-s{font-size:17px;}
+.hw-sm .hw-then{margin-top:24px;}
 @media (max-width:600px){
-  .hb-row{grid-template-columns:auto;row-gap:8px;}   /* date over note: the two together outgrow a phone */
-  .hb-row+.hb-row{padding-top:12px;}
+  /* stacked, the wire runs down behind the leaves so each one still hangs from it */
+  .hw-wire{grid-template-columns:minmax(0,1fr);max-width:320px;margin:0 auto;gap:36px;padding-top:36px;}
+  .hw-wire::before{left:50%;right:auto;top:0;bottom:24px;border-top:0;border-left:var(--key);margin-left:-1.5px;}
 }
 /* The fasting week (variant F1): seven days in one keylined strip; days gone by on stone, today in ink. */
 .fw-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;margin-bottom:16px;}

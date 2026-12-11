@@ -3,7 +3,7 @@
  * Everything here switches on and off by the Austin date, so nothing needs editing on the day:
  *  - `closedSundays` stops the footer countdown pointing people at a Sunday with no service.
  *  - `holidays` drives the notice under the nav (every page), the letterboard on the homepage
- *    straight after the hero, and the compact board on /visit, from `from` to `to` inclusive.
+ *    straight after the hero, and the compact version on /visit, from `from` to `to` inclusive.
  *  - `fasting` takes the homepage slot from `from` to `to` as a seven-day strip.
  * Dates are Austin dates, yyyy-mm-dd. Copy rules: no em dashes.
  */
@@ -11,20 +11,17 @@
 /** Sundays with no service. The footer countdown and the notice skip these. */
 export const closedSundays: string[] = ["2026-12-27"];
 
-export type HolidayRow = { date: string; label: string; note: string; closed?: boolean };
+export type HolidayRow = { date: string; note: string; closed?: boolean };
 
 export const holidays = {
   from: "2026-12-14",
   to: "2027-01-03",
-  title: "HOLIDAY SCHEDULE",
-  /** As the church's graphic prints them. A row whose date has passed prints dim. */
+  /** The church's graphic, one leaf per Sunday. A closed Sunday is stamped NO SERVICE. */
   rows: [
-    { date: "2026-12-20", label: "SUN 12/20", note: "LAST SERVICE OF 2026" },
-    { date: "2026-12-27", label: "SUN 12/27", note: "NO SERVICE", closed: true },
-    { date: "2027-01-03", label: "SUN 1/3", note: "FIRST SERVICE OF 2027" },
+    { date: "2026-12-20", note: "Last service of 2026" },
+    { date: "2026-12-27", note: "No service", closed: true },
+    { date: "2027-01-03", note: "First service of 2027" },
   ] as HolidayRow[],
-  /** The board's last line, in sky, announcing the fasting week. */
-  next: "PRAYER & FASTING · JAN\u00a04–10",   // the no-break space keeps "JAN 4–10" on one line
 };
 
 export const fasting = {
