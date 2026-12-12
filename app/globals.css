@@ -294,36 +294,62 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 @media (max-width:820px){ .mv{--seal:min(320px,calc(100vw - 40px));grid-template-columns:1fr;} .seal{justify-self:center;} .mv-vision{padding-top:0;} }
 @media (prefers-reduced-motion:reduce){ .seal-ring{animation:none;} }   /* usePlayOnce never arms the stamp under reduced motion */
 
-/* about preview: "Not / Is" (variant B, the user's pick, 2026-12-11) --------------------------
-   One left edge: the label, the heading, then the church's sentence as a ledger: three wrong ideas
-   about God struck in grey, each beside the true one inked over a green mark (black on green 15.87:1),
-   then "in people's stories." beside the button. It replaces the 2026-11-10 viewfinder and drops the
-   crop marks, the sky trap and the two closing lines (six effects, three alignments; audit 2026-12-11). */
+/* about preview: "The rumors" (2026-12-11, user's pick, prototypes/about-b.html) ---------------------
+   The sentence frame said once (grey "God is...", then the green "Actually, He's..." stamp), then three taped
+   notes that fill it in: the rumor struck in grey, the truth stamped in green. It replaced the Not / Is ledger,
+   whose ruled rows echoed Our Values on /about. */
 .f-about{background:var(--about-exp);}
 /* #F8FFEF measures 1.0:1 against the sheet, so the hairline marks where the field ends */
-.about{padding:clamp(72px,9vw,120px) var(--pad);border-bottom:var(--hair);}
+.about{padding:clamp(72px,9vw,120px) var(--pad);border-bottom:var(--hair);overflow-x:hidden;overflow-x:clip;}   /* tilted notes lean past the gutter on phones */
 .about-title{margin:16px 0 0;font-size:clamp(38px,5vw,64px);font-weight:700;line-height:1.02;letter-spacing:-.03em;text-wrap:balance;}
 .about-title em{font-size:1.06em;letter-spacing:-.01em;}
-.ledger{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);margin-top:clamp(32px,4vw,48px);border-top:var(--key);}
-.lg-row{display:contents;}
-.ledger>.lg-h,.lg-row>*{display:flex;align-items:center;min-height:clamp(56px,7vw,88px);border-bottom:var(--hair);}
-.ledger>.lg-h{min-height:48px;font-size:13px;font-weight:700;letter-spacing:.12em;}
-.lg-no{font-size:clamp(20px,3.2vw,40px);font-weight:700;color:var(--muted-exp);}   /* 7:1 on the field */
-.lg-no s{position:relative;text-decoration:none;}
-.lg-no s::after{content:"";position:absolute;left:-.04em;right:-.04em;top:52%;height:.08em;background:var(--ink);transform-origin:left;}
-.lg-to{justify-content:center;padding:0 clamp(12px,3vw,40px);font-size:clamp(18px,2vw,24px);}
-.lg-yes{flex-wrap:wrap;column-gap:.25em;font-size:clamp(24px,3.8vw,52px);line-height:1.1;}
-.lg-w{position:relative;z-index:0;padding:0 .08em;white-space:nowrap;}
-.lg-w::before{content:"";position:absolute;inset:.48em 0 .06em;background:var(--green);z-index:-1;transform-origin:left;}
-.lg-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 32px;margin-top:clamp(24px,3vw,32px);}
-.lg-foot p{margin:0;font-size:clamp(18px,1.6vw,20px);}
-/* motion, once: row by row the wrong word is struck, then the true one inks in over its mark (~1.6s) */
-.lg{--row:calc(var(--t-base) + 2 * var(--t-step));}
-.lg.armed .lg-no s::after,.lg.armed .lg-w::before{transform:scaleX(0);}
-.lg.armed .lg-yes{opacity:.14;}
-.lg.play .lg-no s::after{transform:none;transition:transform var(--t-base) var(--feed) calc(var(--k) * var(--row));}
-.lg.play .lg-yes{opacity:1;transition:opacity var(--t-base) var(--feed) calc(var(--k) * var(--row) + 4 * var(--t-step));}
-.lg.play .lg-w::before{transform:none;transition:transform var(--t-base) var(--feed) calc(var(--k) * var(--row) + 4 * var(--t-step));}
+.rm-sub{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px clamp(24px,4vw,56px);margin-top:clamp(40px,5vw,64px);}
+.rm-sub p{margin:0;line-height:1;}
+.rm-heard span{display:block;font-size:clamp(24px,2.6vw,34px);line-height:1.1;}
+.rm-heard b{display:block;margin-top:4px;font-size:clamp(40px,4.6vw,60px);letter-spacing:-.02em;color:var(--muted-exp);}   /* grey, like the struck words */
+.rm-arrow{font-size:clamp(32px,3.4vw,44px);line-height:1;padding-bottom:4px;}
+.rm-reply{padding-bottom:4px;}
+/* the stamp: black on green 15.87:1, the Groups stamp's 3px key and tilt */
+.rm-stamp{display:inline-block;max-width:100%;padding:4px 12px;border:var(--key);background:var(--green);font-family:'Spectral',Georgia,serif;
+  font-style:italic;font-weight:500;line-height:1.05;white-space:nowrap;transform:rotate(-5deg);}
+.rm-key{font-size:clamp(32px,3.6vw,48px);}
+/* the notes: the Groups flyer (white sheet, key, tilt, a stone block 9px out of register, citron tape) */
+.rm-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);align-items:start;margin-top:clamp(32px,4vw,48px);padding-top:16px;}
+.rm-note{--tilt:0deg;--drop:0px;transform:translateY(var(--drop));}
+.rm-note:nth-child(1){--tilt:-2deg;}
+.rm-note:nth-child(2){--tilt:1.6deg;--drop:36px;}
+.rm-note:nth-child(3){--tilt:-1deg;--drop:12px;}
+.rm-paper{position:relative;transform:rotate(var(--tilt));transform-origin:50% 0;}
+.rm-ink{position:absolute;inset:0;transform:translate(9px,9px);background:var(--neutral);}
+.rm-sheet{position:relative;container-type:inline-size;background:var(--white);border:var(--key);padding:clamp(28px,3vw,36px) clamp(16px,2.2vw,28px) clamp(24px,2.6vw,32px);}
+/* sized from the note's own width, so "disconnected" always sits inside its margins (seen overflowing, 2026-12-11) */
+.rm-no{position:relative;display:inline-block;font-size:clamp(24px,15cqi,44px);font-weight:700;line-height:1.1;color:var(--muted-exp);letter-spacing:-.01em;text-decoration:none;}
+.rm-no::after{content:"";position:absolute;left:-.04em;right:-.04em;top:54%;height:.08em;background:var(--ink);transform-origin:left;}
+.rm-yes{display:block;margin-top:16px;padding-top:20px;border-top:2px dashed var(--ink);}
+.rm-yes .rm-stamp{font-size:clamp(20px,11cqi,40px);}
+.rm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-top:clamp(56px,6vw,80px);}
+.rm-foot p{margin:0;font-size:clamp(19px,1.8vw,22px);}
+/* motion, once (~2.4s): "God is..." inks in and the key stamp presses; the notes pin up (the Groups pin);
+   then note by note the strike draws and the stamp presses down from 1.5x */
+.rm{--beat:calc(var(--t-base) + 2 * var(--t-step));}
+.rm.armed .rm-heard{opacity:.14;}
+.rm.armed .rm-stamp{opacity:0;transform:rotate(-5deg) scale(1.5);}
+.rm.armed .rm-paper{opacity:0;transform:rotate(0deg) translateY(-10px);}
+.rm.armed .rm-no::after{transform:scaleX(0);}
+.rm.play .rm-heard{opacity:1;transition:opacity var(--t-base) var(--feed);}
+.rm.play .rm-stamp{opacity:1;transform:rotate(-5deg);transition:opacity var(--t-quick) var(--feed) var(--at),transform var(--t-base) var(--feed) var(--at);}
+.rm.play .rm-key{--at:calc(4 * var(--t-step));}
+.rm.play .rm-paper{opacity:1;transform:rotate(var(--tilt));
+  transition:opacity var(--t-quick) var(--feed) calc(4 * var(--t-step) + var(--k) * 2 * var(--t-step)),transform var(--t-base) var(--feed) calc(4 * var(--t-step) + var(--k) * 2 * var(--t-step));}
+.rm.play .rm-no::after{transform:none;transition:transform var(--t-base) var(--feed) calc(var(--t-slow) + var(--k) * var(--beat));}
+.rm.play .rm-yes .rm-stamp{--at:calc(var(--t-slow) + var(--k) * var(--beat) + 4 * var(--t-step));}
+@media (max-width:820px){
+  .rm-sub{flex-direction:column;align-items:flex-start;gap:20px;}
+  .rm-arrow{display:none;}
+  .rm-board{grid-template-columns:minmax(0,1fr);gap:44px;max-width:420px;}
+  .rm-note:nth-child(n){--drop:0px;}
+  .rm-note:nth-child(1){--tilt:-1.4deg;} .rm-note:nth-child(2){--tilt:1.2deg;} .rm-note:nth-child(3){--tilt:-.8deg;}
+}
 
 /* holiday schedule (2026-12-11) ------------------------------------------------------------------
    The notice: one line on a stone slip under the nav, every page, Dec 14 to Jan 3, torn along the
@@ -1121,7 +1147,7 @@ a.gw-day.gw-past{background:var(--c-past);}
   .stone{flex-basis:48%;margin-top:-3px;}
   .stone.base{flex-basis:100%;}
   .btn{width:100%;}
-  .hero-actions .btn,.lg-foot .btn,.teaser-body .btn,.hats-tz-btn{width:auto;}   /* full width read as a pop-up bar */
+  .hero-actions .btn,.rm-foot .btn,.teaser-body .btn,.hats-tz-btn{width:auto;}   /* full width read as a pop-up bar */
   .foot-top{grid-template-columns:1fr;gap:36px;}
   .foot-refs{grid-template-columns:1fr;}
   /* phones: the pause button moves under the headline instead of over it */

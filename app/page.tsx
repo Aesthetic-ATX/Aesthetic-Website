@@ -14,8 +14,8 @@ import { FastingWeek } from "@/components/FastingWeek";
 import { austinToday } from "@/components/today";
 import { fasting, holidays, inRange } from "@/data/holidays";
 
-/** The church sentence as pairs: each wrong idea beside the true one (DUMMY COPY, from the approved .docx). */
-const ledger: [string, string][] = [["distant", "present"], ["boring", "creative"], ["disconnected", "actively involved"]];
+/** The rumor and the truth, one note each (DUMMY COPY, from the approved .docx). */
+const rumors: [string, string][] = [["distant", "present"], ["boring", "creative"], ["disconnected", "actively involved"]];
 
 const heroAlt =
   "A musician plays bass on stage at a table of pedals, in front of green and yellow chevron projections, beside the words come as you are";
@@ -88,30 +88,42 @@ export default function Home() {
         </section>
       )}
 
-      {/* About preview, "Not / Is" (variant B, the user's pick, 2026-12-11; replaces the viewfinder of
-          2026-11-10). One left edge: label, heading, then the church's sentence as a ledger of three
-          wrong ideas about God, each beside the true one. The ledger is decoration for sighted readers;
-          the sr-only paragraph keeps the church's own sentence for screen readers and search. Motion,
-          once: row by row, the wrong word is struck, then the true one is inked over its green mark. */}
-      <PlayOnce className="about f-about lg" aria-labelledby="about-title" threshold={0.3}>
+      {/* About preview, "The rumors" (2026-12-11, the user's pick after five rounds, prototypes/about-b.html;
+          it replaced the Not / Is ledger, which echoed the ruled Our Values list on /about). The sentence
+          frame is said once in two halves: grey "You may have heard / God is..." and a green stamp
+          "Actually, He's...". Three taped notes fill it in: the rumor struck (grey, like the first half),
+          the truth stamped (green, like the second). The notes are the Groups flyer: white sheet, 3px key,
+          tilt, a stone block out of register, citron tape. The visual is aria-hidden; the sr-only paragraph
+          carries the sentence. Motion, once: the stamp presses, the notes pin up, then note by note the
+          strike draws and the stamp presses down. */}
+      <PlayOnce className="about f-about rm" aria-labelledby="about-title" threshold={0.25}>
         <div className="wrap">
           <span className="lbl">ABOUT AESTHETIC</span>
           {/* DUMMY COPY: shortened from the mission so it sets on two lines. */}
           <h2 className="about-title" id="about-title">The beauty of God, <em className="sp">in life and culture.</em></h2>
-          {/* DUMMY COPY: final wording to be decided by the church. */}
-          <p className="sr-only">We believe God is not distant, boring, or disconnected from everyday life. He is creative, present, and actively involved in people&rsquo;s stories.</p>
-          <div className="ledger" aria-hidden="true">
-            <span className="lg-h">GOD IS NOT</span><span className="lg-h" /><span className="lg-h">HE IS</span>
-            {ledger.map(([no, yes], k) => (
-              <div className="lg-row" key={no} style={{ "--k": k } as CSSProperties}>
-                <span className="lg-no"><s>{no}</s></span>
-                <span className="lg-to">&rarr;</span>
-                <span className="lg-yes sp">{yes.split(" ").map((w) => <span className="lg-w" key={w}>{w}</span>)}</span>
+          {/* DUMMY COPY (all of this section's lines): final wording to be OK'd by John. */}
+          <p className="sr-only">You may have heard God is distant, boring, or disconnected from everyday life. Actually, He is present, creative, and actively involved. We think God is better than the rumors.</p>
+          <div className="rm-sub" aria-hidden="true">
+            <p className="rm-heard"><span className="sp">You may have heard</span><b>God is&hellip;</b></p>
+            <span className="rm-arrow">&rarr;</span>
+            <p className="rm-reply"><span className="rm-stamp rm-key">Actually, He&rsquo;s&hellip;</span></p>
+          </div>
+          <div className="rm-board" aria-hidden="true">
+            {rumors.map(([no, yes], k) => (
+              <div className="rm-note" key={no} style={{ "--k": k } as CSSProperties}>
+                <div className="rm-paper">
+                  <span className="rm-ink" />
+                  <div className="rm-sheet">
+                    <span className="tape" />
+                    <s className="rm-no">{no}</s>
+                    <span className="rm-yes"><span className="rm-stamp">{yes}</span></span>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
-          <div className="lg-foot">
-            <p aria-hidden="true">in people&rsquo;s stories.</p>
+          <div className="rm-foot">
+            <p aria-hidden="true">We think God is better than the rumors.</p>
             <Link href="/about" className="btn btn-o">Meet the church</Link>
           </div>
         </div>
