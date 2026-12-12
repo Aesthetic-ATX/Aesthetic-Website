@@ -332,6 +332,7 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
   background:var(--neutral);border-bottom:2px dashed var(--ink);font-size:15px;font-weight:500;text-align:center;}
 .hn-k{font-size:12px;letter-spacing:.12em;}
 .hn a{font-weight:700;}
+.hn>span{text-wrap:balance;}   /* phones: even lines, no lone "11am." */
 /* The board (variant H1, "leaves on the wire"; it replaced the letterboard the same day): three Sunday
    leaves clipped to the Groups page's 3px ink wire, each a degree or so off true. The closed Sunday is
    stone with grey type (#595959, 6.2:1 on stone) under an ink stamp; past Sundays the same without the
