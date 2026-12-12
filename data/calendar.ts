@@ -18,6 +18,10 @@ export type CalendarEvent = {
   name: string;
   /** Austin date, yyyy-mm-dd, and the clock in minutes after midnight. */
   date: string;
+  /** Last day of a run of days (the fasting week); the event is on all day from `date` to here. */
+  endDate?: string;
+  /** Show the seven-day strip (components/FastingWeek) under the description. */
+  week?: boolean;
   startMin: number;
   endMin: number;
   /** As printed: "1 to 3pm". */
@@ -93,12 +97,33 @@ export const calendar: CalendarEvent[] = [
     },
     recap: "Worship and a Q&A panel with four young leaders building movements around Jesus.",
   },
+  {
+    slug: "prayer-and-fasting",
+    name: "Week of Prayer & Fasting",
+    /* From the church's graphic (2026-12-11). The plan for each day is pending from John; it goes in
+       data/holidays.ts (fasting.days) and shows in the strip here and on the homepage. */
+    date: "2027-01-04", endDate: "2027-01-10", week: true,
+    startMin: 0, endMin: 24 * 60, hours: "All week",
+    startISO: "2027-01-04", endISO: "2027-01-10",
+    place: "Sapien Center", street: "2316 Morelos St",
+    lead: [
+      "Join us as we seek God together. Seven days to start the year with prayer and fasting, ending with our Sunday service on January 10 at 11am.",
+    ],
+    rsvp: null,
+    ics: "/events/prayer-and-fasting-2027-01-04.ics",
+    poster: {
+      src: "/images/poster-prayer-fasting-v1.jpg", width: 1254, height: 1254,
+      alt: "Aesthetic. Week of Prayer and Fasting, January 4 to 10. Join us as we seek God together.",
+    },
+    recap: "Seven days of prayer and fasting to start the year.",
+  },
 ];
 
 export type Phase = "ahead" | "today" | "live" | "over";
 /** Where an event stands at an Austin date and minute. */
 export function phaseOf(e: CalendarEvent, iso: string, min: number): Phase {
   if (iso < e.date) return "ahead";
+  if (e.endDate) return iso > e.endDate ? "over" : "live";   // a run of days is on all day
   if (iso > e.date) return "over";
   return min >= e.endMin ? "over" : min >= e.startMin ? "live" : "today";
 }

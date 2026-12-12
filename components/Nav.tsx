@@ -4,17 +4,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
-import { eventsPageOn } from "@/data/pages";
 
-const links = [
+const allLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/groups", label: "Groups" },
   { href: "/events", label: "Events" },   // added 2026-10-19 (user: main nav)
   { href: "/give", label: "Give" },
-].filter((l) => l.href !== "/events" || eventsPageOn);
+];
+type NavLink = (typeof allLinks)[number];
 
-export function Nav() {
+/** `showEvents` comes from the layout, which knows the Austin date (data/pages.ts). */
+export function Nav({ showEvents }: { showEvents: boolean }) {
+  const links = allLinks.filter((l) => l.href !== "/events" || showEvents);
   const [open, setOpen] = useState(false);
   /* Vercel's hourly rebuild of the home page (revalidate = 3600) renders it as "/index", not "/"
      (live payload, 2026-12-11). The page then shipped with no current link, and hydration does not
@@ -58,7 +60,7 @@ export function Nav() {
         </Link>
 
         <nav className="nav-desk" aria-label="Main">
-          <Capsule active={active} />
+          <Capsule active={active} links={links} />
           <Link href="/visit" className="btn btn-v nav-cta" aria-current={onVisit}>New here?</Link>
         </nav>
 
@@ -101,7 +103,7 @@ export function Nav() {
  * calculated, because link widths depend on Jost having loaded. Until the first
  * measurement the current link paints its own pill, so the state never blinks.
  */
-function Capsule({ active }: { active: number }) {
+function Capsule({ active, links }: { active: number; links: NavLink[] }) {
   const box = useRef<HTMLDivElement>(null);
   const items = useRef<Array<HTMLAnchorElement | null>>([]);
   const [hovered, setHovered] = useState<number | null>(null);

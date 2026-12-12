@@ -14,12 +14,14 @@ function austinToday() {
       timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit", hour: "numeric", minute: "numeric", hourCycle: "h23",
     }).formatToParts(new Date()).map((x) => [x.type, x.value]),
   );
+  const preview = process.env.PREVIEW_TODAY;   // local previews only, as in components/today.ts
+  if (preview && /^\d{4}-\d\d-\d\d$/.test(preview)) return { iso: preview, min: 12 * 60 };
   return { iso: `${p.year}-${p.month}-${p.day}`, min: +p.hour * 60 + +p.minute };
 }
 
 export default function Events() {
-  if (!eventsPageOn) redirect("/");   // hidden for now (data/pages.ts)
   const now = austinToday();
+  if (!eventsPageOn(now.iso)) redirect("/");   // outside the dates in data/pages.ts
   /* Event schema for whatever is still to come at build time, so search results can show the date. */
   const schema = calendar
     .filter((e) => phaseOf(e, now.iso, now.min) !== "over")

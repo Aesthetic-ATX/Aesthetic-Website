@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { fasting, holidays, nextOpenSunday } from "@/data/holidays";
+import { eventsPageOn } from "@/data/pages";
 
 const part = (iso: string, o: Intl.DateTimeFormatOptions) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", ...o });
@@ -33,7 +35,8 @@ export function HolidayBoard({ today, compact = false }: { today: string; compac
           );
         })}
       </ol>
-      <p className="hw-then">Then: <b>{fasting.name}</b>, <span className="sp">January 4 to 10</span></p>
+      {/* from Dec 21 the week has its poster and calendar file on /events, so the name links there */}
+      <p className="hw-then">Then: {eventsPageOn(today) ? <Link href="/events"><b>{fasting.name}</b></Link> : <b>{fasting.name}</b>}, <span className="sp">January 4 to 10</span></p>
     </div>
   );
 }

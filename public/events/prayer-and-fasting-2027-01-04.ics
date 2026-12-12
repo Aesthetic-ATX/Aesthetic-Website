@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aesthetic Church//Prayer and Fasting//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:prayer-and-fasting-2027-01-04@aestheticatx.org
+DTSTAMP:20261211T120000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270111
+SUMMARY:Week of Prayer & Fasting with Aesthetic
+DESCRIPTION:Join us as we seek God together. Sunday January 10 at 11am\, 2316 Morelos St. Details: https://aestheticatx.org/events
+URL:https://aestheticatx.org/events
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

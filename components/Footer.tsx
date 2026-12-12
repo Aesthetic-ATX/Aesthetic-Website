@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/data/site";
 import { eventsPageOn } from "@/data/pages";
+import { austinToday } from "@/components/today";
 import DecodeHeadline from "@/components/DecodeHeadline";
 import { FootPlace } from "@/components/FootPlace";
 import { SeeYouSunday } from "@/components/SeeYouSunday";
@@ -11,7 +12,7 @@ const explore = [
   { href: "/groups", label: "Groups" },
   { href: "/events", label: "Events" },
   { href: "/give", label: "Give" },
-].filter((l) => l.href !== "/events" || eventsPageOn);
+]
 
 function InstagramIcon() {
   return (
@@ -33,6 +34,7 @@ function YouTubeIcon() {
 }
 
 export function Footer() {
+  const links = explore.filter((l) => l.href !== "/events" || eventsPageOn(austinToday()));
   return (
     <footer className="foot f-ink">
       <div className="wrap">
@@ -63,7 +65,7 @@ export function Footer() {
               <nav className="foot-ref" aria-labelledby="foot-explore">
                 <h2 className="lbl foot-lbl" id="foot-explore">EXPLORE</h2>
                 <ul className="foot-list">
-                  {explore.map((l) => (
+                  {links.map((l) => (
                     <li key={l.href}><Link href={l.href} className="foot-link">{l.label}</Link></li>
                   ))}
                 </ul>

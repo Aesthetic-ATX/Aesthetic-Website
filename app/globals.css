@@ -364,6 +364,7 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 /* The fasting week (variant F1): seven days in one keylined strip; days gone by on stone, today in ink. */
 .fw-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;margin-bottom:16px;}
 .fw-head .lbl{margin:0;}
+.fw-strip>.lbl{margin:0 0 12px;}   /* on /events, under the description */
 .fw-h{margin:8px 0 0;font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;}
 .fw-line{margin:0;font-size:clamp(17px,1.6vw,20px);}
 .fw-days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:var(--key);}

@@ -4,6 +4,8 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { HolidayNotice } from "@/components/HolidayNotice";
+import { austinToday } from "@/components/today";
+import { eventsPageOn } from "@/data/pages";
 import { Footer } from "@/components/Footer";
 import { site } from "@/data/site";
 import { metaFor } from "@/data/meta";
@@ -57,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
         <a className="skip" href="#main">Skip to content</a>
-        <Nav />
+        <Nav showEvents={eventsPageOn(austinToday())} />
         <HolidayNotice />
         <main id="main">{children}</main>
         <Footer />

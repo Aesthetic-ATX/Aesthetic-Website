@@ -9,18 +9,19 @@ const dayNum = (iso: string) => +iso.slice(8);
  * homepage while the week runs. Days gone by print on stone, today prints in ink, the rest on white.
  * Each day's plan comes from data/holidays.ts (fasting.days) once John sends it.
  */
-export function FastingWeek({ today }: { today: string }) {
+/** `strip` drops the heading, for /events where the feature already names the week. */
+export function FastingWeek({ today, strip = false }: { today: string; strip?: boolean }) {
   const days = Array.from({ length: 7 }, (_, i) => addDays(fasting.from, i));
   const n = days.indexOf(today) + 1;
   return (
-    <div className="fw">
-      <div className="fw-head">
+    <div className={`fw${strip ? " fw-strip" : ""}`}>
+      {strip ? <h3 className="lbl">THE WEEK</h3> : <div className="fw-head">
         <div>
           <p className="lbl">JANUARY 4 TO 10{n > 0 && <> &middot; DAY {n} OF 7</>}</p>
           <h2 className="fw-h">{fasting.name}</h2>
         </div>
         <p className="fw-line">{fasting.line}</p>
-      </div>
+      </div>}
       <ol className="fw-days">
         {days.map((d) => (
           <li key={d} className={d < today ? "done" : d === today ? "today" : undefined} aria-current={d === today ? "date" : undefined}>
