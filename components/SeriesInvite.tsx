@@ -268,13 +268,13 @@ export function SeriesInvite({ today }: { today: string }) {
 
           <div className="qi-act">
             <div className="qi-btns">
-              <button type="button" className="btn btn-v" onClick={send} aria-disabled={!ready}>SEND THE INVITATION</button>
+              <button type="button" className="btn btn-v" onClick={send} aria-disabled={!ready}>Send the invitation</button>
               {name ? (
                 <a className="btn btn-o" href={`https://wa.me/?text=${encodeURIComponent(message(name, wk))}`} target="_blank" rel="noopener noreferrer">
-                  TEXT ON WHATSAPP
+                  Text on WhatsApp
                 </a>
               ) : (
-                <span className="btn btn-o" aria-disabled="true">TEXT ON WHATSAPP</span>
+                <span className="btn btn-o" aria-disabled="true">Text on WhatsApp</span>
               )}
             </div>
             <p className="qi-hint" aria-live="polite">{hint} Nothing is saved or sent by this website; the card goes from your phone.</p>
@@ -284,7 +284,7 @@ export function SeriesInvite({ today }: { today: string }) {
                 {/* eslint-disable-next-line @next/next/no-img-element -- a blob made on this device */}
                 <img src={card.url} alt={`Your invitation to ${name}`} width={1128} height={1394} />
                 <p className="qi-hint">{card.note}</p>
-                <a className="btn btn-o" href={card.url} download="christmas-invitation.png">SAVE THE CARD</a>
+                <a className="btn btn-o" href={card.url} download="christmas-invitation.png">Save the card</a>
               </div>
             )}
           </div>

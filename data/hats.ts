@@ -20,7 +20,7 @@ export const hats = {
   ],
   tax: "+ TAX",
   pay: "CASH · CARD · ZELLE · VENMO",
-  teaser: { kicker: "NEW MERCH", sub: "SOLD ON SUNDAYS", cta: "PRICES & DETAILS" },
+  teaser: { kicker: "NEW MERCH", sub: "SOLD ON SUNDAYS", cta: "Prices & details" },
   photos: [
     { src: "/images/hat-trucker-front-v2.jpg", width: 660, height: 628, alt: "Navy trucker hat from the front, Aesthetic embroidered in light blue" },
     { src: "/images/hat-trucker-side-v2.jpg", width: 660, height: 628, alt: "The trucker hat from the side, showing its mesh back panels" },

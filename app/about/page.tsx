@@ -77,8 +77,8 @@ export default function About() {
             <h2 className="h2" style={{ fontSize: "clamp(32px,4vw,44px)" }}>Pastor</h2>
             <hr className="rule" style={{ width: 180 }} />
             <p className="bd">
-              John Lee&rsquo;s aim is simple: to see the beauty of God and help other people see it
-              too. It comes from Psalm 27:4, &ldquo;to gaze upon the beauty of the Lord.&rdquo;
+              John Lee wants to see the beauty of God and help other people see it
+              too. That comes from Psalm 27:4, &ldquo;to gaze upon the beauty of the Lord.&rdquo;
             </p>
             {/* phones: the rest of the bio behind "Read more" (mobile-first pass, 2026-10-19) */}
             <Fold more="Read John's story">

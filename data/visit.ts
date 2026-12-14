@@ -47,13 +47,13 @@ export const visit = {
   },
   promise: {
     kicker: "THE ONLY THING YOU HAVE TO DO",
-    text: "Show up. No welcome desk to navigate, and no moment where we ask you to stand.",
+    text: "Show up. No welcome desk to navigate, and we won’t ask you to stand up as a guest.",
   },
   chapters: [
     {
       num: "01",
       label: "THE HALF\nHOUR",
-      heading: "Come early, or don't",
+      heading: "Come early, or don’t",
       body: [
         "Doors open at 10:30, half an hour before the service, on purpose. Grab a coffee, sit down, meet someone, or take a breath before anything starts. Most Sundays people are still talking when the music begins. There is no pressure to be on. Standing quietly with a coffee counts as settling in.",
         "You might have grown up in church, or be coming back after years away, or still be working out what you believe. You are welcome here either way.",

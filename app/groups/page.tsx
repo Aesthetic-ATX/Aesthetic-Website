@@ -15,7 +15,7 @@ export default function Groups() {
           <p className="bl" style={{ maxWidth: "62ch" }}>
             Three groups meet through the week. One reads through Luke on Wednesday evenings, one
             walks a different trail every Sunday, and one meets over coffee on Saturday mornings. You do not need to have
-            read anything, know anyone, or have an answer ready. Turning up is the whole requirement.
+            read anything, know anyone, or have an answer ready.
           </p>
         </div>
 

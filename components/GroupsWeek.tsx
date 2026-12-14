@@ -31,8 +31,8 @@ const isPast = (g: Group, now: Now) => g.weekday < now.wd;
 
 /** What the slip says about where to go. A moving group names this week's place until that day is over. */
 function whereFor(g: Group, now: Now | null) {
-  if (g.trail && (!now || now.iso <= g.trail.date)) {
-    const label = now?.iso === g.trail.date ? "TODAY'S TRAIL" : `THIS ${g.day === "SUN" ? "SUNDAY" : g.day}`;
+  if (g.trail && now && now.iso <= g.trail.date) {   // never before the browser knows the date: an old trail would sit in the server's HTML
+    const label = now.iso === g.trail.date ? "TODAY'S TRAIL" : `THIS ${g.day === "SUN" ? "SUNDAY" : g.day}`;
     return { label, venue: g.trail.venue, street: g.trail.street, map: g.trail.map };
   }
   if (g.trail) return { label: "WHERE", venue: g.where[0], street: g.note ?? g.where[1] };

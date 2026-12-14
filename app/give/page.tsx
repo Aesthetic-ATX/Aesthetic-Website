@@ -52,8 +52,8 @@ export default function Give() {
             />
           </div>
           <p className="sm">
-            The form above is served by Tithe.ly on {site.giving.partner}&rsquo;s account. We never
-            build a payment form and never touch card data.
+            The form is run by Tithe.ly for {site.giving.partner}. Aesthetic never sees your card
+            details.
           </p>
         </div>
       </div>
