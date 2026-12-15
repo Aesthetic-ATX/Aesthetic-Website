@@ -57,12 +57,16 @@ export function nextOpenSunday(isoDate: string) {
 const long = (isoDate: string) =>
   d(isoDate).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" }).replace(/ (\d+)$/, "\u00a0$1");   // "December 27" never splits
 
+/** "January 3, 2027", never split across lines */
+const withYear = (isoDate: string) =>
+  d(isoDate).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" }).replace(/ /g, "\u00a0");
+
 /** The notice under the nav while the holiday window is open, in full sentences (user, 2026-12-11), or null outside it. */
 export function holidayNotice(today: string): string | null {
   if (!inRange(today, holidays.from, holidays.to)) return null;
   const upcoming = closedSundays.find((c) => c > today);
-  if (upcoming) return `There is no service on ${long(upcoming)}. We are back on ${long(nextOpenSunday(upcoming))}, at\u00a011am.`;
+  if (upcoming) return `No service on ${long(upcoming)}. See you ${withYear(nextOpenSunday(upcoming))}, at\u00a011am.`;   // copy: user, 2026-12-14
   const back = nextOpenSunday(today);
-  if (isClosed(today)) return `There is no service today. We are back on ${long(back)}, at\u00a011am.`;
-  return back === today ? "We are back today at\u00a011am. See you there." : `We are back on ${long(back)}, at\u00a011am.`;
+  if (isClosed(today)) return `No service today. See you ${withYear(back)}, at\u00a011am.`;
+  return back === today ? "We are back today at\u00a011am. See you there." : `See you ${withYear(back)}, at\u00a011am.`;
 }
