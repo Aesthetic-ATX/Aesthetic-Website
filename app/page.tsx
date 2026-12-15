@@ -1,6 +1,5 @@
 import { getImageProps } from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { site } from "@/data/site";
 import { SeriesInvite } from "@/components/SeriesInvite";
 import { seriesOver } from "@/data/series";
@@ -15,7 +14,6 @@ import { austinToday } from "@/components/today";
 import { fasting, holidays, inRange } from "@/data/holidays";
 
 /** The rumor and the truth, one note each (DUMMY COPY, from the approved .docx). */
-const rumors: [string, string][] = [["distant", "present"], ["boring", "creative"], ["disconnected", "actively involved"]];
 
 const heroAlt =
   "A musician plays bass on stage at a table of pedals, in front of green and yellow chevron projections, beside the words come as you are";
@@ -88,44 +86,21 @@ export default function Home() {
         </section>
       )}
 
-      {/* About preview, "The rumors" (2026-12-11, the user's pick after five rounds, prototypes/about-b.html;
-          it replaced the Not / Is ledger, which echoed the ruled Our Values list on /about). The sentence
-          frame is said once in two halves: grey "You may have heard / God is..." and a green stamp
-          "Actually, He's...". Three taped notes fill it in: the rumor struck (grey, like the first half),
-          the truth stamped (green, like the second). The notes are the Groups flyer: white sheet, 3px key,
-          tilt, a stone block out of register, citron tape. The visual is aria-hidden; the sr-only paragraph
-          carries the sentence. Motion, once: the stamp presses, the notes pin up, then note by note the
-          strike draws and the stamp presses down. */}
-      <PlayOnce className="about f-about rm" aria-labelledby="about-title" threshold={0.25}>
-        <div className="wrap">
-          <span className="lbl">ABOUT AESTHETIC</span>
-          {/* DUMMY COPY: shortened from the mission so it sets on two lines. */}
-          <h2 className="about-title" id="about-title">The beauty of God, <em className="sp">in life and culture.</em></h2>
-          {/* DUMMY COPY (all of this section's lines): final wording to be OK'd by John. */}
-          <p className="sr-only">You may have heard God is distant, boring, or disconnected from everyday life. Actually, He is present, creative, and actively involved. We think God is better than the rumors.</p>
-          <div className="rm-sub" aria-hidden="true">
-            <p className="rm-heard"><span className="sp">You may have heard</span><b>God is&hellip;</b></p>
-            <span className="rm-arrow">&rarr;</span>
-            <p className="rm-reply"><span className="rm-stamp rm-key">Actually, He&rsquo;s&hellip;</span></p>
+      {/* About preview, "God is an artist" (2026-12-14, the user's pick: prototypes/home-anim.html, option 1
+          "Coming into focus", after the rumors notes repeated /about). Psalm 27:4 is where John's aim comes
+          from (his bio on /about); the headline is the church's own line (shirts, footer); the sentence is the
+          mission, verbatim. Motion, once: the verse comes into focus, the way eyes adjust when you gaze at
+          something, then the reference, headline, sentence and button rise in. */}
+      <PlayOnce className="about" aria-labelledby="about-title" threshold={0.4}>
+        <div className="wrap gz">
+          <div className="gz-words">
+            {/* DUMMY COPY: ESV wording; John to confirm the translation. */}
+            <p className="gz-verse sp"><span>to gaze upon the beauty of the Lord</span></p>
+            <p className="gz-ref gz-rise">Psalm 27:4</p>
+            <h2 className="about-title gz-rise" id="about-title">God is an artist.</h2>
+            <p className="gz-line gz-rise">We exist to help people see and enjoy the beauty of God.</p>
           </div>
-          <div className="rm-board" aria-hidden="true">
-            {rumors.map(([no, yes], k) => (
-              <div className="rm-note" key={no} style={{ "--k": k } as CSSProperties}>
-                <div className="rm-paper">
-                  <span className="rm-ink" />
-                  <div className="rm-sheet">
-                    <span className="tape" />
-                    <s className="rm-no">{no}</s>
-                    <span className="rm-yes"><span className="rm-stamp">{yes}</span></span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="rm-foot">
-            <p aria-hidden="true">We think God is better than the rumors.</p>
-            <Link href="/about" className="btn btn-o">Meet the church</Link>
-          </div>
+          <Link href="/about" className="btn btn-v gz-rise">Meet the church</Link>
         </div>
       </PlayOnce>
 
