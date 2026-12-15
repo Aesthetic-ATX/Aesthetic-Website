@@ -94,6 +94,7 @@ export default function Home() {
       <PlayOnce className="about" aria-labelledby="about-title" threshold={0.4}>
         <div className="wrap gz">
           <div className="gz-words">
+            <span className="lbl">ABOUT AESTHETIC</span>
             {/* DUMMY COPY: ESV wording; John to confirm the translation. */}
             <p className="gz-verse sp"><span>to gaze upon the beauty of the Lord</span></p>
             <p className="gz-ref gz-rise">Psalm 27:4</p>

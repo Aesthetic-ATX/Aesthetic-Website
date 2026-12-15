@@ -299,6 +299,7 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
    whose struck words repeated /about. On the sheet, a hairline under it like every home section. */
 .about{padding:clamp(72px,9vw,128px) var(--pad) clamp(80px,10vw,136px);border-bottom:var(--hair);}
 .gz{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 48px;}
+.gz-words>.lbl{display:block;margin:0 0 20px;}   /* the section label, as before; it doesn't move */
 .gz-verse{margin:0;font-size:clamp(40px,6vw,76px);line-height:1.08;max-width:15ch;}
 .gz-verse span{display:inline-block;transform-origin:0 50%;}
 .gz-ref{margin:16px 0 0;font-size:17px;}
