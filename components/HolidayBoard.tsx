@@ -36,7 +36,7 @@ export function HolidayBoard({ today, compact = false }: { today: string; compac
         })}
       </ol>
       {/* from Dec 21 the week has its poster and calendar file on /events, so the name links there */}
-      <p className="hw-then">Then: {eventsPageOn(today) ? <Link href="/events"><b>{fasting.name}</b></Link> : <b>{fasting.name}</b>}, <span className="sp">January 4 to 10</span></p>
+      <p className="hw-then">Then: {eventsPageOn(today) ? <Link href="/events"><b>{fasting.name}</b></Link> : <b>{fasting.name}</b>}, <span className="sp">January 4 to 10, 2027</span></p>
     </div>
   );
 }
