@@ -8,6 +8,7 @@ import { HatsTeaser } from "@/components/HatsTeaser";
 import { TaglineBlank } from "@/components/TaglineBlank";
 import { VisitTeaser } from "@/components/VisitTeaser";
 import { PlayOnce } from "@/components/PlayOnce";
+import { HeroVideo } from "@/components/HeroVideo";
 import { HolidayBoard } from "@/components/HolidayBoard";
 import { FastingWeek } from "@/components/FastingWeek";
 import { austinToday } from "@/components/today";
@@ -51,6 +52,8 @@ export default function Home() {
             <source media="(min-width: 601px)" srcSet={heroDesktop} sizes="100vw" />
             <img {...heroRest} srcSet={heroMobile} className="hero-img" alt={heroAlt} />
           </picture>
+          {/* Wider screens, once per visit: the user's 3-second motion cut, ending on this same photo. */}
+          <HeroVideo />
         </div>
         <div className="hero-cap f-sky">
           <div className="wrap hero-cap-in">
