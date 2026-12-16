@@ -1288,11 +1288,12 @@ a.gw-day.gw-past{background:var(--c-past);}
   transition-delay:calc(var(--i) * (var(--t-base) + var(--t-step)));}
 
 /* Events (/events, 2026-10-19): the next event as a feature, then Coming up and Earlier lists. Ground is
-   the Groups page's tint so the two event surfaces read as one family. No motion on this page. */
-.page-events{background:var(--bible-page-exp);}
+   the About page's violet tint, and the feature card takes the sky tint (user, 2026-12-16; it was sky ground
+   with a white card). */
+.page-events{background:var(--about-page-exp);}
 .ev{display:flex;flex-direction:column;gap:clamp(36px,5vw,64px);}
 .ev-feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3.6vw,52px);align-items:start;
-  background:var(--white);border:var(--key);padding:clamp(16px,3vw,36px);}
+  background:var(--bible-page-exp);border:var(--key);padding:clamp(16px,3vw,36px);}
 .ev-poster{border:var(--key);line-height:0;}
 /* Snow (components/Snowfall, 2026-12-16): only while Revival: Holy Night is the featured event. The canvas
    covers the window under the nav and never takes a click; it fades in and out as the card comes and goes.
@@ -1302,7 +1303,7 @@ a.gw-day.gw-past{background:var(--c-past);}
 .snow.on{opacity:1;}
 .ev-feat.snowy .ev-main{position:relative;}
 .snow-toggle{position:absolute;top:-12px;right:0;z-index:41;width:44px;height:44px;border-radius:9999px;
-  border:var(--hair);background:var(--white);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;}
+  border:var(--hair);background:var(--bible-page-exp);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;}
 .snow-toggle:hover{background:var(--sky);}
 .snow-toggle:focus-visible{outline:3px solid var(--sky);outline-offset:2px;}
 .ev-poster img{width:100%;height:auto;}
@@ -1347,7 +1348,7 @@ a.gw-day.gw-past{background:var(--c-past);}
 .ev-list li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:var(--hair);font-size:16px;line-height:1.5;}
 .ev-d{font-size:12px;font-weight:700;letter-spacing:.14em;padding-top:3px;}
 .ev-past li{color:var(--muted-exp);}
-.ev-empty{display:flex;flex-direction:column;gap:16px;background:var(--white);border:var(--key);padding:clamp(16px,3vw,36px);}
+.ev-empty{display:flex;flex-direction:column;gap:16px;background:var(--bible-page-exp);border:var(--key);padding:clamp(16px,3vw,36px);}
 @media (max-width:900px){
   .ev-feat{grid-template-columns:minmax(0,1fr);}
   .ev-poster{max-width:440px;}
