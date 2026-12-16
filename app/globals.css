@@ -1321,6 +1321,9 @@ a.tk-cell:focus-visible,.tk-stub:focus-visible{outline:3px solid var(--violet);o
 .tk-big{font-size:clamp(48px,5vw,64px);font-weight:800;line-height:.9;letter-spacing:-.03em;}
 .tk-mid{font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.1;}
 .tk-s{font-size:15px;line-height:1.3;}
+/* the countdown, stamped (the holiday board's .hw-stamp): IN 3 DAYS, TOMORROW, TODAY, ON NOW, DAY 3 OF 7 */
+.tk-stamp{align-self:flex-start;margin-top:auto;padding:4px 8px;border:var(--key);font-size:13px;font-weight:800;letter-spacing:.12em;
+  line-height:1.2;white-space:nowrap;transform:rotate(-6deg);transform-origin:left bottom;}
 .tk-go{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;margin-top:auto;padding-top:12px;font-size:15px;font-weight:700;color:var(--violet);}
 .tk-stub{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:12px 24px;
   border-top:2px dashed var(--ink);background:var(--violet);color:var(--white);font-weight:700;letter-spacing:.08em;text-decoration:none;
@@ -1331,11 +1334,8 @@ a.tk-cell:focus-visible,.tk-stub:focus-visible{outline:3px solid var(--violet);o
   .tk-cell{padding:16px;}
   .tk-time{border-right:0;}
   .tk-place{grid-column:1 / -1;border-top:2px dashed var(--ink);}
+  .tk-stamp{max-width:100%;font-size:12px;letter-spacing:.06em;white-space:normal;transform:rotate(-4deg);}   /* DAY 3 OF 7 fits from 360px */
 }
-.ev-count{margin:8px 0 0;display:flex;align-items:baseline;gap:.14em;font-weight:700;line-height:.8;letter-spacing:-.05em;
-  font-size:clamp(88px,12vw,168px);font-variant-numeric:tabular-nums;}
-.ev-count small{font-size:.17em;letter-spacing:.1em;line-height:1.15;}
-.ev-count.word{font-size:clamp(52px,7vw,96px);line-height:.9;}
 .ev-acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px;}
 .ev-detail{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3.6vw,52px);
   border-top:var(--key);padding-top:clamp(20px,2.6vw,32px);}
@@ -1495,7 +1495,6 @@ a.tk-cell:focus-visible,.tk-stub:focus-visible{outline:3px solid var(--violet);o
   .ev-poster{width:100%;max-width:280px;margin:12px auto 0;}   /* width: auto margins alone shrink a grid item to its content, and an image still loading has none (CLS) */
   .ev-lead:not(.open) .ev-more{display:none;}
   .ev-read{display:inline-flex;}
-  .ev-count{font-size:76px;}
   .ser-read{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0;border:0;background:none;
     font:inherit;font-size:15px;font-weight:700;color:var(--violet);text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
   .ser-read:focus-visible{outline:3px solid var(--sky);outline-offset:3px;}

@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { CalendarEvent, Phase } from "@/data/calendar";
 import { site } from "@/data/site";
 
@@ -29,7 +28,7 @@ const TicketIcon = () => (
   </svg>
 );
 
-export function EventWhen({ e, ph, count }: { e: CalendarEvent; ph: Phase; count: ReactNode }) {
+export function EventWhen({ e, ph, count }: { e: CalendarEvent; ph: Phase; count: string }) {
   const directions = e.venue?.directionsUrl ?? site.directionsUrl;
   const ics = ph === "ahead" ? e.ics : undefined;
   const label = e.rsvpLabel ?? "RSVP";
@@ -61,6 +60,7 @@ export function EventWhen({ e, ph, count }: { e: CalendarEvent; ph: Phase; count
         <div className="tk-cell tk-time">
           <span className="tk-k">TIME</span>
           <span className="tk-mid">{e.hours}</span>
+          <span className="tk-stamp">{count}</span>
         </div>
         <a className="tk-cell tk-place" href={directions} {...ext}>
           <span className="tk-k">WHERE</span>
@@ -74,7 +74,6 @@ export function EventWhen({ e, ph, count }: { e: CalendarEvent; ph: Phase; count
           </a>
         )}
       </div>
-      {count}
     </>
   );
 }

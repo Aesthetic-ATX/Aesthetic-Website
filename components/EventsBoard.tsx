@@ -91,12 +91,14 @@ function Feature({ e, iso, min }: { e: CalendarEvent; iso: string; min: number }
   /* Words near the day, a number before it. No hour-by-hour countdown: the date sits right beside it. */
   /* a run of days counts its days instead: DAY 3 OF 7 */
   const span = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1;
+  /* Stamped on the ticket's TIME cell (2026-12-16, user: shrink the countdown so the date is the only big
+     number on the card; it was a 168px numeral under the ticket). */
   const count =
-    ph === "live" && e.endDate ? <p className="ev-count word">DAY {span(e.date, iso)} OF {span(e.date, e.endDate)}</p>
-    : ph === "live" ? <p className="ev-count word">ON NOW</p>
-    : ph === "today" ? <p className="ev-count word">TODAY</p>
-    : d === 1 ? <p className="ev-count word">TOMORROW</p>
-    : <p className="ev-count"><span>{d}</span><small>DAYS<br />TO GO</small></p>;
+    ph === "live" && e.endDate ? `DAY ${span(e.date, iso)} OF ${span(e.date, e.endDate)}`
+    : ph === "live" ? "ON NOW"
+    : ph === "today" ? "TODAY"
+    : d === 1 ? "TOMORROW"
+    : `IN ${d} DAYS`;
 
   return (
     <article ref={card} className={`ev-feat${e.snow ? " snowy" : ""}`} aria-labelledby={`ev-${e.slug}`}>
