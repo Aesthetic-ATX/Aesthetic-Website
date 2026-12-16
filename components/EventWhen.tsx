@@ -35,7 +35,10 @@ export function EventWhen({ e, ph, count }: { e: CalendarEvent; ph: Phase; count
   const label = e.rsvpLabel ?? "RSVP";
   const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-  const weekday = e.endDate ? "ALL WEEK" : fmt(e.date, { weekday: "long" }).toUpperCase();
+  /* a run of days names its first and last day (MON TO SUN); TIME already says "All week" */
+  const weekday = (e.endDate
+    ? `${fmt(e.date, { weekday: "short" })} to ${fmt(e.endDate, { weekday: "short" })}`
+    : fmt(e.date, { weekday: "long" })).toUpperCase();
   const dayNum = e.endDate ? `${fmt(e.date, { day: "numeric" })}–${fmt(e.endDate, { day: "numeric" })}` : fmt(e.date, { day: "numeric" });
   const month = fmt(e.date, { month: "long" }).toUpperCase();
   const year = fmt(e.date, { year: "numeric" });
