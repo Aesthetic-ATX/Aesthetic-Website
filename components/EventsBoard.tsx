@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/data/site";
 import { FastingWeek } from "@/components/FastingWeek";
 import { Snowfall } from "@/components/Snowfall";
-import { EventWhen, type WhenVariant } from "@/components/EventWhen";
+import { EventWhen } from "@/components/EventWhen";
 import { calendar, daysTo, phaseOf, type CalendarEvent } from "@/data/calendar";
 import { austinNow } from "@/components/austin";
 import { usePlayOnce } from "@/components/usePlayOnce";
@@ -88,12 +88,6 @@ function Feature({ e, iso, min }: { e: CalendarEvent; iso: string; min: number }
   const pin = useRef<HTMLDivElement>(null), panel = useRef<HTMLDListElement>(null);
   const pinPhase = usePlayOnce(pin, 0.5), panelPhase = usePlayOnce(panel, 0.3);
   const [leadOpen, setLeadOpen] = useState(false);
-  /* Which take on when/where (components/EventWhen) while the user compares them: ?when=a|b|c. */
-  const [when, setWhen] = useState<WhenVariant>("a");
-  useEffect(() => {
-    const q = new URLSearchParams(location.search).get("when");
-    if (q === "a" || q === "b" || q === "c") setWhen(q);
-  }, []);
   /* Words near the day, a number before it. No hour-by-hour countdown: the date sits right beside it. */
   /* a run of days counts its days instead: DAY 3 OF 7 */
   const span = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1;
@@ -117,7 +111,7 @@ function Feature({ e, iso, min }: { e: CalendarEvent; iso: string; min: number }
         {e.snow && <Snowfall watch={card} />}
         <p className="lbl">{ph === "live" ? "HAPPENING NOW" : "NEXT UP"}</p>
         <h2 className="ev-name" id={`ev-${e.slug}`}>{e.name}</h2>
-        <EventWhen e={e} ph={ph} v={when} count={count} />
+        <EventWhen e={e} ph={ph} count={count} />
       </div>
 
       <div className="ev-detail">
