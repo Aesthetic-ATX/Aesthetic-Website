@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/data/site";
 import { FastingWeek } from "@/components/FastingWeek";
 import { Snowfall } from "@/components/Snowfall";
+import { EventWhen, type WhenVariant } from "@/components/EventWhen";
 import { calendar, daysTo, phaseOf, type CalendarEvent } from "@/data/calendar";
 import { austinNow } from "@/components/austin";
 import { usePlayOnce } from "@/components/usePlayOnce";
@@ -87,6 +88,12 @@ function Feature({ e, iso, min }: { e: CalendarEvent; iso: string; min: number }
   const pin = useRef<HTMLDivElement>(null), panel = useRef<HTMLDListElement>(null);
   const pinPhase = usePlayOnce(pin, 0.5), panelPhase = usePlayOnce(panel, 0.3);
   const [leadOpen, setLeadOpen] = useState(false);
+  /* Which take on when/where (components/EventWhen) while the user compares them: ?when=a|b|c. */
+  const [when, setWhen] = useState<WhenVariant>("a");
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("when");
+    if (q === "a" || q === "b" || q === "c") setWhen(q);
+  }, []);
   /* Words near the day, a number before it. No hour-by-hour countdown: the date sits right beside it. */
   /* a run of days counts its days instead: DAY 3 OF 7 */
   const span = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1;
@@ -110,19 +117,7 @@ function Feature({ e, iso, min }: { e: CalendarEvent; iso: string; min: number }
         {e.snow && <Snowfall watch={card} />}
         <p className="lbl">{ph === "live" ? "HAPPENING NOW" : "NEXT UP"}</p>
         <h2 className="ev-name" id={`ev-${e.slug}`}>{e.name}</h2>
-        <p className="ev-when">
-          <span>{e.endDate
-            ? `${day(e.date, { month: "long", day: "numeric" })} TO ${day(e.endDate, { day: "numeric" })}`
-            : day(e.date, { weekday: "long", month: "long", day: "numeric" })}</span>
-          <span>{e.hours.toUpperCase()}</span>
-          <a href={e.venue?.mapsUrl ?? site.mapsUrl} target="_blank" rel="noopener noreferrer">{e.place.toUpperCase()} &middot; {e.street.toUpperCase()}</a>
-        </p>
-        {count}
-        <div className="ev-acts">
-          {e.rsvp && <a className="btn btn-v" href={e.rsvp} target="_blank" rel="noopener noreferrer">{e.rsvpLabel ?? "RSVP"}</a>}
-          {ph === "ahead" && e.ics && <a className={e.rsvp ? "arrow-link" : "btn btn-o"} href={e.ics} download>Add to your calendar</a>}
-          <a className="arrow-link" href={e.venue?.directionsUrl ?? site.directionsUrl} target="_blank" rel="noopener noreferrer">Get directions</a>
-        </div>
+        <EventWhen e={e} ph={ph} v={when} count={count} />
       </div>
 
       <div className="ev-detail">

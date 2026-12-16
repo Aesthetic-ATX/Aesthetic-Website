@@ -1314,6 +1314,62 @@ a.gw-day.gw-past{background:var(--c-past);}
 .ev-when a{display:inline-block;padding:4px 0;margin:-4px 0;color:var(--violet);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;}   /* 24px tap target without moving the line */
 @media (pointer:coarse){.ev-when a{padding:12px 0;margin:-12px 0;}}   /* 44px on touch screens */
 .ev-when a:hover{text-decoration-thickness:3px;}
+/* When and where (components/EventWhen, 2026-12-16). No underlines in this block (user). a = Ticket. */
+.tk{display:grid;grid-template-columns:auto auto minmax(0,1fr);margin-top:4px;background:var(--sheet);border:var(--key);}
+.tk-cell{display:flex;flex-direction:column;gap:4px;padding:16px 20px;color:var(--ink);text-decoration:none;border-right:2px dashed var(--ink);
+  transition:background-color var(--t-quick) var(--feed);}
+.tk-place{border-right:0;}
+a.tk-cell:hover{background:var(--sky);text-decoration:none;}
+a.tk-cell:focus-visible,.tk-stub:focus-visible,.ls a:focus-visible,.ss-btn:focus-visible{outline:3px solid var(--violet);outline-offset:-8px;}
+.tk-k{font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1.2;}
+.tk-big{font-size:clamp(48px,5vw,64px);font-weight:800;line-height:.9;letter-spacing:-.03em;}
+.tk-mid{font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.1;}
+.tk-s{font-size:15px;line-height:1.3;}
+.tk-go{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;margin-top:auto;padding-top:12px;font-size:15px;font-weight:700;color:var(--violet);}
+.tk-stub{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:12px 24px;
+  border-top:2px dashed var(--ink);background:var(--violet);color:var(--white);font-weight:700;letter-spacing:.08em;text-decoration:none;
+  transition:background-color var(--t-quick) var(--feed);}
+.tk-stub:hover{background:var(--ink);color:var(--white);text-decoration:none;}
+@media (max-width:600px){
+  .tk{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);}
+  .tk-cell{padding:16px;}
+  .tk-time{border-right:0;}
+  .tk-place{grid-column:1 / -1;border-top:2px dashed var(--ink);}
+}
+/* b = Leaf and sign: the holiday board's calendar leaf, a stamped time, a street sign in the brand green. */
+.ls{display:flex;flex-wrap:wrap;align-items:center;gap:20px 24px;margin-top:12px;}
+.ls a{text-decoration:none;color:var(--ink);}
+.ls-leaf{position:relative;display:flex;flex-direction:column;align-items:center;min-width:120px;padding:20px 16px 12px;background:var(--sheet);
+  border:var(--key);transform:rotate(-2deg);transition:transform var(--t-quick) var(--feed),background-color var(--t-quick) var(--feed);}
+.ls-leaf::before{content:"";position:absolute;top:-16px;left:50%;width:12px;height:24px;margin-left:-6px;background:var(--ink);}
+.ls-m,.ls-w{font-size:12px;font-weight:700;letter-spacing:.14em;}
+.ls-d{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;}
+.ls-go{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:13px;font-weight:700;color:var(--violet);}
+a.ls-leaf:hover{transform:rotate(0deg);background:var(--sky);}
+.ls-stamp{margin:0;padding:4px 12px;border:var(--key);font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:.08em;transform:rotate(-6deg);}
+.ls-sign{display:flex;flex-direction:column;gap:4px;padding:12px 20px;background:var(--green);border:var(--key);
+  outline:2px solid var(--ink);outline-offset:-8px;transition:background-color var(--t-quick) var(--feed);}
+.ls-venue{font-size:12px;font-weight:700;letter-spacing:.14em;}
+.ls-st{font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1;letter-spacing:.02em;}
+.ls-sign .ls-go{margin-top:4px;}
+a.ls-sign:hover{background:var(--citron);}
+/* c = Spec sheet: labelled rows on hairlines, then square buttons with the nav's riso offset. */
+.ss{margin:4px 0 0;border-top:var(--key);}
+.ss>div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:12px 0;border-bottom:var(--hair);}
+.ss dt{font-size:12px;font-weight:700;letter-spacing:.14em;}
+.ss dd{margin:0;font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.2;}
+.ss dd span{display:block;font-size:15px;font-weight:400;}
+.ss-acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;}
+.ss-main{gap:12px;}
+.ss-btn{--off:4px;position:relative;z-index:0;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;
+  border:2px solid var(--ink);background:var(--sheet);color:var(--violet);font-size:15px;font-weight:700;text-decoration:none;
+  transition:transform var(--t-quick) var(--feed);}
+.ss-btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--sky);transform:translate(var(--off),var(--off));
+  transition:transform var(--t-quick) var(--feed);}
+.ss-btn::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);}
+.ss-btn:hover{text-decoration:none;transform:translate(var(--off),var(--off));}
+.ss-btn:hover::before{transform:none;}
+@media (max-width:600px){.ss-acts>*{flex:1 1 100%;justify-content:center;}}
 .ev-count{margin:8px 0 0;display:flex;align-items:baseline;gap:.14em;font-weight:700;line-height:.8;letter-spacing:-.05em;
   font-size:clamp(88px,12vw,168px);font-variant-numeric:tabular-nums;}
 .ev-count small{font-size:.17em;letter-spacing:.1em;line-height:1.15;}
