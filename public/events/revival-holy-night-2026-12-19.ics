@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aesthetic Church//Revival Holy Night//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:revival-holy-night-2026-12-19@aestheticatx.org
+DTSTAMP:20261216T120000Z
+DTSTART:20261219T230000Z
+DTEND:20261220T010000Z
+SUMMARY:Revival: Holy Night\, a Christmas worship rave
+LOCATION:Twins Nightclub\, 315 Lavaca St\, Austin\, TX 78701
+DESCRIPTION:Christmas EDM and worship with Sean Comma and Aesthetic Church. Pastor John Lee preaches between DJ sets. All ages\, free DeSano pizza. Tickets: https://revivalholynight.eventbrite.com/
+URL:https://revivalholynight.eventbrite.com/
+END:VEVENT
+END:VCALENDAR

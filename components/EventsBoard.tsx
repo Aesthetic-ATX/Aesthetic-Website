@@ -112,13 +112,13 @@ function Feature({ e, iso, min }: { e: CalendarEvent; iso: string; min: number }
             ? `${day(e.date, { month: "long", day: "numeric" })} TO ${day(e.endDate, { day: "numeric" })}`
             : day(e.date, { weekday: "long", month: "long", day: "numeric" })}</span>
           <span>{e.hours.toUpperCase()}</span>
-          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">{e.place.toUpperCase()} &middot; {e.street.toUpperCase()}</a>
+          <a href={e.venue?.mapsUrl ?? site.mapsUrl} target="_blank" rel="noopener noreferrer">{e.place.toUpperCase()} &middot; {e.street.toUpperCase()}</a>
         </p>
         {count}
         <div className="ev-acts">
-          {e.rsvp && <a className="btn btn-v" href={e.rsvp} target="_blank" rel="noopener noreferrer">RSVP</a>}
+          {e.rsvp && <a className="btn btn-v" href={e.rsvp} target="_blank" rel="noopener noreferrer">{e.rsvpLabel ?? "RSVP"}</a>}
           {ph === "ahead" && e.ics && <a className={e.rsvp ? "arrow-link" : "btn btn-o"} href={e.ics} download>Add to your calendar</a>}
-          <a className="arrow-link" href={site.directionsUrl} target="_blank" rel="noopener noreferrer">Get directions</a>
+          <a className="arrow-link" href={e.venue?.directionsUrl ?? site.directionsUrl} target="_blank" rel="noopener noreferrer">Get directions</a>
         </div>
       </div>
 

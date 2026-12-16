@@ -31,6 +31,9 @@ export type CalendarEvent = {
   endISO: string;
   place: string;
   street: string;
+  /** Somewhere other than Sapien Center (an event we co-host elsewhere): its map link and full
+   *  address. Left out, the church's own map, directions and address are used. */
+  venue?: { mapsUrl: string; directionsUrl: string; city: string; region: string; postalCode: string };
   lead: string[];
   panel?: Panelist[];
   hosts?: string;
@@ -39,6 +42,8 @@ export type CalendarEvent = {
   ps?: string;
   /** Null until the church sends the link. */
   rsvp: string | null;
+  /** The button's words for that link; "RSVP" when left out. */
+  rsvpLabel?: string;
   ics?: string;
   poster?: { src: string; width: number; height: number; alt: string };
   /** One line for the Earlier list once it is over. */
@@ -96,6 +101,36 @@ export const calendar: CalendarEvent[] = [
       alt: "Next Gen: Building Kingdom Movements, at Aesthetic, 2316 Morelos St, Austin. Meet the panelists: Reagan Popoff of Popoff Ministries, Naven Dabria of BSTUD and RVVL, Keilani Francisco of SALT and RVVL, and Austin Huang of GoodNewsRunClub and RVVL. Stories, wisdom, how to kickstart ministry.",
     },
     recap: "Worship and a Q&A panel with four young leaders building movements around Jesus.",
+  },
+  {
+    slug: "revival-holy-night",
+    name: "Revival: Holy Night",
+    /* Co-hosted with Sean Comma (user, 2026-12-16). From the Partiful page (partiful.com/e/xUH8Dex8932dWquLsQlp)
+       and Sean's event page (gain.fm/seancomma/revival); tickets are on Eventbrite. Reworded in our voice,
+       facts unchanged. Poster = the Eventbrite banner. */
+    date: "2026-12-19", startMin: 17 * 60, endMin: 19 * 60, hours: "5 to 7pm",
+    startISO: "2026-12-19T17:00:00-06:00", endISO: "2026-12-19T19:00:00-06:00",
+    place: "Twins Nightclub", street: "315 Lavaca St",
+    venue: {
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Twins+Nightclub+315+Lavaca+St+Austin+TX",
+      directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Twins+Nightclub+315+Lavaca+St+Austin+TX",
+      city: "Austin", region: "TX", postalCode: "78701",
+    },
+    lead: [
+      "A Christmas worship rave in downtown Austin, co-hosted by Aesthetic and Sean Comma. Christmas EDM and worship songs, with a full sound system, lights and lasers.",
+      "Alexander DiSaggio opens the night with a DJ set. Pastor John Lee preaches between the sets, and a prayer team is there all evening.",
+      "Free DeSano pizza comes with every ticket, and tickets start at $20. Wear your Christmas best. All ages are welcome; anyone under 18 comes with a parent or guardian.",
+      "10% of ticket sales go to the Salvation Army's Angel Tree program, which gives Christmas presents to children in families going through a hard year.",
+    ],
+    signoff: "See you on the dance floor.",
+    rsvp: "https://revivalholynight.eventbrite.com/",
+    rsvpLabel: "Get tickets",
+    ics: "/events/revival-holy-night-2026-12-19.ics",
+    poster: {
+      src: "/images/poster-revival-holy-night-v1.jpg", width: 1600, height: 800,
+      alt: "Sean Comma presents Revival: Holy Night, an electric worship experience. Twins Nightclub, Saturday, December 19, 5 to 7pm. Pizza by DeSano Pizzeria Napoletana.",
+    },
+    recap: "A Christmas worship rave downtown with Sean Comma: EDM, worship and a word from Pastor John.",
   },
   {
     slug: "prayer-and-fasting",

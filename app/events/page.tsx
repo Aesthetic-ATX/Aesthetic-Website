@@ -38,7 +38,9 @@ export default function Events() {
       location: {
         "@type": "Place",
         name: e.place,
-        address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.postalCode, addressCountry: "US" },
+        address: e.venue
+          ? { "@type": "PostalAddress", streetAddress: e.street, addressLocality: e.venue.city, addressRegion: e.venue.region, postalCode: e.venue.postalCode, addressCountry: "US" }
+          : { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.postalCode, addressCountry: "US" },
       },
       organizer: { "@type": "Organization", name: site.name, url: site.origin },
       url: `${site.origin}/events`,
