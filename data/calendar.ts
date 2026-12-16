@@ -46,6 +46,8 @@ export type CalendarEvent = {
   rsvpLabel?: string;
   ics?: string;
   poster?: { src: string; width: number; height: number; alt: string };
+  /** Snow falls over the page while this is the featured event (components/Snowfall). */
+  snow?: boolean;
   /** One line for the Earlier list once it is over. */
   recap: string;
 };
@@ -107,7 +109,7 @@ export const calendar: CalendarEvent[] = [
     name: "Revival: Holy Night",
     /* Co-hosted with Sean Comma (user, 2026-12-16). From the Partiful page (partiful.com/e/xUH8Dex8932dWquLsQlp)
        and Sean's event page (gain.fm/seancomma/revival); tickets are on Eventbrite. Reworded in our voice,
-       facts unchanged. Poster = the Eventbrite banner. */
+       facts unchanged. Poster = the Partiful cover at full size (1254 square). */
     date: "2026-12-19", startMin: 17 * 60, endMin: 19 * 60, hours: "5 to 7pm",
     startISO: "2026-12-19T17:00:00-06:00", endISO: "2026-12-19T19:00:00-06:00",
     place: "Twins Nightclub", street: "315 Lavaca St",
@@ -127,9 +129,10 @@ export const calendar: CalendarEvent[] = [
     rsvpLabel: "Get tickets",
     ics: "/events/revival-holy-night-2026-12-19.ics",
     poster: {
-      src: "/images/poster-revival-holy-night-v1.jpg", width: 1600, height: 800,
-      alt: "Sean Comma presents Revival: Holy Night, an electric worship experience. Twins Nightclub, Saturday, December 19, 5 to 7pm. Pizza by DeSano Pizzeria Napoletana.",
+      src: "/images/poster-revival-holy-night-v2.jpg", width: 1254, height: 1254,
+      alt: "Sean Comma presents Revival: Holy Night, an electric worship experience, over a painting of Mary and Joseph with the baby Jesus in a stable at night. Twins Nightclub, Saturday, December 19, 5 to 7pm. Pizza by DeSano Pizzeria Napoletana.",
     },
+    snow: true,
     recap: "A Christmas worship rave downtown with Sean Comma: EDM, worship and a word from Pastor John.",
   },
   {

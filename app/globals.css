@@ -1294,6 +1294,17 @@ a.gw-day.gw-past{background:var(--c-past);}
 .ev-feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3.6vw,52px);align-items:start;
   background:var(--white);border:var(--key);padding:clamp(16px,3vw,36px);}
 .ev-poster{border:var(--key);line-height:0;}
+/* Snow (components/Snowfall, 2026-12-16): only while Revival: Holy Night is the featured event. The canvas
+   covers the window under the nav and never takes a click; it fades in and out as the card comes and goes.
+   The pause button sits at the end of the NEXT UP row, clear of the poster (a loop always has one, DESIGN.md). */
+.snow{position:fixed;inset:0;width:100vw;height:100vh;z-index:40;pointer-events:none;opacity:0;
+  transition:opacity var(--t-slow) var(--feed);}
+.snow.on{opacity:1;}
+.ev-feat.snowy .ev-main{position:relative;}
+.snow-toggle{position:absolute;top:-12px;right:0;z-index:41;width:44px;height:44px;border-radius:9999px;
+  border:var(--hair);background:var(--white);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;}
+.snow-toggle:hover{background:var(--sky);}
+.snow-toggle:focus-visible{outline:3px solid var(--sky);outline-offset:2px;}
 .ev-poster img{width:100%;height:auto;}
 .ev-main{display:flex;flex-direction:column;gap:16px;min-width:0;}
 .ev-main .lbl{margin:0;}

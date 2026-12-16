@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/data/site";
 import { FastingWeek } from "@/components/FastingWeek";
+import { Snowfall } from "@/components/Snowfall";
 import { calendar, daysTo, phaseOf, type CalendarEvent } from "@/data/calendar";
 import { austinNow } from "@/components/austin";
 import { usePlayOnce } from "@/components/usePlayOnce";
@@ -82,6 +83,7 @@ function Feature({ e, iso, min }: { e: CalendarEvent; iso: string; min: number }
   /* Motion (option B, "Pinned up", user's pick 2026-10-19): the sky tape presses on and the poster settles
      into a small tilt; further down, the panelists ink in a row at a time as they arrive. Each part
      plays once when it is itself on screen, which matters on a phone where they are far apart. */
+  const card = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null), panel = useRef<HTMLDListElement>(null);
   const pinPhase = usePlayOnce(pin, 0.5), panelPhase = usePlayOnce(panel, 0.3);
   const [leadOpen, setLeadOpen] = useState(false);
@@ -96,7 +98,7 @@ function Feature({ e, iso, min }: { e: CalendarEvent; iso: string; min: number }
     : <p className="ev-count"><span>{d}</span><small>DAYS<br />TO GO</small></p>;
 
   return (
-    <article className="ev-feat" aria-labelledby={`ev-${e.slug}`}>
+    <article ref={card} className={`ev-feat${e.snow ? " snowy" : ""}`} aria-labelledby={`ev-${e.slug}`}>
       {e.poster && (
         <div ref={pin} className={`ev-poster pin ${pinPhase}`}>
           <span className="tape" aria-hidden />
@@ -105,6 +107,7 @@ function Feature({ e, iso, min }: { e: CalendarEvent; iso: string; min: number }
         </div>
       )}
       <div className="ev-main">
+        {e.snow && <Snowfall watch={card} />}
         <p className="lbl">{ph === "live" ? "HAPPENING NOW" : "NEXT UP"}</p>
         <h2 className="ev-name" id={`ev-${e.slug}`}>{e.name}</h2>
         <p className="ev-when">
