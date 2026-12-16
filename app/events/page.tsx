@@ -58,7 +58,7 @@ export default function Events() {
             What&rsquo;s coming up at Aesthetic.
           </h1>
           <p className="bl" style={{ maxWidth: "58ch" }}>
-            The gatherings outside the weekly rhythm. Sundays at 11am and the three groups carry on as usual.
+            One-off nights, panels and celebrations. Sundays at 11am and the three groups carry on as usual.
           </p>
         </div>
         <EventsBoard iso={now.iso} min={now.min} />

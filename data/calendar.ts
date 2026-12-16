@@ -119,10 +119,10 @@ export const calendar: CalendarEvent[] = [
       city: "Austin", region: "TX", postalCode: "78701",
     },
     lead: [
-      "A Christmas worship rave in downtown Austin, co-hosted by Aesthetic and Sean Comma. Christmas EDM and worship songs, with a full sound system, lights and lasers.",
+      "A Christmas worship rave in downtown Austin, co-hosted by Aesthetic and Sean Comma. EDM and worship songs at Twins Nightclub, with a full sound system, lights and lasers.",
       "Alexander DiSaggio opens the night with a DJ set. Pastor John Lee preaches between the sets, and a prayer team is there all evening.",
       "Free DeSano pizza comes with every ticket, and tickets start at $20. Wear your Christmas best. All ages are welcome; anyone under 18 comes with a parent or guardian.",
-      "10% of ticket sales go to the Salvation Army's Angel Tree program, which gives Christmas presents to children in families going through a hard year.",
+      "10% of ticket sales go to the Salvation Army's Angel Tree program, which gives Christmas presents to children whose families are struggling financially this year.",
     ],
     signoff: "See you on the dance floor.",
     rsvp: "https://revivalholynight.eventbrite.com/",

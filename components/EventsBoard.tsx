@@ -55,7 +55,7 @@ export function EventsBoard({ iso: buildIso, min: buildMin }: { iso: string; min
             {more.map((e) => (
               <li key={e.slug}>
                 <span className="ev-d">{day(e.date, { month: "short", day: "numeric" })} &middot; {day(e.date, { weekday: "short" })}</span>
-                <span><strong>{e.name}</strong>, {e.hours}. {e.lead[0]}</span>
+                <span><strong>{e.name}</strong>, {e.hours.charAt(0).toLowerCase() + e.hours.slice(1)}. {e.lead[0]}</span>
               </li>
             ))}
           </ul>
