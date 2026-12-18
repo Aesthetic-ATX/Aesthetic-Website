@@ -408,11 +408,20 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .role-list{display:flex;flex-direction:column;gap:16px;}
 .role-list ul{list-style:none;margin:0;padding:0;border-top:var(--key);}
 .role-list li{padding:12px 0;border-bottom:var(--hair);}
-/* the open seat in the /about team: an empty frame where the photo goes, and the whole frame is the link */
-a.seat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
-  aspect-ratio:3/4;border:var(--key);background:var(--sheet);color:var(--violet);text-align:center;padding:24px;}
-a.seat:hover{background:var(--violet);color:var(--white);text-decoration:none;}
-.seat-word{font-size:clamp(40px,5vw,64px);font-weight:700;line-height:1;letter-spacing:-.03em;}
+/* the open seat in the /about team: the Instagram hiring post (2026-11-19) rebuilt as type. Violet field,
+   sky wordmark (a logotype, exempt), white type, one green bar. Sized off the frame's width, so it reads
+   the same at 320px and 470px. The whole poster is the link; hover inks it like .btn-v. */
+a.seat{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  aspect-ratio:3/4;border:var(--key);background:var(--violet);color:var(--white);
+  transition:background-color var(--t-quick) var(--feed);}
+a.seat:hover{background:var(--ink);text-decoration:none;}
+.seat-in{display:flex;flex-direction:column;align-items:flex-start;padding:0 9cqi;}   /* padding inside, so cqi measures the whole frame */
+.seat-wm{color:var(--sky);font-size:13cqi;line-height:1;}
+.seat-lbl{font-size:6.4cqi;letter-spacing:.04em;margin-top:11cqi;}
+.seat-word{font-size:19cqi;font-weight:700;line-height:.9;letter-spacing:-.04em;margin-top:2cqi;}
+.seat-bar{width:40cqi;height:max(4px,1.4cqi);background:var(--green);margin-top:12cqi;}
+.seat-terms{font-size:7.6cqi;font-weight:700;line-height:1.15;margin-top:5cqi;}
+@media (prefers-reduced-motion:reduce){a.seat{transition:none;}}
 
 .beliefs{display:flex;flex-direction:column;gap:16px;}
 .beliefs .lbl{margin:0;}
@@ -1126,7 +1135,7 @@ a.gw-day.gw-past{background:var(--c-past);}
   .value-row{grid-template-columns:1fr;}
   .s-even,.s-bio{grid-template-columns:1fr;}
   .s-bio-flip>:first-child{order:0;}
-  a.seat{aspect-ratio:auto;min-height:200px;}   /* an empty 3:4 frame would fill a phone screen */
+  a.seat{aspect-ratio:4/5;}   /* the post's own shape: a 3:4 poster runs too tall on a phone */
 }
 @media (max-width:560px){
   /* phones: the big headings wrap to two or three lines, so they get more air (user's call, 2026-09-29) */

@@ -6,13 +6,13 @@ import { worshipLead as r } from "@/data/roles";
 import { site } from "@/data/site";
 import { austinToday } from "@/components/today";
 
-export const metadata = metaFor("worship-lead");
+export const metadata = metaFor("worship-leader");
 
 /** The listing as JobPosting schema, so search can show it. No salary: John discusses pay at interview. */
 const schema = {
   "@context": "https://schema.org",
   "@type": "JobPosting",
-  title: "Sunday Worship Lead",
+  title: "Worship Leader",
   description: [r.intro, ...r.doing, ...r.being].join(" "),
   datePosted: "2026-12-17",
   employmentType: "PART_TIME",

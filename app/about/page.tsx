@@ -146,16 +146,22 @@ export default function About() {
           <>
             <hr className="rule" />
             <div className="split s-bio s-bio-flip">
-              <Link href="/worship-lead" className="seat" aria-label="Sunday worship lead, open role: read about it">
-                <span className="lbl">THIS SEAT IS</span>
-                <span className="seat-word">Open</span>
+              {/* The Instagram hiring post (2026-11-19) rebuilt as type, so it stays sharp and readable:
+                  sky wordmark on violet, white heading, the green bar, then the terms. The whole poster is the link. */}
+              <Link href="/worship-leader" className="seat" aria-label="We're hiring a worship leader. Paid, part-time, 6 to 10 hours a week. Read about the role">
+                <span className="seat-in">
+                  <span className="sp seat-wm" aria-hidden="true">Aesthetic</span>
+                  <span className="lbl seat-lbl" aria-hidden="true">WE&rsquo;RE HIRING</span>
+                  <span className="seat-word" aria-hidden="true">Worship<br />Leader</span>
+                  <span className="seat-bar" aria-hidden="true" />
+                  <span className="seat-terms" aria-hidden="true">Paid &middot; Part-time<br />6 to 10 hours/week</span>
+                </span>
               </Link>
               <div className="col" style={{ gap: 16 }}>
-                <span className="lbl">WE&rsquo;RE HIRING</span>
-                <h2 className="h2" style={{ fontSize: "clamp(32px,4vw,44px)" }}>Sunday Worship Lead</h2>
+                <h2 className="h2" style={{ fontSize: "clamp(32px,4vw,44px)" }}>Worship Leader</h2>
                 <hr className="rule" style={{ width: 180 }} />
                 <p className="bd">{worshipLead.intro}</p>
-                <Link href="/worship-lead" className="btn btn-o" style={{ alignSelf: "flex-start" }}>Read about the role</Link>
+                <Link href="/worship-leader" className="btn btn-o" style={{ alignSelf: "flex-start" }}>Read about the role</Link>
               </div>
             </div>
           </>

@@ -12,7 +12,7 @@ const explore = [
   { href: "/groups", label: "Groups" },
   { href: "/events", label: "Events" },
   { href: "/give", label: "Give" },
-  { href: "/worship-lead", label: "We’re hiring" },   // while the listing is open (data/pages.ts)
+  { href: "/worship-leader", label: "We’re hiring" },   // while the listing is open (data/pages.ts)
 ]
 
 function InstagramIcon() {
@@ -37,7 +37,7 @@ function YouTubeIcon() {
 export function Footer() {
   const today = austinToday();
   const links = explore.filter((l) =>
-    (l.href !== "/events" || eventsPageOn(today)) && (l.href !== "/worship-lead" || worshipLeadOn(today)));
+    (l.href !== "/events" || eventsPageOn(today)) && (l.href !== "/worship-leader" || worshipLeadOn(today)));
   return (
     <footer className="foot f-ink">
       <div className="wrap">
