@@ -39,7 +39,7 @@ export default function WorshipLead() {
             {r.facts.map((f) => (
               <div key={f.k} className="role-fact">
                 <dt className="lbl">{f.k.toUpperCase()}</dt>
-                <dd className="bd">{f.v}</dd>
+                <dd className="bd">{Array.isArray(f.v) ? f.v.map((line) => <span key={line} className="role-line">{line}</span>) : f.v}</dd>
               </div>
             ))}
           </dl>

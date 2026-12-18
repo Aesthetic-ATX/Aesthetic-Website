@@ -26,8 +26,10 @@ export const worshipLead = {
     "You enjoy helping others use their gifts",
     "You consider Aesthetic your church home",
   ],
+  /** A fact is one string, or several lines that each start on their own line. */
   facts: [
-    { k: "Time", v: "About 6 to 10 hours a week, including Sunday mornings (typically 9am to 1pm)" },
+    /* Two lines (user, 2026-12-17): the Sunday hours sit whole on the second line instead of breaking mid-word. */
+    { k: "Time", v: ["About 6 to 10 hours a week,", "including Sunday mornings (typically 9am to 1pm)"] },
     { k: "Season", v: "We’ll start with a 3-month season, then check in together on next steps" },
     { k: "Pay", v: "Compensation is discussed during the interview process" },
   ],
