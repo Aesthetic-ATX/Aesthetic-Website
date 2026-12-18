@@ -397,18 +397,8 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .value-name{margin:0;font-size:clamp(28px,3.4vw,42px);font-weight:700;line-height:1.05;letter-spacing:-.02em;}
 .value-text{max-width:46ch;}
 
-/* worship lead listing (2026-12-17): the about ground, since it hangs off the team ---------- */
+/* worship leader listing (2026-12-17): the about ground, since it hangs off the team ---------- */
 .page-role{--page:var(--about-page-exp);background:var(--page);}
-.role-kind{align-self:flex-start;padding:8px 12px;border:var(--key);margin-top:-8px;}
-.role-facts{margin:0;border-top:var(--key);}
-.role-fact{display:grid;grid-template-columns:96px 1fr;gap:8px 24px;align-items:baseline;
-  padding:16px 0;border-bottom:var(--hair);}
-.role-fact dd{margin:0;hyphens:manual;-webkit-hyphens:manual;}   /* no "typ-ically" splits */
-.role-line{display:block;}
-.role-apply{display:flex;flex-direction:column;align-items:flex-start;gap:16px;}
-.role-list{display:flex;flex-direction:column;gap:16px;}
-.role-list ul{list-style:none;margin:0;padding:0;border-top:var(--key);}
-.role-list li{padding:12px 0;border-bottom:var(--hair);}
 /* the open seat in the /about team: the Instagram hiring post (2026-11-19) rebuilt as type. Violet field,
    sky wordmark (a logotype, exempt), white type, one green bar. Sized off the frame's width, so it reads
    the same at 320px and 470px. The whole poster is the link; hover inks it like .btn-v. */
@@ -1552,13 +1542,7 @@ a.tk-cell:focus-visible,.tk-stub:focus-visible{outline:3px solid var(--violet);o
 /* touch screens of any width (a phone held sideways is wider than 600px): the slip's links keep a 44px target */
 @media (pointer:coarse){ .slip a{display:inline-flex;align-items:center;min-height:44px;} }   /* the menu button keeps its 44px beside the call to action */
 
-/* ---- worship leader design concepts, PREVIEW ONLY (?v=a|b|c, 2026-12-17): delete the losers ---- */
-.rc-switch{max-width:var(--wrap);margin:-24px auto 40px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;
-  padding-bottom:12px;border-bottom:var(--hair);}
-.rc-switch a{font-size:15px;font-weight:600;}
-.rc-switch a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;}
-
-/* A chord chart: a white chart sheet, header cells like a band chart, section markers boxed in the gutter */
+/* worship leader page as a band's chord chart (concept A, picked 2026-12-17): a white chart sheet, header cells like a band chart, section markers boxed in the gutter */
 .cc{max-width:920px;margin:0 auto;background:var(--white);border:var(--key);padding:clamp(24px,4vw,56px);}
 .cc-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
   padding-bottom:12px;border-bottom:var(--hair);}
@@ -1584,61 +1568,4 @@ a.tk-cell:focus-visible,.tk-stub:focus-visible{outline:3px solid var(--violet);o
   .cc-head>div:nth-child(n+3){border-top:var(--key);}
   .cc-sec{grid-template-columns:44px minmax(0,1fr);gap:16px;}
   .cc-mark{width:44px;height:44px;font-size:14px;}
-}
-
-/* B poster: the Instagram post as the banner, then the three numbers that answer "how much of my week" */
-.pb-band{container-type:inline-size;background:var(--violet);color:var(--white);border:var(--key);
-  padding:clamp(32px,6vw,72px) clamp(24px,6vw,72px);display:flex;flex-direction:column;align-items:flex-start;}
-.pb-wm{color:var(--sky);font-size:clamp(40px,7cqi,72px);line-height:1;}
-.pb-lbl{font-size:clamp(16px,2.4cqi,24px);letter-spacing:.04em;margin-top:clamp(28px,5cqi,56px);}
-.pb-h{margin:4px 0 0;font-size:clamp(72px,16cqi,200px);font-weight:700;line-height:.86;letter-spacing:-.05em;}
-.pb-bar{width:clamp(120px,24cqi,320px);height:8px;background:var(--green);margin-top:clamp(28px,4cqi,48px);}
-.pb-terms{margin:16px 0 0;font-size:clamp(22px,3.4cqi,40px);font-weight:700;line-height:1.1;}
-.pb-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:var(--key);border-top:0;background:var(--white);}
-.pb-num{margin:0;padding:clamp(16px,2.4vw,28px);display:flex;flex-direction:column;gap:8px;}
-.pb-num+.pb-num{border-left:var(--key);}
-.pb-num b{font-size:clamp(44px,7vw,88px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
-.pb-body{margin-top:clamp(40px,6vw,72px);}
-.pb-ask{margin-top:clamp(40px,6vw,72px);background:var(--citron);border:var(--key);padding:clamp(24px,4vw,48px);
-  display:flex;flex-direction:column;align-items:flex-start;gap:20px;}
-.pb-ask .h3{max-width:24ch;}
-@media (max-width:700px){
-  .pb-nums{grid-template-columns:1fr;}
-  .pb-num+.pb-num{border-left:0;border-top:var(--key);}
-  .pb-num{flex-direction:row;align-items:baseline;gap:16px;}
-}
-
-/* C help wanted: a flyer taped up like the Groups flyers, check boxes, and pull tabs cut along the foot */
-.rc-c{overflow-x:hidden;overflow-x:clip;}
-.hw{max-width:860px;margin:0 auto;padding-top:16px;}
-.hw-paper{--tilt:-0.8deg;position:relative;transform:rotate(var(--tilt));}
-.hw-ink{position:absolute;inset:0;transform:translate(12px,12px);background:var(--sky);}
-.hw-sheet{position:relative;background:var(--white);border:var(--key);padding:clamp(32px,5vw,64px) clamp(20px,5vw,56px) 0;}
-.hw-kicker{margin:0;text-align:center;}
-.hw-h{margin:16px 0 0;text-align:center;font-size:clamp(52px,9vw,112px);font-weight:700;line-height:.88;letter-spacing:-.045em;text-transform:uppercase;}
-.hw-sub{text-wrap:balance;margin:20px auto 0;text-align:center;font-size:clamp(17px,1.6vw,20px);font-weight:700;max-width:40ch;}
-.hw-intro{margin:28px auto 0;max-width:58ch;}
-.hw-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:36px;padding-top:24px;border-top:var(--key);}
-.hw-cols .lbl{margin:0 0 12px;}
-.hw-boxes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
-.hw-boxes li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:17px;line-height:1.4;}
-.hw-boxes li::before{content:"";width:20px;height:20px;border:2px solid var(--ink);margin-top:2px;}
-.hw-fine{margin:32px 0 0;text-align:center;}
-.hw-tabs{list-style:none;margin:32px calc(-1 * clamp(20px,5vw,56px)) 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-  border-top:2px dashed var(--ink);}
-.hw-tabs li+li{border-left:2px dashed var(--ink);}
-.hw-tabs a{display:block;height:232px;padding:16px 0;margin:0 auto;width:max-content;
-  writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;line-height:1.3;color:var(--violet);white-space:nowrap;
-  transition:background-color var(--t-quick) var(--feed),color var(--t-quick) var(--feed);}
-.hw-tabs a:hover{background:var(--violet);color:var(--white);text-decoration:none;}
-.hw-tabs li{display:flex;justify-content:center;}
-.hw-tabs b,.hw-tabs span{display:block;}
-.hw-tabs b{font-size:15px;}
-.hw-tabs a:hover{width:100%;}
-@media (prefers-reduced-motion:reduce){.hw-tabs a{transition:none;}}
-@media (max-width:700px){
-  .hw-cols{grid-template-columns:1fr;}
-  .hw-tabs{grid-template-columns:repeat(5,minmax(0,1fr));}
-  .hw-tabs li:nth-child(n+6){display:none;}
-  .hw-ink{transform:translate(8px,8px);}
 }
