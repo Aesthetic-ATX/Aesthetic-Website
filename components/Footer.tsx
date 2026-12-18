@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/data/site";
-import { eventsPageOn } from "@/data/pages";
+import { eventsPageOn, worshipLeadOn } from "@/data/pages";
 import { austinToday } from "@/components/today";
 import DecodeHeadline from "@/components/DecodeHeadline";
 import { FootPlace } from "@/components/FootPlace";
@@ -12,6 +12,7 @@ const explore = [
   { href: "/groups", label: "Groups" },
   { href: "/events", label: "Events" },
   { href: "/give", label: "Give" },
+  { href: "/worship-lead", label: "We’re hiring" },   // while the listing is open (data/pages.ts)
 ]
 
 function InstagramIcon() {
@@ -34,7 +35,9 @@ function YouTubeIcon() {
 }
 
 export function Footer() {
-  const links = explore.filter((l) => l.href !== "/events" || eventsPageOn(austinToday()));
+  const today = austinToday();
+  const links = explore.filter((l) =>
+    (l.href !== "/events" || eventsPageOn(today)) && (l.href !== "/worship-lead" || worshipLeadOn(today)));
   return (
     <footer className="foot f-ink">
       <div className="wrap">

@@ -5,6 +5,10 @@ import { values, beliefsIntro } from "@/data/commitment";
 import { metaFor } from "@/data/meta";
 import { team } from "@/data/team";
 import { Fold } from "@/components/Fold";
+import Link from "next/link";
+import { worshipLeadOn } from "@/data/pages";
+import { worshipLead } from "@/data/roles";
+import { austinToday } from "@/components/today";
 
 export const metadata = metaFor("about");
 
@@ -135,6 +139,27 @@ export default function About() {
             </div>
           </div>
         ))}
+
+        {/* The open role as an empty seat at the end of the team, photo side right like Khary's,
+            while data/pages.ts has the listing open (2026-12-17). */}
+        {worshipLeadOn(austinToday()) && (
+          <>
+            <hr className="rule" />
+            <div className="split s-bio s-bio-flip">
+              <Link href="/worship-lead" className="seat" aria-label="Sunday worship lead, open role: read about it">
+                <span className="lbl">THIS SEAT IS</span>
+                <span className="seat-word">Open</span>
+              </Link>
+              <div className="col" style={{ gap: 16 }}>
+                <span className="lbl">WE&rsquo;RE HIRING</span>
+                <h2 className="h2" style={{ fontSize: "clamp(32px,4vw,44px)" }}>Sunday Worship Lead</h2>
+                <hr className="rule" style={{ width: 180 }} />
+                <p className="bd">{worshipLead.intro}</p>
+                <Link href="/worship-lead" className="btn btn-o" style={{ alignSelf: "flex-start" }}>Read about the role</Link>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

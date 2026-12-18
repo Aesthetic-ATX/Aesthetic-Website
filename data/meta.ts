@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { site } from "./site";
 
 /** Titles and descriptions come from the approved SEO keyword map. Do not rewrite. */
-type Route = "home" | "about" | "groups" | "events" | "give" | "visit";
+type Route = "home" | "about" | "groups" | "events" | "give" | "visit" | "worship-lead";
 
 /** `shareTitle` overrides the title only in link previews (iMessage, Instagram, Facebook);
  *  search results and the browser tab keep the SEO map's `title`. */
@@ -48,6 +48,13 @@ const copy: Record<Route, { title: string; shareTitle?: string; description: str
     description:
       "What's coming up at Aesthetic Church in East Austin: panels, nights out and celebrations, on top of Sundays at 11am and our weekly groups.",
     path: "/events",
+  },
+  /* NOT FROM THE SEO MAP (it defines no hiring page). Written by Claude 2026-12-17 from John's listing. */
+  "worship-lead": {
+    title: "Sunday Worship Lead (Part-Time) | Aesthetic Church Austin",
+    description:
+      "Aesthetic Church in East Austin is hiring a part-time Sunday worship lead to lead singing on Sundays and grow our volunteer band. About 6 to 10 hours a week.",
+    path: "/worship-lead",
   },
   give: {
     title: "Give | Aesthetic Church Austin",
