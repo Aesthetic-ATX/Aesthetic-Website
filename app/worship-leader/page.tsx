@@ -5,6 +5,7 @@ import { worshipLeadOn } from "@/data/pages";
 import { worshipLead as r } from "@/data/roles";
 import { site } from "@/data/site";
 import { austinToday } from "@/components/today";
+import { ConceptSwitch, ChordChart, Poster, HelpWanted } from "@/components/RoleConcepts";
 
 export const metadata = metaFor("worship-leader");
 
@@ -23,11 +24,25 @@ const schema = {
   },
 };
 
-export default function WorshipLead() {
+export default async function WorshipLead({ searchParams }: { searchParams: Promise<{ v?: string | string[] }> }) {
   if (!worshipLeadOn(austinToday())) redirect("/about");   // filled or closed: see data/pages.ts
+  /* PREVIEW ONLY: ?v=a|b|c shows a design concept (components/RoleConcepts.tsx). Remove once one is picked. */
+  const raw = (await searchParams).v;
+  const v = typeof raw === "string" && ["a", "b", "c"].includes(raw) ? raw : "";
+  if (v) {
+    const Concept = { a: ChordChart, b: Poster, c: HelpWanted }[v]!;
+    return (
+      <section className={`sec page-role rc-${v}`}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        <ConceptSwitch v={v} />
+        <Concept />
+      </section>
+    );
+  }
   return (
     <section className="sec page-role">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <ConceptSwitch v="" />
       <div className="wrap split s-even">
         {/* Left: what it is, the terms, and how to say yes. */}
         <div className="col">
