@@ -397,8 +397,8 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .value-name{margin:0;font-size:clamp(28px,3.4vw,42px);font-weight:700;line-height:1.05;letter-spacing:-.02em;}
 .value-text{max-width:46ch;}
 
-/* worship leader listing (2026-12-17): the about ground, since it hangs off the team ---------- */
-.page-role{--page:var(--about-page-exp);background:var(--page);}
+/* worship leader listing (2026-12-17): the Groups ground, the user's call ---------- */
+.page-role{--page:var(--bible-page-exp);background:var(--page);}
 /* the open seat in the /about team: the Instagram hiring post (2026-11-19) rebuilt as type. Violet field,
    sky wordmark (a logotype, exempt), white type, one green bar. Sized off the frame's width, so it reads
    the same at 320px and 470px. The whole poster is the link; hover inks it like .btn-v. */
