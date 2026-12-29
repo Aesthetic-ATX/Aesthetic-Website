@@ -22,7 +22,8 @@ export function waNumber(phone: string) {
 
 export const waLink = (number: string, text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 
-export const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim());
+/** Every part of the domain needs something in it, so "name@example..com" is caught (2026-12-28). Used by the form and /api/slip. */
+export const isEmail = (s: string) => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(s.trim());
 
 /** The slip's WHATSAPP button: a short opener the visitor can finish in WhatsApp, which already shows the leader their name. */
 export const opener = (g: Group) =>

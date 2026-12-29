@@ -22,6 +22,7 @@ export function RequestSlip({ g, venue, onClose }: { g: Group; venue: string; on
   const [done, setDone] = useState<Done>(null);
   const form = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
+  const sendRef = useRef<HTMLButtonElement>(null);
 
   const field = (n: string) => form.current?.elements.namedItem(n) as HTMLInputElement | null;
 
@@ -40,6 +41,7 @@ export function RequestSlip({ g, venue, onClose }: { g: Group; venue: string; on
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy) return;
     const v = (n: string) => (field(n)?.value ?? "").trim();
     const s = { name: v("name"), reach: v("reach"), note: v("note"), website: field("website")?.value ?? "" };
     if (!s.name) return fail("name", `Add your name so ${leader} knows who is writing.`);
@@ -56,6 +58,7 @@ export function RequestSlip({ g, venue, onClose }: { g: Group; venue: string; on
       setDone({ name: s.name, kind });
     } catch {
       setErr({ text: `That didn't send. Try WhatsApp, or email aesthetic.austin.tx@gmail.com.` });
+      sendRef.current?.focus({ preventScroll: true });   // ready to retry, and Escape still closes the form (Safari doesn't focus a clicked button)
     } finally {
       setBusy(false);
     }
@@ -114,7 +117,8 @@ export function RequestSlip({ g, venue, onClose }: { g: Group; venue: string; on
         {/* left empty by people, filled in by bots */}
         <input className="rq-hp" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden />
         {err ? <p className="rq-err sm" role="alert">{err.text}</p> : null}
-        <button type="submit" className="btn btn-v rq-send" disabled={busy}>{busy ? "SENDING" : "SEND"}</button>
+        {/* aria-disabled, not disabled: a disabled button drops the keyboard focus (2026-12-28) */}
+        <button ref={sendRef} type="submit" className="btn btn-v rq-send" aria-disabled={busy}>{busy ? "SENDING" : "SEND"}</button>
       </form>
     </div>
   );

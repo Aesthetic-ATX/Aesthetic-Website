@@ -55,6 +55,11 @@ export default function Give() {
             The form is run by Tithe.ly for {site.giving.partner}. Aesthetic never sees your card
             details.
           </p>
+          {/* The way through when the embedded form is blocked or slow (2026-12-28). */}
+          <p className="sm">
+            Form not loading?{" "}
+            <a href={site.giving.formUrl} target="_blank" rel="noopener noreferrer">Open it on Tithe.ly</a>
+          </p>
         </div>
       </div>
     </section>
