@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Group } from "@/data/groups";
+import { monthDay, type Group } from "@/data/groups";
 import { firstName, isEmail, slipKey, waNumber, type Kind } from "@/components/slip";
 
 /* The email form, printed on the back of the poster (2026-10-20, "back of the flyer", user's pick).
@@ -12,7 +12,7 @@ const tips = { come: "First time, bringing a friend", ask: "What would you like 
 
 type Done = { name: string; kind: Kind } | null;
 
-export function RequestSlip({ g, venue, onClose }: { g: Group; venue: string; onClose: () => void }) {
+export function RequestSlip({ g, venue, back, onClose }: { g: Group; venue: string; /** the first date it meets again, when the next one is off */ back?: string; onClose: () => void }) {
   const k = slipKey(g);
   const leader = firstName(g.contact.name);
   const [kind, setKind] = useState<Kind>("come");
@@ -80,7 +80,7 @@ export function RequestSlip({ g, venue, onClose }: { g: Group; venue: string; on
           <p className="rq-done-t">Thanks, {firstName(done.name)}. {leader} will get back to you.</p>
           {done.kind === "come" ? (
             <p className="sm">
-              See you {g.when.replace(/s at /, " at ")}{g.trail ? `. ${leader} will send you the trail.` : `, ${venue}.`}
+              See you {back ? g.when.replace(/s at /, `, ${monthDay(back)} at `) : g.when.replace(/s at /, " at ")}{g.trail ? `. ${leader} will send you the trail.` : `, ${venue}.`}
             </p>
           ) : null}
           <button type="button" className="rq-link" onClick={() => { form.current?.reset(); setNoting(false); setDone(null); }}>

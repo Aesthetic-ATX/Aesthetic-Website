@@ -22,6 +22,9 @@ export type Group = {
   where: string[];
   /** A short line under the address, e.g. when the next location is announced. */
   note?: string;
+  /** Weeks with no meeting, as Austin dates (yyyy-mm-dd) on the group's own weekday. The strip says NO MEETING
+   *  and the flyer says when it is back; both clear by themselves once the date has passed. */
+  off?: string[];
   /** This week's place, for groups that move. Shown until the end of `date` (Austin time). */
   trail?: { date: string; venue: string; street: string; map: string };
   /** Google Maps pin for the venue. Omitted when the place changes each week. */
@@ -36,6 +39,7 @@ export const groups: Group[] = [
     name: "Bible Study",
     when: "Wednesdays at 6:30pm",
     day: "WED", time: "6:30pm", ink: "green", weekday: 2,
+    off: ["2026-12-30"],   // user, 2026-12-30: no Bible Study tonight, back next week
     where: ["Central Market", "4001 N Lamar Blvd", "Austin, TX 78756"],
     /* Pin supplied 2026-09-23; Google's tracking parameters removed. */
     directions: "https://www.google.com/maps/place/Central+Market/@30.3076098,-97.7398761,17z/data=!3m1!4b1!4m6!3m5!1s0x8644ca7d7a2a6d0d:0x209a4c2782a39461!8m2!3d30.3076098!4d-97.7398761!16s%2Fg%2F12xpmqk9y",
@@ -85,3 +89,17 @@ export const groups: Group[] = [
     },
   },
 ];
+
+const shift = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
+/** The group's next date from `today` (its own day counts), whether that one is off, and the first date it does meet. */
+export function meeting(g: Group, today: string) {
+  const wd = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;
+  const date = shift(today, (g.weekday - wd + 7) % 7);
+  let back = date;
+  while (g.off?.includes(back)) back = shift(back, 7);
+  return { date, off: back !== date, back };
+}
+/** "January 13", never split across lines. */
+export const monthDay = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric" }).replace(" ", "\u00a0");

@@ -6,7 +6,7 @@ import { type Now, austinNow, dayOf, fmt, previewing } from "@/components/austin
 import { WhatsHappening } from "@/components/WhatsHappening";
 import { RequestSlip } from "@/components/RequestSlip";
 import { opener, waLink, waNumber } from "@/components/slip";
-import { groups, type Group } from "@/data/groups";
+import { groups, meeting, monthDay, type Group } from "@/data/groups";
 import { inStripWeek, owns, phase, upcoming } from "@/data/events";
 import { T } from "@/components/motion";
 
@@ -28,6 +28,10 @@ const key = (g: Group) => g.day.toLowerCase();
 
 /** A group stays current all of its day, then rolls to next week (user's rule, 2026-10-01). */
 const isPast = (g: Group, now: Now) => g.weekday < now.wd;
+
+/** The group that meets soonest, skipping weeks off. */
+const soonest = (now: Now) =>
+  sorted.reduce((a, b) => (meeting(b, now.iso).back < meeting(a, now.iso).back ? b : a));
 
 /** What the slip says about where to go. A moving group names this week's place until that day is over. */
 function whereFor(g: Group, now: Now | null) {
@@ -52,7 +56,7 @@ export function GroupsWeek() {
   const wire = useRef<SVGPathElement>(null);
   const drawn = useRef(false);
 
-  const next = now ? sorted.find((g) => !isPast(g, now)) ?? sorted[0] : null;
+  const next = now ? soonest(now) : null;
   const ev = now ? upcoming(now) : null;
   // from noon on an event's day to its last song, the evening is the event's: no group is "next"
   const evOwns = !!(ev && now && owns(ev, now));
@@ -62,7 +66,7 @@ export function GroupsWeek() {
   useEffect(() => {
     const n = austinNow();
     setNow(n);
-    setSel(sorted.find((g) => !isPast(g, n)) ?? sorted[0]);
+    setSel(soonest(n));
     if (previewing()) return;   // a preview stays at the moment asked for
     const t = setInterval(() => setNow(austinNow()), 60_000);
     return () => clearInterval(t);
@@ -188,6 +192,7 @@ export function GroupsWeek() {
             const g = byDay.get(wd);
             const past = !!(g && now && isPast(g, now));
             const today = now?.wd === wd;
+            const m = g && now ? meeting(g, now.iso) : null;
             const d = now ? dayOf(now, past ? wd + 7 : wd) : null;
             const date = (
               <span className="gw-date">
@@ -199,7 +204,7 @@ export function GroupsWeek() {
                 <span className="gw-d">{n}</span>
                 <br />
                 <span className="gw-tag">
-                  {past ? "NEXT WEEK" : today ? "TODAY" : " "}
+                  {m?.off ? "NO MEETING" : past ? "NEXT WEEK" : today ? "TODAY" : " "}
                 </span>
               </span>
             );
@@ -209,10 +214,10 @@ export function GroupsWeek() {
                 key={n}
                 href={`#f-${key(g)}`}
                 data-k={key(g)}
-                className={`gw-day${today ? " gw-today" : ""}${past ? " gw-past" : ""}`}
+                className={`gw-day${today ? " gw-today" : ""}${past ? " gw-past" : ""}${m?.off ? " gw-none" : ""}`}
                 style={inkVar(g)}
                 aria-current={sel === g ? "true" : undefined}
-                aria-label={`${g.name}, ${g.when}${d ? `. Next: ${fmt(d, { weekday: "long", month: "long", day: "numeric" })}` : ""}${g === next && !evOwns ? ", next up" : ""}`}
+                aria-label={`${g.name}, ${g.when}${m?.off ? `. No meeting ${monthDay(m.date)}. Back ${monthDay(m.back)}` : d ? `. Next: ${fmt(d, { weekday: "long", month: "long", day: "numeric" })}` : ""}${g === next && !evOwns ? ", next up" : ""}`}
                 onClick={(e) => pick(e, g)}
               >
                 {head}
@@ -246,6 +251,7 @@ export function GroupsWeek() {
         <div className="gw-board">
           {sorted.map((g, i) => {
             const w = whereFor(g, now);
+            const m = now ? meeting(g, now.iso) : null;
             return (
               <article key={g.name} id={`f-${key(g)}`} className={`flyer${sel === g ? " on" : ""}${asking === g ? " asking" : ""}`} style={{ ...inkVar(g), "--i": i } as React.CSSProperties} aria-label={`${g.name}, ${g.when}`}>
                 <div className="flyer-paper">
@@ -268,10 +274,14 @@ export function GroupsWeek() {
                         <RequestSlip
                           g={g}
                           venue={w.venue}
+                          back={m?.off ? m.back : undefined}
                           onClose={() => { setAsking(null); document.getElementById(`rq-open-${key(g)}`)?.focus(); }}
                         />
                       ) : null}
                     </div>
+                    {m?.off ? (
+                      <p className="slip-none"><span className="lbl">NO MEETING {monthDay(m.date).toUpperCase()}</span> <b>Back {monthDay(m.back)}</b></p>
+                    ) : null}
                     <div className="slip">
                       <div>
                         <p className="lbl">{w.label}</p>

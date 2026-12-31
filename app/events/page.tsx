@@ -1,6 +1,7 @@
 import { EventsBoard } from "@/components/EventsBoard";
 import { redirect } from "next/navigation";
 import { calendar, phaseOf } from "@/data/calendar";
+import { groups, meeting, monthDay } from "@/data/groups";
 import { eventsPageOn } from "@/data/pages";
 import { metaFor } from "@/data/meta";
 import { site } from "@/data/site";
@@ -22,6 +23,7 @@ function austinToday() {
 export default function Events() {
   const now = austinToday();
   if (!eventsPageOn(now.iso)) redirect("/");   // outside the dates in data/pages.ts
+  const off = groups.map((g) => ({ g, m: meeting(g, now.iso) })).filter((x) => x.m.off);   // groups skipping their next week
   /* Event schema for whatever is still to come at build time, so search results can show the date. */
   const schema = calendar
     .filter((e) => phaseOf(e, now.iso, now.min) !== "over")
@@ -58,7 +60,9 @@ export default function Events() {
             What&rsquo;s coming up at Aesthetic.
           </h1>
           <p className="bl" style={{ maxWidth: "58ch" }}>
-            One-off nights, panels and celebrations. Sundays at 11am and the three groups carry on as usual.
+            One-off nights, panels and celebrations.{" "}
+            {off.map(({ g, m }) => `${g.name} is back ${monthDay(m.back)}. `)}
+            Sundays at 11am and the {off.length ? "other" : "three"} groups carry on as usual.
           </p>
         </div>
         <EventsBoard iso={now.iso} min={now.min} />
