@@ -19,6 +19,7 @@ const plates = [
      replaced "A church that feels real" the same day; it is John's line from /visit's "The room" chapter. */
   {
     title: "Sapien Center",
+    door: true,   // the roller door opens onto this one: the photo was taken from under the building's own (moved 2026-12-31)
     note: "The room at Sapien Center, 2316 Morelos St.",
     /* Source: Aesthetic Website Images/Sapien Center.png (1528x1029), supplied 2026-09-23. */
     photo: {
@@ -28,7 +29,6 @@ const plates = [
   },
   {
     title: "God in everyday places",
-    door: true,   // the roller door opens onto this one (2026-12-30)
     note: "Shot 1. Wide, from the back of the room as it fills up.",
     /* Source: Aesthetic Website Images/God in Everyday Places Picture.JPG (5472x3648), 2026-09-23. */
     photo: {

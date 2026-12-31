@@ -443,37 +443,21 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .fp li.today .fp-day{background:var(--ink);color:var(--white);}
 
 /* the seven devotionals (2026-12-30): the band under the nav */
-.dv-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;padding:12px var(--pad);background:var(--citron);border-bottom:var(--key);}
+.dv-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;padding:12px var(--pad);background:var(--neutral);border-bottom:var(--key);}   /* stone, like the holiday notice (user, 2026-12-31; was citron) */
 .dv-band p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin:0;font-size:20px;line-height:1.3;}
 .dv-band .btn{min-height:44px;padding:8px 20px;}
 .dv-band span{font-size:17px;font-weight:500;}
 @media (max-width:600px){ .dv-band{justify-content:flex-start;} .dv-band .btn{width:100%;} }
 
-/* the seven days as a tear-off pad, /fasting and /fasting/day-1 to 7 (2026-12-30). Written for the phone;
-   everything wider is added on top with min-width. */
-.dt{--strip:72px;--room:calc(100svh - var(--nav-h) - var(--strip));background:var(--give-page-exp);}
+/* the seven devotionals, /fasting and /fasting/day-1 to 7 (2026-12-30; the tear-off page and "Hold to pray" came out
+   2026-12-31). Written for the phone; everything wider is added on top with min-width. */
+.dt{background:var(--give-page-exp);}
 .dt-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-.dt-days{height:var(--strip);display:flex;align-items:center;justify-content:center;padding:0 4px;background:var(--ink);}
+.dt-days{height:72px;display:flex;align-items:center;justify-content:center;padding:0 4px;background:var(--ink);}
 .dt-days a{flex:1 1 0;max-width:64px;height:56px;display:grid;place-content:center;justify-items:center;color:var(--white);font-size:13px;font-weight:700;line-height:1.1;text-decoration:none;}
 .dt-days b{font-size:21px;}
 .dt-days a:focus-visible{outline-color:var(--sky);outline-offset:-3px;}
-.dt-days .done{color:var(--green);}
 .dt-days a[aria-current]{background:var(--white);color:var(--ink);}
-.dt-days .done[aria-current]{background:var(--green);}
-.dt-stage{position:relative;display:grid;overflow:hidden;}
-.dt-stage.open{display:block;overflow:visible;}
-.dt-under{position:absolute;inset:0;overflow:hidden;outline:none;background:var(--give-page-exp);}
-.open .dt-under{position:static;overflow:visible;}
-.dt-page{position:relative;z-index:1;min-height:var(--room);padding:24px var(--pad) 32px;display:flex;flex-direction:column;gap:24px;background:var(--sky);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
-.dt-page[data-ink="1"]{background:var(--green);}
-.dt-page[data-ink="2"]{background:var(--citron);}
-.dt-page[hidden]{display:none;}
-.dt-week{display:block;}
-.dt-week img{display:block;width:100%;height:auto;border:var(--key);pointer-events:none;}
-.dt-say p{margin:0;}
-.dt-theme{margin-top:4px!important;font-size:clamp(31px,9.7vw,56px);font-weight:700;line-height:.98;letter-spacing:-.03em;text-wrap:balance;}
-.dt-cta{display:grid;gap:8px;justify-items:center;margin-top:20px;font-size:16px;}
-.dt-cta .btn{width:100%;min-height:56px;}
 .dt-top{display:grid;gap:28px;padding:20px var(--pad) 48px;}
 .dt-poster img{display:block;width:100%;height:auto;border:var(--key);}
 .dt-text{display:grid;align-content:start;gap:16px;font-size:18px;line-height:1.6;}
@@ -483,44 +467,19 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .dt-do h3{margin:0;}
 .dt-read{font-size:17px;}
 .dt-read a{display:inline-block;padding:8px 0;}
-.dt-pray{min-height:calc(100svh - var(--nav-h));display:grid;align-content:center;justify-items:center;gap:clamp(24px,4.4svh,40px);padding:24px var(--pad);border-top:var(--key);}
-.dt-words{max-width:760px;margin:0;font-size:clamp(20px,6.1vw,26px);line-height:1.34;letter-spacing:-.012em;color:#707070;}
-.dt-words span{transition:color var(--t-base) var(--feed);}
-.dt-words .lit{color:var(--ink);}
-.dt-hold{position:relative;width:116px;height:116px;padding:0;border:0;border-radius:9999px;background:var(--violet);color:var(--white);font-size:17px;font-weight:700;line-height:1.15;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform var(--t-quick) var(--feed);}
-.dt-hold[data-down="true"]{transform:scale(.95);}
-.dt-hold svg{position:absolute;top:-11px;left:-11px;width:calc(100% + 22px);height:calc(100% + 22px);max-width:none;overflow:visible;display:block;transform:rotate(-90deg);pointer-events:none;}   /* sized outright: with inset alone a real iPhone drew it at the button's own size, off centre (2026-12-30) */
-.dt-hold circle{fill:none;stroke:var(--ink);stroke-width:6;}
-.dt-hold circle+circle{stroke:var(--green);stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:1;}
-.dt-how{margin:0;font-size:16px;line-height:1.5;text-align:center;color:var(--muted-exp);}
-.dt-end{display:grid;gap:8px;justify-items:center;padding:8px var(--pad) 40px;text-align:center;}
-.dt-back{min-height:48px;padding:8px 16px;border:0;background:none;color:var(--violet);font-weight:700;cursor:pointer;}
-.dt-niv{max-width:640px;color:var(--muted-exp);}
-@media (max-height:700px){ .dt-hold{width:96px;height:96px;font-size:16px;} .dt-pray{gap:24px;padding-block:16px;} }
+.dt-prayer{font-size:clamp(20px,2vw,24px);line-height:1.45;}
+.dt-next{margin-top:12px;min-height:56px;}
+.dt-niv{margin-top:12px!important;color:var(--muted-exp);}
 @media (min-width:600px){
   .dt-days{gap:12px;}
-  .dt-page{justify-content:center;}
-  .dt-cta{display:flex;align-items:center;gap:20px;} .dt-cta .btn{width:auto;}
-  .dt-top{grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:clamp(28px,4vw,56px);align-items:start;max-width:1240px;margin:0 auto;padding-block:32px 56px;}
+  .dt-top{grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:clamp(28px,4vw,56px);align-items:start;max-width:calc(var(--wrap) + var(--pad)*2);margin:0 auto;padding-block:32px 56px;}
   .dt-poster{position:sticky;top:calc(var(--nav-h) + 32px);}
   .dt-ask{margin-top:-4px;font-size:clamp(28px,3.2vw,42px);}
-  .dt-words{font-size:clamp(24px,min(3.6vw,3.9svh),40px);}
-}
-@media (min-width:900px),(orientation:landscape) and (max-height:500px){
-  .dt-page{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;}
-  .dt-week{position:relative;grid-area:1/2;background:var(--violet);border-left:var(--key);}
-  .dt-week img{position:absolute;inset:0;height:100%;border:0;object-fit:contain;}
-  .dt-say{grid-area:1/1;align-self:center;padding:24px var(--pad);}
-  .dt-theme{font-size:clamp(34px,6vw,96px);}
-}
-@media (orientation:landscape) and (max-height:500px){   /* a phone held sideways */
-  .dt-say{padding-block:12px;} .dt-theme{font-size:clamp(28px,4.6vw,40px);} .dt-cta{gap:4px 16px;margin-top:12px;flex-wrap:wrap;} .dt-cta .btn{min-height:48px;padding-block:8px;}
+  .dt-next{justify-self:start;}
 }
 @media (min-width:900px) and (min-height:501px){
   .dt-top{grid-template-columns:min(44%,calc((100svh - var(--nav-h) - 64px)*.8)) minmax(0,1fr);}
-  .dt-cta{margin-top:28px;}
 }
-@media (prefers-reduced-motion:reduce){ .dt-words span,.dt-hold{transition:none;} }
 
 /* about page: values as an order of service, beliefs as a wall ---------- */
 /* page grounds: --page also colours anything cut out of the page, like ticket notches */
@@ -1079,7 +1038,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .plate{margin:0;min-width:0;}
 .plate:nth-child(2){margin-top:clamp(40px,7vw,96px);}
 .plate-img{position:relative;aspect-ratio:4/3;border:var(--key);overflow:hidden;}
-/* the roller door over the second photo; it opens by itself, once (components/RollerDoor.tsx) */
+/* the roller door over the Sapien Center photo; it opens by itself, once (components/RollerDoor.tsx) */
 .rd{position:absolute;inset:0;pointer-events:none;}
 .rd canvas{display:block;width:100%;height:100%;}
 .plate-img img{object-fit:cover;}
