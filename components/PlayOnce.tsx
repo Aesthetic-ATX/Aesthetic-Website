@@ -8,9 +8,9 @@ import { usePlayOnce } from "@/components/usePlayOnce";
  * children stay server-rendered; this only adds "armed" / "armed play" to the wrapper's class.
  */
 export function PlayOnce({
-  className, children, threshold = 0.4, ...rest
-}: { className: string; children: ReactNode; threshold?: number; "aria-labelledby"?: string }) {
+  className, children, threshold = 0.4, watch, ...rest
+}: { className: string; children: ReactNode; threshold?: number; watch?: string; "aria-labelledby"?: string }) {
   const ref = useRef<HTMLElement>(null);
-  const phase = usePlayOnce(ref, threshold);
+  const phase = usePlayOnce(ref, threshold, watch);
   return <section ref={ref} className={`${className} ${phase}`} {...rest}>{children}</section>;
 }

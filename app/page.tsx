@@ -97,7 +97,7 @@ export default function Home() {
           something, then the reference, headline, sentence and button rise in.
           2026-12-30: the intro video in an iPhone on the right (the user's pick), the button moved under the words;
           the headline takes the green when John says it in the video. */}
-      <PlayOnce className="about" aria-labelledby="about-title" threshold={0.25}>
+      <PlayOnce className="about" aria-labelledby="about-title" watch=".gz-verse" threshold={0.6}>
         <div className="wrap gz">
           <div className="gz-words">
             <span className="lbl">ABOUT AESTHETIC</span>

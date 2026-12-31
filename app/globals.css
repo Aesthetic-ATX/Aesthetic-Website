@@ -340,19 +340,19 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 @media (max-width:760px){ .gz{display:flex;flex-direction:column;align-items:flex-start;gap:36px;} .gz>.btn{margin:0;align-self:stretch;}
   .ph{--w:min(264px,68vw);align-self:center;margin:0;} }
 @media (prefers-reduced-motion:reduce){ .about-title span,.gs-x,.ip-glare,.gs-play{transition:none;} }
-/* motion, once (~3.2s): the verse comes into focus (blur 16px and 1.06x to sharp, the one place the site
-   blurs, and only in motion), then the reference, headline, line and button rise a step apart */
-.about{--focus:calc(var(--t-slow) * 2.5);}
+/* motion, once (~1.2s; was ~3.8s, too slow, user 2026-12-30): the verse comes into focus (blur 16px and 1.06x to sharp, the one place the site
+   blurs, and only in motion), and the reference, headline, line and button rise a step apart while it settles */
+.about{--at0:calc(var(--t-base) / 2);}
 .about.armed .gz-verse span{opacity:0;filter:blur(16px);transform:scale(1.06);}
 .about.armed .gz-rise{opacity:0;transform:translateY(12px);}
 .about.play .gz-verse span{opacity:1;filter:blur(0);transform:none;
-  transition:opacity calc(var(--t-slow) * 2) var(--feed),filter var(--focus) var(--feed),transform var(--focus) var(--feed);}
-.about.play .gz-rise{opacity:1;transform:none;transition:opacity var(--t-slow) var(--feed) var(--at),transform var(--t-slow) var(--feed) var(--at);}
-.about.play .gz-ref{--at:var(--focus);}
-.about.play .about-title{--at:calc(var(--focus) + 2 * var(--t-step));}
-.about.play .gz-line{--at:calc(var(--focus) + 5 * var(--t-step));}
-.about.play .btn.gz-rise{--at:calc(var(--focus) + 8 * var(--t-step));}
-.about.play .btn.gz-rise{transition:opacity var(--t-slow) var(--feed) var(--at),transform var(--t-slow) var(--feed) var(--at),
+  transition:opacity var(--t-base) var(--feed),filter var(--t-slow) var(--feed),transform var(--t-slow) var(--feed);}
+.about.play .gz-rise{opacity:1;transform:none;transition:opacity var(--t-base) var(--feed) var(--at),transform var(--t-base) var(--feed) var(--at);}
+.about.play .gz-ref{--at:var(--at0);}
+.about.play .about-title{--at:calc(var(--at0) + 2 * var(--t-step));}
+.about.play .gz-line{--at:calc(var(--at0) + 5 * var(--t-step));}
+.about.play .btn.gz-rise{--at:calc(var(--at0) + 8 * var(--t-step));}
+.about.play .btn.gz-rise{transition:opacity var(--t-base) var(--feed) var(--at),transform var(--t-base) var(--feed) var(--at),
   background-color var(--t-quick) var(--feed),color var(--t-quick) var(--feed);}   /* keeps the button's own hover */
 
 /* holiday schedule (2026-12-11) ------------------------------------------------------------------
