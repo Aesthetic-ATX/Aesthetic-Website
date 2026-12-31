@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
   /* AVIF first (about a third smaller than WebP), WebP for older browsers. Added 2026-10-19 so the
      taller 4:5 phone hero loads fast: 80% of visitors are on phones. */
   images: { formats: ["image/avif", "image/webp"] },
+  /* The two font files never change under the same name, so browsers may keep them for a year
+     (2026-12-30). A new version of a font needs a new file name. */
+  headers() {
+    return [{ source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+  },
   redirects() {
     return [...wixRedirects, ...moved].map((r) => ({ ...r, permanent: true }));
   },

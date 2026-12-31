@@ -19,6 +19,18 @@
   font-display:swap;
 }
 
+/* Stand-ins shown for the moment before Jost and Spectral arrive (2026-12-30): fonts already on the phone, scaled
+   to take up the same room, so nothing moves when the real font lands. On a slow phone the Events page
+   jumped by 0.218 without them (0.1 is Google's limit). Sizes measured on the site's own words; Roboto is
+   Android's, from its published widths. If either font changes, measure these again. */
+@font-face{font-family:'Jost Stand-in';src:local('Arial'),local('ArialMT');font-weight:400;font-style:normal;size-adjust:95.16%;ascent-override:112.44%;descent-override:39.41%;line-gap-override:0%;}
+@font-face{font-family:'Jost Stand-in';src:local('Arial'),local('ArialMT');font-weight:500;font-style:normal;size-adjust:99.08%;ascent-override:107.99%;descent-override:37.85%;line-gap-override:0%;}
+@font-face{font-family:'Jost Stand-in';src:local('Arial Bold'),local('Arial-BoldMT');font-weight:600 700;font-style:normal;size-adjust:98.52%;ascent-override:108.61%;descent-override:38.06%;line-gap-override:0%;}
+@font-face{font-family:'Jost Stand-in Android';src:local('Roboto'),local('Roboto-Regular');font-weight:400;font-style:normal;size-adjust:96.20%;ascent-override:111.23%;descent-override:38.98%;line-gap-override:0%;}
+@font-face{font-family:'Jost Stand-in Android';src:local('Roboto Medium'),local('Roboto-Medium');font-weight:500;font-style:normal;size-adjust:99.30%;ascent-override:107.75%;descent-override:37.76%;line-gap-override:0%;}
+@font-face{font-family:'Jost Stand-in Android';src:local('Roboto Bold'),local('Roboto-Bold');font-weight:600 700;font-style:normal;size-adjust:104.40%;ascent-override:102.49%;descent-override:35.92%;line-gap-override:0%;}
+@font-face{font-family:'Spectral Stand-in';src:local('Georgia Italic'),local('Georgia-Italic');font-weight:500;font-style:italic;size-adjust:91.98%;ascent-override:115.13%;descent-override:50.34%;line-gap-override:0%;}
+
 :root{
   /* colour — the 2025 brand guidelines, nothing added */
   --ink:#000000;
@@ -76,12 +88,12 @@ body{
   margin:0;
   background:var(--sheet);
   color:var(--ink);
-  font-family:'Jost','Futura','Century Gothic',system-ui,sans-serif;
+  font-family:'Jost','Jost Stand-in','Jost Stand-in Android','Futura','Century Gothic',system-ui,sans-serif;
   font-size:17px;
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
-.sp{font-family:'Spectral',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;}
+.sp{font-family:'Spectral','Spectral Stand-in',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;}
 
 /* type scale ------------------------------------------------ */
 .h1{font-size:clamp(46px,7vw,76px);font-weight:700;line-height:.95;letter-spacing:-.03em;margin:0;}
@@ -1572,7 +1584,7 @@ a.tk-cell:focus-visible,.tk-stub:focus-visible{outline:3px solid var(--violet);o
 .hats-zz polygon{fill:var(--white);}
 .hats-zz polyline{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;}
 .hats-hole{position:absolute;top:12px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:3px solid var(--ink);background:var(--sheet);box-sizing:border-box;}
-.hats-wm{font-family:'Spectral',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:40px;letter-spacing:0;line-height:1;}
+.hats-wm{font-family:'Spectral','Spectral Stand-in',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:40px;letter-spacing:0;line-height:1;}
 .hats-c{text-align:center;}
 .hats-rule{align-self:stretch;border-top:2px dotted var(--ink);}
 .hats-row{align-self:stretch;display:flex;align-items:baseline;gap:8px;font-size:13px;}

@@ -10,6 +10,9 @@ import { firstName, isEmail, slipKey, waNumber, type Kind } from "@/components/s
 
 const tips = { come: "First time, bringing a friend", ask: "What would you like to know?" };
 
+/* Stop waiting for an answer after this long, a little more than /api/slip gives the mail service (2026-12-30). */
+const GIVE_UP_MS = 12_000;
+
 type Done = { name: string; kind: Kind } | null;
 
 export function RequestSlip({ g, venue, back, onClose }: { g: Group; venue: string; /** the first date it meets again, when the next one is off */ back?: string; onClose: () => void }) {
@@ -45,21 +48,28 @@ export function RequestSlip({ g, venue, back, onClose }: { g: Group; venue: stri
     const v = (n: string) => (field(n)?.value ?? "").trim();
     const s = { name: v("name"), reach: v("reach"), note: v("note"), website: field("website")?.value ?? "" };
     if (!s.name) return fail("name", `Add your name so ${leader} knows who is writing.`);
-    if (!isEmail(s.reach) && !waNumber(s.reach)) return fail("reach", `Add a phone number or an email so ${leader} can reply.`);
+    if (!s.reach) return fail("reach", `Add a phone number or an email so ${leader} can reply.`);
+    if (!isEmail(s.reach) && !waNumber(s.reach)) return fail("reach", `Check the phone number or email so ${leader} can reply. Outside the US, start with + and the country code.`);
     setErr(null);
     setBusy(true);
+    const wait = new AbortController();
+    const timer = setTimeout(() => wait.abort(), GIVE_UP_MS);
+    let unsure = false;   // no answer either way: it may still have gone through
     try {
       const res = await fetch("/api/slip", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ group: k, kind, ...s }),
+        signal: wait.signal,
       });
+      unsure = res.status === 504;
       if (!res.ok) throw new Error(String(res.status));
       setDone({ name: s.name, kind });
     } catch {
-      setErr({ text: `That didn't send. Try WhatsApp, or email aesthetic.austin.tx@gmail.com.` });
+      setErr({ text: `${unsure || wait.signal.aborted ? "We couldn't confirm that sent." : "That didn't send."} Try WhatsApp, or email aesthetic.austin.tx@gmail.com.` });
       sendRef.current?.focus({ preventScroll: true });   // ready to retry, and Escape still closes the form (Safari doesn't focus a clicked button)
     } finally {
+      clearTimeout(timer);
       setBusy(false);
     }
   };

@@ -12,9 +12,11 @@ export const slipKey = (g: Group) => g.day.toLowerCase();
 export const groupFor = (key: string) => groups.find((g) => slipKey(g) === key);
 export const firstName = (name: string) => name.trim().split(/\s+/)[0];
 
-/** A US number as WhatsApp wants it: country code and digits only. Null if it isn't a phone number. */
+/** A phone number as WhatsApp wants it: country code and digits only. A US number may leave the 1 off; any other
+ *  starts with + and its country code (2026-12-30). Null if it isn't a phone number. */
 export function waNumber(phone: string) {
   const d = phone.replace(/\D/g, "");
+  if (/^\+[\d\s().-]+$/.test(phone.trim()) && !d.startsWith("1")) return /^[2-9]\d{7,14}$/.test(d) ? d : null;
   if (d.length === 10) return "1" + d;
   if (d.length === 11 && d.startsWith("1")) return d;
   return null;

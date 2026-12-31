@@ -11,6 +11,25 @@ import { firstName, groupFor, isEmail, message, waLink, waNumber, type Slip } fr
 
 const LIMITS = { name: 80, reach: 120, note: 1000 };
 
+/* Flood guard (2026-12-30): at most 20 slips in 10 minutes from one internet connection. Generous on purpose,
+   because everyone on the church Wi-Fi shares one. The count lives in this server's memory, so it slows a
+   flood down rather than stopping every one; Vercel's Firewall is the stronger lock if it is ever needed. */
+const PER_CONNECTION = 20;
+const WINDOW_MS = 10 * 60_000;
+const sent = new Map<string, number[]>();
+
+function tooMany(who: string) {
+  const now = Date.now();
+  for (const [k, times] of sent) if (now - times[times.length - 1] > WINDOW_MS) sent.delete(k);
+  const recent = (sent.get(who) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= PER_CONNECTION) return true;
+  sent.set(who, [...recent, now]);
+  return false;
+}
+
+/** How long the mail service gets to answer. The form itself waits 12 seconds. */
+const MAIL_MS = 8_000;
+
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export async function POST(req: Request) {
@@ -39,6 +58,11 @@ export async function POST(req: Request) {
   if (!key) {
     console.error("slip: RESEND_API_KEY is not set for this deployment");
     return Response.json({ error: "not-configured" }, { status: 503 });
+  }
+
+  // Vercel sets this header itself, so a visitor can't fake it
+  if (tooMany(req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown")) {
+    return Response.json({ error: "too-many" }, { status: 429 });
   }
 
   const leader = g.contact.name;
@@ -73,18 +97,26 @@ export async function POST(req: Request) {
 <p style="margin:0">${link(toLeader, `Pass it to ${firstName(leader)} on WhatsApp`)}${toVisitor ? link(toVisitor, `Reply to ${firstName(name)} on WhatsApp`) : ""}</p>
 </div>`;
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.SLIP_FROM ?? "Aesthetic website <onboarding@resend.dev>",
-      to: [process.env.SLIP_TO ?? site.email],
-      ...(isEmail(reach) ? { reply_to: reach } : {}),
-      subject,
-      text,
-      html,
-    }),
-  });
+  let res: Response;
+  try {
+    res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: process.env.SLIP_FROM ?? "Aesthetic website <onboarding@resend.dev>",
+        to: [process.env.SLIP_TO ?? site.email],
+        ...(isEmail(reach) ? { reply_to: reach } : {}),
+        subject,
+        text,
+        html,
+      }),
+      signal: AbortSignal.timeout(MAIL_MS),
+    });
+  } catch (e) {
+    const late = e instanceof Error && e.name === "TimeoutError";
+    console.error("slip: resend", late ? "no answer in time" : e);
+    return Response.json({ error: late ? "no-answer" : "send-failed" }, { status: late ? 504 : 502 });
+  }
   if (!res.ok) {
     console.error("slip: resend", res.status, await res.text());
     return Response.json({ error: "send-failed" }, { status: 502 });
