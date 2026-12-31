@@ -328,7 +328,7 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
    object, not page furniture: the one place with shadows and gradients (DESIGN.md, Exceptions). --mm is 1 mm of phone. */
 .ph{--w:clamp(236px,21vw,300px);--mm:calc(var(--w)/78);grid-area:1/2/5/3;position:relative;width:var(--w);aspect-ratio:78/163.4;margin-right:clamp(8px,5.5vw,80px);
 --m1:#8d8f93;--m2:#3e3f42;--m3:#2b2c2e;--m4:#1c1c1e;--m5:#0a0a0b;--m6:#4a4b4e} /* Black */
-.ph::before{content:"";position:absolute;inset:1.5% 2% 0;border-radius:calc(var(--mm)*13);box-shadow:0 calc(var(--mm)*1) calc(var(--mm)*2) #0000003d,0 calc(var(--mm)*6) calc(var(--mm)*9) calc(var(--mm)*-2) #00000047,0 calc(var(--mm)*16) calc(var(--mm)*22) calc(var(--mm)*-6) #00000042}
+.ph::before{content:"";position:absolute;inset:1.5% 2% 0;border-radius:calc(var(--mm)*13);box-shadow:0 calc(var(--mm)*1) calc(var(--mm)*2) #0000004d,0 calc(var(--mm)*8) calc(var(--mm)*14) calc(var(--mm)*-4) #00000047}
 .ip{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .gs-s{position:absolute;inset:calc(var(--mm)*2.3);overflow:hidden;border-radius:calc(var(--mm)*11.5);background:#000;color:#fff;isolation:isolate}
 .gs-s video{position:relative;display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
@@ -346,12 +346,29 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .gs-x input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--pos,0%),#ffffff59 0)}.gs-x input::-moz-range-track{height:4px;border-radius:4px;background:#ffffff59}.gs-x input::-moz-range-progress{height:4px;background:#fff}
 .gs-x input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:#fff}.gs-x input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}
 .gs-s :focus-visible{outline:3px solid #fff;outline-offset:-3px}.gs-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* the room behind the phone (2026-12-31, user's pick: prototypes/beyond-1231): the Sapien Center in pencil, then painted.
+   Each layer spreads outwards from the phone. It sits under the words and is cut off only at the screen edge. */
+@property --reach{syntax:"<percentage>";inherits:true;initial-value:0%}
+.about{position:relative;overflow:clip}
+.gz-words,.gz>.btn{position:relative;z-index:1}.ph{z-index:0}
+.room{position:absolute;inset:calc(var(--mm)*2.3);z-index:-1;pointer-events:none}
+.room img{--reach:130%;position:absolute;max-width:none;width:calc(var(--mm)*285);height:auto;left:calc(var(--mm)*-72);top:calc(var(--mm)*-24);
+  -webkit-mask-image:radial-gradient(circle farthest-corner at 41% 48%,#000 calc(var(--reach) - 28%),#0000 var(--reach));mask-image:radial-gradient(circle farthest-corner at 41% 48%,#000 calc(var(--reach) - 28%),#0000 var(--reach));
+  transition:--reach calc(var(--t-slow) * 2) var(--feed),opacity var(--t-slow) var(--feed)}
+.room .room-line{opacity:.86}.room .room-shade{opacity:.8}
+.room.armed:not(.play) img{--reach:0%;transition:none}
+.room.play:not(.bare) .room-shade{transition-delay:calc(var(--t-slow) / 2)}
+.room.bare .room-shade,.room:not(.painted) .room-paint{--reach:0%}
+.room.painted .room-line{opacity:.3}.room.painted .room-shade{opacity:.08}
+/* tablets: little room beside the words, so the picture moves over and shows more of its middle */
+@media (min-width:761px) and (max-width:1000px){ .room img{left:calc(var(--mm)*-33)} }
+@media (max-width:760px){ .room img{width:calc(var(--mm)*228);left:calc(var(--mm)*-69);top:calc(var(--mm)*2)} }
 /* when John says "God is an artist", the headline takes the green from the About page corrections */
 .about-title span{background:linear-gradient(var(--green),var(--green)) no-repeat 0 45%/0 72%;padding:.06em .14em .12em;margin-left:-.14em;transition:background-size var(--t-slow) var(--feed)}
 .about:has(.said) .about-title span{background-size:100% 72%}
 @media (max-width:760px){ .gz{display:flex;flex-direction:column;align-items:flex-start;gap:36px;} .gz>.btn{margin:0;align-self:stretch;}
   .ph{--w:min(264px,68vw);align-self:center;margin:0;} }
-@media (prefers-reduced-motion:reduce){ .about-title span,.gs-x,.ip-glare,.gs-play{transition:none;} }
+@media (prefers-reduced-motion:reduce){ .room img,.about-title span,.gs-x,.ip-glare,.gs-play{transition:none;} }
 /* motion, once (~1.2s; was ~3.8s, too slow, user 2026-12-30): the verse comes into focus (blur 16px and 1.06x to sharp, the one place the site
    blurs, and only in motion), and the reference, headline, line and button rise a step apart while it settles */
 .about{--at0:calc(var(--t-base) / 2);}
