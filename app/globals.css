@@ -477,7 +477,7 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .dt-words .lit{color:var(--ink);}
 .dt-hold{position:relative;width:116px;height:116px;padding:0;border:0;border-radius:9999px;background:var(--violet);color:var(--white);font-size:17px;font-weight:700;line-height:1.15;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform var(--t-quick) var(--feed);}
 .dt-hold[data-down="true"]{transform:scale(.95);}
-.dt-hold svg{position:absolute;inset:-11px;overflow:visible;transform:rotate(-90deg);pointer-events:none;}
+.dt-hold svg{position:absolute;top:-11px;left:-11px;width:calc(100% + 22px);height:calc(100% + 22px);max-width:none;overflow:visible;display:block;transform:rotate(-90deg);pointer-events:none;}   /* sized outright: with inset alone a real iPhone drew it at the button's own size, off centre (2026-12-30) */
 .dt-hold circle{fill:none;stroke:var(--ink);stroke-width:6;}
 .dt-hold circle+circle{stroke:var(--green);stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:1;}
 .dt-how{margin:0;font-size:16px;line-height:1.5;text-align:center;color:var(--muted-exp);}
