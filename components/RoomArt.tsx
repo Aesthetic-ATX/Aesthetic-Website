@@ -16,17 +16,16 @@ function Layer({ name }: { name: "line" | "shade" | "paint" }) {
 
 /**
  * Behind the phone: the Sapien Center, drawn in pencil from the church's own photo (2026-12-31, the user's pick;
- * prototypes/beyond-1231, art/sketch.cjs and art/paint.cjs). It draws itself outwards from the phone once. When the
- * video starts it goes back to its outline, is shaded again as John talks, and is painted in its real colours when
- * he says "God is an artist". The paint is only fetched once someone presses play.
+ * prototypes/beyond-1231, art/sketch.cjs and art/paint.cjs). The pencil sketch is there first and
+ * the real colours fade in under it, once, when it comes into view; then it stays that way, with or without the
+ * video. The pencil keeps its full strength over the paint: that is the darker look the user approved (2026-12-31).
  */
-export function RoomArt({ begun, shaded, said }: { begun: boolean; shaded: boolean; said: boolean }) {
+export function RoomArt() {
   const ref = useRef<HTMLDivElement>(null);
   const phase = usePlayOnce(ref, 0.35);
-  const cls = ["room", phase, begun && !shaded && "bare", said && "painted"].filter(Boolean).join(" ");
   return (
-    <div ref={ref} className={cls} aria-hidden="true">
-      {begun && <Layer name="paint" />}
+    <div ref={ref} className={`room ${phase}`} aria-hidden="true">
+      <Layer name="paint" />
       <Layer name="shade" />
       <Layer name="line" />
     </div>

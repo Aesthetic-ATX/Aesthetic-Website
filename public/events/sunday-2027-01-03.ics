@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aesthetic Church//Sunday Service//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sunday-2027-01-03@aestheticatx.org
+DTSTAMP:20261231T220000Z
+DTSTART:20270103T170000Z
+DTEND:20270103T183000Z
+SUMMARY:Trajectory at Aesthetic
+DESCRIPTION:Our first service of 2027\, with guest speaker Pastor Eric Bryant. Doors open at 10:30am.
+LOCATION:2316 Morelos St\, Austin\, TX 78702
+URL:https://aestheticatx.org
+END:VEVENT
+END:VCALENDAR

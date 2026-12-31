@@ -52,6 +52,7 @@
   --citron-past-exp:#F6FFB6;
   --sky-past-exp:#D1F0FF;
   --muted-exp:#595959;
+  --dawn-exp:#FDF0CF;      /* this Sunday's section only (2026-12-31): the pale gold of the Trajectory poster's sunrise */
   /* approved 2026-10-20 for the /visit footer text thread only (variant C, the user's pick): Aesthetic's
      message bubble, and the timestamp grey above it (#A3A3A3 holds 8.3:1 on ink) */
   --bubble-exp:#2C2C2E;
@@ -346,20 +347,15 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .gs-x input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--pos,0%),#ffffff59 0)}.gs-x input::-moz-range-track{height:4px;border-radius:4px;background:#ffffff59}.gs-x input::-moz-range-progress{height:4px;background:#fff}
 .gs-x input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:#fff}.gs-x input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}
 .gs-s :focus-visible{outline:3px solid #fff;outline-offset:-3px}.gs-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
-/* the room behind the phone (2026-12-31, user's pick: prototypes/beyond-1231): the Sapien Center in pencil, then painted.
-   Each layer spreads outwards from the phone. It sits under the words and is cut off only at the screen edge. */
-@property --reach{syntax:"<percentage>";inherits:true;initial-value:0%}
+/* the room behind the phone (2026-12-31, user's pick: prototypes/beyond-1231): the Sapien Center in pencil, then the
+   colour fades in under it, once. The pencil stays at full strength over the paint, which gives it its dark depth. It sits under the words and is cut off only at the screen edge. */
 .about{position:relative;overflow:clip}
 .gz-words,.gz>.btn{position:relative;z-index:1}.ph{z-index:0}
 .room{position:absolute;inset:calc(var(--mm)*2.3);z-index:-1;pointer-events:none}
-.room img{--reach:130%;position:absolute;max-width:none;width:calc(var(--mm)*285);height:auto;left:calc(var(--mm)*-72);top:calc(var(--mm)*-24);
-  -webkit-mask-image:radial-gradient(circle farthest-corner at 41% 48%,#000 calc(var(--reach) - 28%),#0000 var(--reach));mask-image:radial-gradient(circle farthest-corner at 41% 48%,#000 calc(var(--reach) - 28%),#0000 var(--reach));
-  transition:--reach calc(var(--t-slow) * 2) var(--feed),opacity var(--t-slow) var(--feed)}
+.room img{position:absolute;max-width:none;width:calc(var(--mm)*285);height:auto;left:calc(var(--mm)*-72);top:calc(var(--mm)*-24)}
 .room .room-line{opacity:.86}.room .room-shade{opacity:.8}
-.room.armed:not(.play) img{--reach:0%;transition:none}
-.room.play:not(.bare) .room-shade{transition-delay:calc(var(--t-slow) / 2)}
-.room.bare .room-shade,.room:not(.painted) .room-paint{--reach:0%}
-.room.painted .room-line{opacity:.3}.room.painted .room-shade{opacity:.08}
+.room.armed .room-paint{opacity:0}
+.room.play .room-paint{opacity:1;transition:opacity calc(var(--t-slow) * 1.5) var(--feed) var(--t-base)}
 /* tablets: little room beside the words, so the picture moves over and shows more of its middle */
 @media (min-width:761px) and (max-width:1000px){ .room img{left:calc(var(--mm)*-33)} }
 @media (max-width:760px){ .room img{width:calc(var(--mm)*228);left:calc(var(--mm)*-69);top:calc(var(--mm)*2)} }
@@ -368,7 +364,7 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .about:has(.said) .about-title span{background-size:100% 72%}
 @media (max-width:760px){ .gz{display:flex;flex-direction:column;align-items:flex-start;gap:36px;} .gz>.btn{margin:0;align-self:stretch;}
   .ph{--w:min(264px,68vw);align-self:center;margin:0;} }
-@media (prefers-reduced-motion:reduce){ .room img,.about-title span,.gs-x,.ip-glare,.gs-play{transition:none;} }
+@media (prefers-reduced-motion:reduce){ .about-title span,.gs-x,.ip-glare,.gs-play{transition:none;} }
 /* motion, once (~1.2s; was ~3.8s, too slow, user 2026-12-30): the verse comes into focus (blur 16px and 1.06x to sharp, the one place the site
    blurs, and only in motion), and the reference, headline, line and button rise a step apart while it settles */
 .about{--at0:calc(var(--t-base) / 2);}
@@ -420,6 +416,45 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
   /* stacked, the wire runs down behind the leaves so each one still hangs from it */
   .hw-wire{grid-template-columns:minmax(0,1fr);max-width:320px;margin:0 auto;gap:36px;padding-top:36px;}
   .hw-wire::before{left:50%;right:auto;top:0;bottom:24px;border-top:0;border-left:var(--key);margin-left:-1.5px;}
+}
+/* This Sunday, then the series after it (2026-12-31; components/ThisSunday.tsx): two instant photos,
+   white paper wide at the foot, a few degrees off true on a flat warm ground, no shadows. The hairline is the paper's edge. Phone first. Static. */
+.sec-sunday{background:var(--dawn-exp);padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(64px,8vw,112px);overflow-x:clip;}
+.ts{display:grid;gap:48px;}
+.ts-lead{margin:0;font-size:clamp(17px,1.5vw,20px);font-weight:700;line-height:1.35;}
+.ts-q{margin:12px 0 24px;font-size:clamp(44px,5.6vw,76px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance;}
+.ts-body{margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.6;max-width:50ch;text-wrap:pretty;}
+.ts-list{display:grid;gap:12px;margin:28px 0 32px;}
+.ts-list>div{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:baseline;}
+.ts-list dt,.ts-weeks time{font-size:15px;}
+.ts-list dd{margin:0;font-size:17px;line-height:1.4;}
+.ts-list dd span{display:block;font-size:15px;}
+.ts-print{display:block;background:var(--white);outline:1px solid var(--neutral);padding:clamp(12px,1.4vw,20px) clamp(12px,1.4vw,20px) clamp(52px,5.6vw,80px);}
+.ts-print img{display:block;width:100%;height:auto;outline:1px solid var(--neutral);}
+.ts-p1{width:88%;transform:rotate(-4deg);}
+.ts-p2{position:relative;width:72%;margin:-84px 0 0 auto;transform:rotate(5deg);}
+.ts-next{display:grid;gap:36px;}
+.ts-next .ts-p2{order:-1;}
+.ts-weeks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:20px;}
+.ts-weeks li{display:grid;}
+.ts-weeks b{font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.01em;}
+.ts-weeks .sp{font-size:19px;line-height:1.3;}
+@media (min-width:561px) and (max-width:820px){ .ts-p1{width:66%;} .ts-p2{width:50%;margin-top:-220px;} }
+@media (min-width:821px){
+  /* words down the left, the two photos scattered down the right */
+  .ts:has(.ts-words){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;gap:56px clamp(40px,6vw,88px);}
+  .ts-words{grid-area:1/1;}
+  .ts-p1{grid-area:1/2/3/3;align-self:start;width:74%;}
+  .ts-p1 + .ts-next{display:contents;}
+  .ts-p1 + .ts-next .ts-then{grid-area:2/1;}
+  .ts-p1 + .ts-next .ts-p2{grid-area:1/2/3/3;order:0;align-self:end;justify-self:end;width:56%;margin:clamp(260px,29vw,420px) 0 0;}
+}
+@media (min-width:821px) and (max-width:1160px){ .ts-p1{width:84%;} .ts-p1 + .ts-next .ts-p2{width:66%;} }   /* narrower column: larger photos, so they still overlap */
+/* the series on its own, once this Sunday has passed */
+.ts:not(:has(.ts-words)) .ts-p2{margin:0;}
+@media (min-width:561px){
+  .ts:not(:has(.ts-words)) .ts-next{grid-template-columns:minmax(0,1fr) minmax(0,340px);max-width:760px;margin:0 auto;width:100%;align-items:center;}
+  .ts:not(:has(.ts-words)) .ts-p2{order:0;width:100%;}
 }
 /* The fasting week (variant F1): seven days in one keylined strip; days gone by on stone, today in ink. */
 .fw-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;margin-bottom:16px;}

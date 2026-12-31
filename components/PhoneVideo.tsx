@@ -6,7 +6,6 @@ import { RoomArt } from "@/components/RoomArt";
 import { phoneBack, phoneFront, phoneIcons } from "@/components/iphoneArt";
 
 const SAID = 26;      // seconds in, when John says "God is an artist": the headline turns green
-const SHADE = 6.1;    // the first long scene: the room behind the phone gets its shading back
 const REST = 2000;    // the controls step aside this long after the last touch or mouse move
 const LENGTH = 35.5;  // seconds, until the file says so itself
 
@@ -27,7 +26,6 @@ export function PhoneVideo() {
   const [muted, setMuted] = useState(false);
   const [idle, setIdle] = useState(false);
   const [said, setSaid] = useState(false);
-  const [shaded, setShaded] = useState(false);
   const [time, setTime] = useState("10:30");
 
   const wake = useCallback(() => {
@@ -72,14 +70,13 @@ export function PhoneVideo() {
     b.style.setProperty("--pos", `${(v.currentTime / (v.duration || LENGTH)) * 100}%`);
     b.setAttribute("aria-valuetext", `${Math.round(v.currentTime)} seconds`);
     setSaid(v.currentTime >= SAID);
-    setShaded(v.currentTime >= SHADE);
   };
   const sync = () => { const v = video.current; if (v) setPlaying(!v.paused && !v.ended); };
 
   const cls = ["gs-s", begun && "begun", playing && "playing", muted && "muted", idle && "idle", said && "said"].filter(Boolean).join(" ");
   return (
     <div className="ph" role="group" aria-label="Video: Come as you are">
-      <RoomArt begun={begun} shaded={shaded} said={said} />
+      <RoomArt />
       <div className="ip-art" dangerouslySetInnerHTML={{ __html: phoneBack }} />
       <div ref={box} className={cls} onPointerMove={wake} onPointerDown={wake} onKeyDown={wake}>
         {/* The cover sits behind the video and loads only as you scroll near it; a poster would load with the page. */}

@@ -11,6 +11,8 @@ import { PhoneVideo } from "@/components/PhoneVideo";
 import { PlayOnce } from "@/components/PlayOnce";
 import { HeroVideo } from "@/components/HeroVideo";
 import { HolidayBoard } from "@/components/HolidayBoard";
+import { ThisSunday } from "@/components/ThisSunday";
+import { nextSeries } from "@/data/sunday";
 import { FastingWeek } from "@/components/FastingWeek";
 import { austinToday } from "@/components/today";
 import { fasting, holidays, inRange } from "@/data/holidays";
@@ -111,6 +113,13 @@ export default function Home() {
           <Link href="/about" className="btn btn-v gz-rise">Meet the church</Link>
         </div>
       </PlayOnce>
+
+      {/* This Sunday and the series after it (2026-12-31), below About at the user's ask. */}
+      {today <= nextSeries.until && (
+        <section className="sec sec-sunday" id="sunday">
+          <div className="wrap"><ThisSunday today={today} /></div>
+        </section>
+      )}
 
       {/* The current series (2026-10-19, replaced the weekly message card; a crossword for Good
           Company, 2026-11-09; the signed invitation for The Quest, 2026-12-08). Above the tagline so the newest thing on the page comes first. Left out between series. */}
