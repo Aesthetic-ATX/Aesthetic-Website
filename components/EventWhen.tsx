@@ -38,7 +38,10 @@ export function EventWhen({ e, ph, count }: { e: CalendarEvent; ph: Phase; count
   const weekday = (e.endDate
     ? `${fmt(e.date, { weekday: "short" })} to ${fmt(e.endDate, { weekday: "short" })}`
     : fmt(e.date, { weekday: "long" })).toUpperCase();
-  const dayNum = e.endDate ? `${fmt(e.date, { day: "numeric" })}–${fmt(e.endDate, { day: "numeric" })}` : fmt(e.date, { day: "numeric" });
+  /* "4 to 10", in words like MON TO SUN: no dashes on the ticket (user, 2026-12-30) */
+  const dayNum = e.endDate
+    ? <>{fmt(e.date, { day: "numeric" })}<small> to </small>{fmt(e.endDate, { day: "numeric" })}</>
+    : fmt(e.date, { day: "numeric" });
   const month = fmt(e.date, { month: "long" }).toUpperCase();
   const year = fmt(e.date, { year: "numeric" });
   const DateInner = (

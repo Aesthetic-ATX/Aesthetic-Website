@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
 import { eventsPageOn, worshipLeadOn } from "@/data/pages";
+import { devotionals } from "@/data/devotionals";
 import { austinToday } from "@/components/today";
 
 export const revalidate = 3600;
 
-const all = ["/", "/about", "/visit", "/groups", "/events", "/give", "/worship-leader"];
+const all = ["/", "/about", "/visit", "/groups", "/events", "/give", "/worship-leader", "/fasting", ...devotionals.map((d) => d.href)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const today = austinToday();

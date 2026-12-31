@@ -27,10 +27,24 @@ export const holidays = {
 export const fasting = {
   from: "2027-01-04",
   to: "2027-01-10",
+  /** The devotionals button under the nav starts a day early: John shows it at church on Sunday, January 3. */
+  bandFrom: "2027-01-03",
   name: "Week of Prayer & Fasting",
   line: "Join us as we seek God together.",
-  /** What happens each day, keyed by date, printed under the day in the strip. Empty until John
-   *  sends the plan (asked 2026-12-11); a day with no entry shows just its date. */
+  /** One entry per day from `from`, printed on /events and, for today, under the homepage strip. Themes and
+   *  readings: John's plan (2026-12-30). The `todo` lines
+   *  sum up each devotional (data/devotionals.ts). */
+  plan: [
+    { theme: "Gratitude", read: ["Matthew 6:9-13"], todo: "Say thank you before you ask for anything. Write down ten things and tell God about each one." },
+    { theme: "Pray for others", read: ["Matthew 6:9-13"], todo: "Pray for the people you love by name. Then pray for Aesthetic, and for Austin." },
+    { theme: "Surrender to God", read: ["Matthew 6:9-13"], todo: "Open your hands when you pray, and give God the day." },
+    { theme: "Pray for provision", read: ["Matthew 6:9-13"], todo: "Tell God what you need today. No request is too big or too small." },
+    { theme: "The call to repent", read: ["Matthew 6:9-13"], todo: "Tell God one thing you want to turn from. Then pray for someone you need to forgive." },
+    { theme: "Dream even bigger", read: ["Matthew 7:7-12", "Ephesians 3:14-21"], todo: "Write down what you are asking God for in 2027, and pray for it." },
+    { theme: "Get ready for more", read: ["Matthew 7:24-27"], todo: "Name one thing to let go of. Then join us at 11am as we finish the week together." },
+  ],
+  /** What happens each day, keyed by date, printed under the day in the homepage strip.
+   *  A day with no entry shows just its date. */
   days: {
     "2027-01-10": "SERVICE 11AM",
   } as Record<string, string>,

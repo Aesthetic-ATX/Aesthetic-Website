@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { site } from "./site";
 
 /** Titles and descriptions come from the approved SEO keyword map. Do not rewrite. */
-type Route = "home" | "about" | "groups" | "events" | "give" | "visit" | "worship-leader";
+type Route = "home" | "about" | "groups" | "events" | "fasting" | "give" | "visit" | "worship-leader";
 
 /** `shareTitle` overrides the title only in link previews (iMessage, Instagram, Facebook);
  *  search results and the browser tab keep the SEO map's `title`. */
@@ -49,6 +49,13 @@ const copy: Record<Route, { title: string; shareTitle?: string; description: str
       "What's coming up at Aesthetic Church in East Austin: panels, nights out and celebrations, on top of Sundays at 11am and our weekly groups.",
     path: "/events",
   },
+  /* NOT FROM THE SEO MAP. Written by Claude 2026-12-30 for John's devotionals; each day passes its own copy to metaFor. */
+  fasting: {
+    title: "Week of Prayer & Fasting | Aesthetic Church Austin",
+    description:
+      "Seven short devotionals for the Week of Prayer & Fasting at Aesthetic Church in Austin, January 4 to 10, 2027. A reading, a few words and a prayer each day.",
+    path: "/fasting",
+  },
   /* NOT FROM THE SEO MAP (it defines no hiring page). Written by Claude 2026-12-17 from John's listing. */
   "worship-leader": {
     title: "Worship Leader (Paid, Part-Time) | Aesthetic Church Austin",
@@ -68,8 +75,8 @@ const copy: Record<Route, { title: string; shareTitle?: string; description: str
  *  Named on every page because a page's own openGraph object replaces the root file's image. */
 const shareImage = { url: "/opengraph-image.png", width: 1200, height: 630, alt: "The Aesthetic wordmark in sky blue on warm white." };
 
-export function metaFor(route: Route): Metadata {
-  const { title, shareTitle = title, description, path } = copy[route];
+export function metaFor(route: Route, own?: { title: string; description: string; path: string }): Metadata {
+  const { title, shareTitle = title, description, path }: (typeof copy)[Route] = own ?? copy[route];
   return {
     title,
     description,

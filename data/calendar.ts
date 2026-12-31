@@ -150,8 +150,9 @@ export const calendar: CalendarEvent[] = [
     rsvp: null,
     ics: "/events/prayer-and-fasting-2027-01-04.ics",
     poster: {
-      src: "/images/poster-prayer-fasting-v1.jpg", width: 1254, height: 1254,
-      alt: "Aesthetic. Week of Prayer and Fasting, January 4 to 10. Join us as we seek God together.",
+      /* Source: ~/Desktop/Week of Prayer and Fasting Square.png, supplied 2026-12-30. */
+      src: "/images/poster-prayer-fasting-v3.png", width: 1080, height: 1080,
+      alt: "Aesthetic. Starting the year together: Week of Prayer and Fasting. Join us as we seek God together. January 4 to 10, 2027. Seven days, Monday to Sunday.",
     },
     recap: "Seven days of prayer and fasting to start the year.",
   },

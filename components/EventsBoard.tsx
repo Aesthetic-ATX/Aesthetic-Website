@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/data/site";
-import { FastingWeek } from "@/components/FastingWeek";
+import { FastingPlan } from "@/components/FastingPlan";
 import { Snowfall } from "@/components/Snowfall";
 import { EventWhen } from "@/components/EventWhen";
 import { calendar, daysTo, phaseOf, type CalendarEvent } from "@/data/calendar";
@@ -116,7 +116,7 @@ function Feature({ e, iso, min }: { e: CalendarEvent; iso: string; min: number }
         <EventWhen e={e} ph={ph} count={count} />
       </div>
 
-      <div className="ev-detail">
+      <div className={`ev-detail${e.week ? " plan" : ""}`}>
         <div className={`ev-lead${leadOpen ? " open" : ""}`}>
           {e.lead.map((p, i) => <p key={p.slice(0, 24)} className={i === 0 ? "bd" : "bd ev-more"}>{p}</p>)}
           {/* phones only: the rest of the description waits behind this, so the page stays short */}
@@ -127,7 +127,7 @@ function Feature({ e, iso, min }: { e: CalendarEvent; iso: string; min: number }
           )}
           {e.signoff && <p className="sp ev-sign">{e.signoff}</p>}
         </div>
-        {e.week && <FastingWeek today={iso} strip />}
+        {e.week && <FastingPlan today={iso} />}
         {e.panel && (
           <div>
             <h3 className="lbl">THE PANEL</h3>
