@@ -302,14 +302,44 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
    Psalm 27:4 in Spectral italic, then the headline, the mission line and the button. It replaced "The rumors",
    whose struck words repeated /about. On the sheet, a hairline under it like every home section. */
 .about{padding:clamp(72px,9vw,128px) var(--pad) clamp(80px,10vw,136px);border-bottom:var(--hair);}
-.gz{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 48px;}
+.gz{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;gap:0 48px;}
+.gz-words{grid-area:2/1;}
+.gz>.btn{grid-area:3/1;justify-self:start;margin-top:36px;}
 .gz-words>.lbl{display:block;margin:0 0 20px;}   /* the section label, as before; it doesn't move */
 .gz-verse{margin:0;font-size:clamp(40px,6vw,76px);line-height:1.08;max-width:15ch;}
 .gz-verse span{display:inline-block;transform-origin:0 50%;}
 .gz-ref{margin:16px 0 0;font-size:17px;}
 .about-title{margin:28px 0 0;font-size:clamp(40px,5vw,64px);font-weight:700;line-height:.95;letter-spacing:-.03em;}
 .gz-line{margin:12px 0 0;font-size:clamp(18px,1.7vw,22px);font-weight:500;}
-@media (max-width:700px){ .gz{flex-direction:column;align-items:flex-start;} .gz-line{text-wrap:balance;} }
+@media (max-width:700px){ .gz-line{text-wrap:balance;} }
+/* The intro video in a black iPhone 18 Pro Max (2026-12-30, user's pick: prototypes/artist-1230). A photographed
+   object, not page furniture: the one place with shadows and gradients (DESIGN.md, Exceptions). --mm is 1 mm of phone. */
+.ph{--w:clamp(236px,21vw,300px);--mm:calc(var(--w)/78);grid-area:1/2/5/3;position:relative;width:var(--w);aspect-ratio:78/163.4;margin-right:clamp(8px,5.5vw,80px);
+--m1:#8d8f93;--m2:#3e3f42;--m3:#2b2c2e;--m4:#1c1c1e;--m5:#0a0a0b;--m6:#4a4b4e} /* Black */
+.ph::before{content:"";position:absolute;inset:1.5% 2% 0;border-radius:calc(var(--mm)*13);box-shadow:0 calc(var(--mm)*1) calc(var(--mm)*2) #0000003d,0 calc(var(--mm)*6) calc(var(--mm)*9) calc(var(--mm)*-2) #00000047,0 calc(var(--mm)*16) calc(var(--mm)*22) calc(var(--mm)*-6) #00000042}
+.ip{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.gs-s{position:absolute;inset:calc(var(--mm)*2.3);overflow:hidden;border-radius:calc(var(--mm)*11.5);background:#000;color:#fff;isolation:isolate}
+.gs-s video{position:relative;display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.gs-st{isolation:isolate;position:absolute;inset:0 0 auto;height:calc(var(--mm)*11.2);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--mm)*6.4) 0 calc(var(--mm)*8.6);font:600 calc(var(--mm)*2.95)/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.01em;pointer-events:none}
+.gs-st::before{content:"";position:absolute;inset:0 0 -60%;z-index:-1;background:linear-gradient(#00000070,#0000)}
+.gs-ic{display:flex}.gs-st svg{width:calc(var(--mm)*13);height:auto}
+.ip-glare{transition:opacity var(--t-base) var(--feed)}.begun~.ip-art .ip-glare{opacity:.35}
+/* one small play button on the picture; once it plays, slim controls that step aside */
+.gs-play{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:var(--violet);cursor:pointer;transition:transform var(--t-quick) var(--feed)}.gs-play svg{width:14px;height:auto;margin-left:3px}.gs-play:active{transform:scale(.97)}
+.gs-x{position:absolute;inset:auto 0 0;padding:calc(var(--mm)*12) 5% calc(var(--mm)*6);display:flex;align-items:center;background:linear-gradient(#0000,#000000a6);transition:opacity var(--t-base) var(--feed)}
+.gs-s.playing.idle .gs-x:not(:has(:focus-visible)){opacity:0;pointer-events:none}
+.gs-x button{flex:none;width:44px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}
+.gs-s:not(.begun) .gs-x{visibility:hidden}.gs-s.begun .gs-play{display:none}
+.gs-x input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;margin:0;background:none;cursor:pointer}
+.gs-x input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--pos,0%),#ffffff59 0)}.gs-x input::-moz-range-track{height:4px;border-radius:4px;background:#ffffff59}.gs-x input::-moz-range-progress{height:4px;background:#fff}
+.gs-x input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:#fff}.gs-x input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}
+.gs-s :focus-visible{outline:3px solid #fff;outline-offset:-3px}.gs-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* when John says "God is an artist", the headline takes the green from the About page corrections */
+.about-title span{background:linear-gradient(var(--green),var(--green)) no-repeat 0 45%/0 72%;padding:.06em .14em .12em;margin-left:-.14em;transition:background-size var(--t-slow) var(--feed)}
+.about:has(.said) .about-title span{background-size:100% 72%}
+@media (max-width:760px){ .gz{display:flex;flex-direction:column;align-items:flex-start;gap:36px;} .gz>.btn{margin:0;align-self:stretch;}
+  .ph{--w:min(264px,68vw);align-self:center;margin:0;} }
+@media (prefers-reduced-motion:reduce){ .about-title span,.gs-x,.ip-glare,.gs-play{transition:none;} }
 /* motion, once (~3.2s): the verse comes into focus (blur 16px and 1.06x to sharp, the one place the site
    blurs, and only in motion), then the reference, headline, line and button rise a step apart */
 .about{--focus:calc(var(--t-slow) * 2.5);}
@@ -934,6 +964,9 @@ a.gw-day.gw-past{background:var(--c-past);}
 .plate{margin:0;min-width:0;}
 .plate:nth-child(2){margin-top:clamp(40px,7vw,96px);}
 .plate-img{position:relative;aspect-ratio:4/3;border:var(--key);overflow:hidden;}
+/* the roller door over the second photo; it opens by itself, once (components/RollerDoor.tsx) */
+.rd{position:absolute;inset:0;pointer-events:none;}
+.rd canvas{display:block;width:100%;height:100%;}
 .plate-img img{object-fit:cover;}
 .plate-title{margin-top:16px;font-size:clamp(26px,3vw,40px);font-weight:700;line-height:1.02;letter-spacing:-.025em;}
 @media (max-width:760px){

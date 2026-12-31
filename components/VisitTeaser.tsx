@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Frame } from "@/components/Frame";
+import { RollerDoor } from "@/components/RollerDoor";
 
 /**
  * The card that replaced the Weekly on the homepage (2026-09-17). It carries
@@ -27,6 +28,7 @@ const plates = [
   },
   {
     title: "God in everyday places",
+    door: true,   // the roller door opens onto this one (2026-12-30)
     note: "Shot 1. Wide, from the back of the room as it fills up.",
     /* Source: Aesthetic Website Images/God in Everyday Places Picture.JPG (5472x3648), 2026-09-23. */
     photo: {
@@ -64,6 +66,7 @@ export function VisitTeaser() {
             {p.photo ? (
               <div className="plate-img">
                 <Image src={p.photo.src} alt={p.photo.alt} fill sizes="(max-width: 760px) 100vw, 50vw" fetchPriority="low" />
+                {p.door && <RollerDoor />}
               </div>
             ) : (
               <Frame className="plate-photo" waitingFor="PHOTO PLACEHOLDER" note={p.note} ratio="4/3" />

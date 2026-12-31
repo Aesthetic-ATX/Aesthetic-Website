@@ -7,6 +7,7 @@ import { hats } from "@/data/hats";
 import { HatsTeaser } from "@/components/HatsTeaser";
 import { TaglineBlank } from "@/components/TaglineBlank";
 import { VisitTeaser } from "@/components/VisitTeaser";
+import { PhoneVideo } from "@/components/PhoneVideo";
 import { PlayOnce } from "@/components/PlayOnce";
 import { HeroVideo } from "@/components/HeroVideo";
 import { HolidayBoard } from "@/components/HolidayBoard";
@@ -93,17 +94,20 @@ export default function Home() {
           "Coming into focus", after the rumors notes repeated /about). Psalm 27:4 is where John's aim comes
           from (his bio on /about); the headline is the church's own line (shirts, footer); the sentence is the
           mission, verbatim. Motion, once: the verse comes into focus, the way eyes adjust when you gaze at
-          something, then the reference, headline, sentence and button rise in. */}
-      <PlayOnce className="about" aria-labelledby="about-title" threshold={0.4}>
+          something, then the reference, headline, sentence and button rise in.
+          2026-12-30: the intro video in an iPhone on the right (the user's pick), the button moved under the words;
+          the headline takes the green when John says it in the video. */}
+      <PlayOnce className="about" aria-labelledby="about-title" threshold={0.25}>
         <div className="wrap gz">
           <div className="gz-words">
             <span className="lbl">ABOUT AESTHETIC</span>
             {/* DUMMY COPY: ESV wording; John to confirm the translation. */}
             <p className="gz-verse sp"><span>to gaze upon the beauty of the Lord</span></p>
             <p className="gz-ref gz-rise">Psalm 27:4</p>
-            <h2 className="about-title gz-rise" id="about-title">God is an artist.</h2>
+            <h2 className="about-title gz-rise" id="about-title"><span>God is an artist.</span></h2>
             <p className="gz-line gz-rise">We exist to help people see and enjoy the beauty of God.</p>
           </div>
+          <PhoneVideo />
           <Link href="/about" className="btn btn-v gz-rise">Meet the church</Link>
         </div>
       </PlayOnce>
