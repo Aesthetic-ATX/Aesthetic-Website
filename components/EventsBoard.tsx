@@ -39,7 +39,7 @@ export function EventsBoard({ iso: buildIso, min: buildMin }: { iso: string; min
       {feat ? <Feature e={feat} iso={now.iso} min={now.min} /> : (
         <div className="ev-empty">
           <p className="bl">
-            Nothing else is on the calendar right now. Sundays at 11am and the three groups carry on as usual.
+            Nothing else is on the calendar right now.
           </p>
           <div className="ev-acts">
             <Link className="btn btn-v" href="/visit">Plan your visit</Link>

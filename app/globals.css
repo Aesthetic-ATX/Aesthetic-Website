@@ -1139,7 +1139,7 @@ a.gw-day.gw-past{background:var(--c-past);}
   .stone{flex-basis:48%;margin-top:-3px;}
   .stone.base{flex-basis:100%;}
   .btn{width:100%;}
-  .hero-actions .btn,.rm-foot .btn,.teaser-body .btn,.hats-tz-btn{width:auto;}   /* full width read as a pop-up bar */
+  .hero-actions .btn,.rm-foot .btn,.teaser-body .btn,.hats-tz-btn,.mag-jump{width:auto;}   /* full width read as a pop-up bar */
   .foot-top{grid-template-columns:1fr;gap:36px;}
   .foot-refs{grid-template-columns:1fr;}
   /* phones: the pause button moves under the headline instead of over it */
@@ -1189,6 +1189,10 @@ a.gw-day.gw-past{background:var(--c-past);}
 .ch-media figure{margin:0;}
 .ch-photo{position:relative;display:block;border:var(--hair);overflow:hidden;aspect-ratio:3/2;}
 .ch-photo img{object-fit:cover;}
+.mag-jump{margin-top:24px;}
+.foot-pair figure{scroll-margin-top:16px;}
+.foot-pair + .hats{margin-top:clamp(24px,3.4vw,40px);}
+.ch:last-child{border-bottom:0;}   /* the quote right after it brings its own rule */
 .mag-open-photo{position:relative;display:block;border:var(--hair);overflow:hidden;aspect-ratio:4/3;}
 .mag-open-photo img{object-fit:cover;}
 /* the parking map carries its own labels, so it is never cropped */

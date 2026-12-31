@@ -73,6 +73,8 @@ export default function Visit() {
                 <p className="mag-kick">{visit.kicker}</p>
                 <h1 className="mag-h">{visit.headline}</h1>
                 <p className="mag-deck">{visit.deck}</p>
+                {/* 2026-12-30: someone already on their way shouldn't have to read the whole page to park. */}
+                <a className="btn btn-o mag-jump" href="#parking">{visit.parking.jump}</a>
               </div>
               <figure style={{ margin: 0 }}>
                 <span className="mag-open-photo">
@@ -102,16 +104,13 @@ export default function Visit() {
             {visit.chapters.map((ch) => <Ch key={ch.num} ch={ch} />)}
           </div>
 
-          {/* The hats (2026-10-28): after the four chapters, before John's line. */}
-          {hats.show && <Hats />}
-
           <blockquote className="pull">
             <p className="sp">&ldquo;{visit.quote.text}&rdquo;</p>
             <cite>{visit.quote.by}</cite>
           </blockquote>
 
           <div className="foot-pair">
-            <figure>
+            <figure id="parking">
               <span className="parking-map">
                 <Image
                   src={visit.parking.photo.src}
@@ -154,6 +153,9 @@ export default function Visit() {
               </dl>
             </aside>
           </div>
+
+          {/* The hats (2026-10-28), last since 2026-12-30: how to get here comes before what's for sale. */}
+          {hats.show && <Hats />}
 
           {/* The closing Sunday line was cut on 2026-10-20 (user approved): the practical panel above
               and the footer's "Finding us on a Sunday" card already give the address and the doors time. */}

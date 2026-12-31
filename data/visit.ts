@@ -118,6 +118,8 @@ export const visit = {
   ] as Chapter[],
   quote: { text: "You don’t have to clean yourself up first.", by: "JOHN LEE, PASTOR" },
   parking: {
+    /* The button under the opening lines; it jumps to this map. */
+    jump: "See where to park",
     /* Source: Aesthetic Website Images/Parking Instructions Picture.PNG (1229x1280), 2026-09-23.
        Shown uncropped: the street names and parking labels are printed on it. */
     photo: {
@@ -134,11 +136,15 @@ export const visit = {
     /** `owed` marks a fact the church has not given us yet. Never guessed. */
     rows: [
       { term: "WHEN", value: "Sundays at 11am, doors open at 10:30" },
+      /* How long, getting in and kids: the user's answers, 2026-12-30. */
+      { term: "HOW LONG", value: "The service is one hour" },
       /* Links to the Sapien Center pin in Google Maps, styled like "Get directions" (2026-09-23). */
       { term: "WHERE", value: "2316 Morelos St, Austin, TX 78702", href: "place" },
       /* Read off the church's parking map (2026-09-23). The map labels it "Northwest Ave"; the street's
          real name is Northwestern Avenue (OpenStreetMap, checked 2026-09-28), matching the footer map. */
       { term: "PARKING", value: "Street parking on both sides of Northwestern Ave" },
+      { term: "GETTING IN", value: "Step-free access, and an accessible parking spot close to the entrance" },
+      { term: "KIDS", value: "No kids ministry, but kids are welcome in the service" },
       /* Second line sets in Spectral italic: it is the church's tagline (user's wording, 2026-09-23). */
       { term: "WHAT PEOPLE WEAR", value: "You do not need to dress a certain way.", tagline: "Just come as you are." },
     ],
