@@ -15,15 +15,22 @@ const LIMITS = { name: 80, reach: 120, note: 1000 };
    because everyone on the church Wi-Fi shares one. The count lives in this server's memory, so it slows a
    flood down rather than stopping every one; Vercel's Firewall is the stronger lock if it is ever needed. */
 const PER_CONNECTION = 20;
+/* And from everyone together (2026-12-31), so a flood from many connections can't use up the mail allowance. */
+const IN_ALL = 100;
 const WINDOW_MS = 10 * 60_000;
 const sent = new Map<string, number[]>();
 
+let all: number[] = [];
+
 function tooMany(who: string) {
   const now = Date.now();
+  all = all.filter((t) => now - t < WINDOW_MS);
+  if (all.length >= IN_ALL) return true;
   for (const [k, times] of sent) if (now - times[times.length - 1] > WINDOW_MS) sent.delete(k);
   const recent = (sent.get(who) ?? []).filter((t) => now - t < WINDOW_MS);
   if (recent.length >= PER_CONNECTION) return true;
   sent.set(who, [...recent, now]);
+  all.push(now);
   return false;
 }
 
@@ -32,22 +39,64 @@ const MAIL_MS = 8_000;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-export async function POST(req: Request) {
-  let body: Partial<Slip> & { website?: string };
+/** A full slip is under 2 KB; anything far bigger is not a slip. */
+const MAX_BYTES = 8_000;
+
+/** Only this site's own pages may send a slip (2026-12-31). Every browser says which site a POST comes from and a
+ *  page can't change it. A script outside a browser can, which is what the limits above are for. */
+function fromThisSite(req: Request) {
+  const site = req.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin") return false;
   try {
-    body = await req.json();
+    return new URL(req.headers.get("origin") ?? "").host === req.headers.get("host");
+  } catch {
+    return false;
+  }
+}
+
+/** The body as text, or null as soon as it runs past MAX_BYTES, whatever its stated length. */
+async function readSmall(req: Request) {
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_BYTES || !req.body) return null;
+  const reader = req.body.getReader(), parts: Uint8Array[] = [];
+  for (let size = 0; ;) {
+    const { done, value } = await reader.read();
+    if (done) return Buffer.concat(parts).toString("utf8");
+    size += value.length;
+    if (size > MAX_BYTES) { await reader.cancel(); return null; }
+    parts.push(value);
+  }
+}
+
+/** Text only, without the invisible characters used to forge mail lines or hide the real reading order. */
+const clean = (v: unknown, lines = false) =>
+  (typeof v === "string" ? v : "")
+    .replace(/\r\n?/g, "\n")
+    .replace(lines ? /[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g : /[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, " ")
+    .trim();
+
+export async function POST(req: Request) {
+  if (!fromThisSite(req)) return Response.json({ error: "forbidden" }, { status: 403 });
+  if (!req.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return Response.json({ error: "bad-request" }, { status: 415 });
+  }
+  const raw = await readSmall(req).catch(() => null);
+  if (raw === null) return Response.json({ error: "too-big" }, { status: 413 });
+  let body: Partial<Record<keyof Slip | "website", unknown>>;
+  try {
+    body = JSON.parse(raw);
   } catch {
     return Response.json({ error: "bad-request" }, { status: 400 });
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return Response.json({ error: "bad-request" }, { status: 400 });
 
   // the hidden field only a bot fills in: say yes and send nothing
   if (body.website) return Response.json({ ok: true });
 
-  const g = groupFor(String(body.group ?? ""));
+  const g = groupFor(clean(body.group));
   const kind = body.kind === "ask" ? "ask" : "come";
-  const name = String(body.name ?? "").trim();
-  const reach = String(body.reach ?? "").trim();
-  const note = String(body.note ?? "").trim();
+  const name = clean(body.name);
+  const reach = clean(body.reach);
+  const note = clean(body.note, true);
   const phone = waNumber(reach);
   if (!g || !name || !(isEmail(reach) || phone)
     || name.length > LIMITS.name || reach.length > LIMITS.reach || note.length > LIMITS.note) {

@@ -125,7 +125,7 @@ body{
 
 /* links: violet signals interaction, on every field ---------- */
 a{color:var(--violet);text-decoration:none;}
-a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;}
+@media (hover:hover) and (pointer:fine){a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;}}
 .f-ink a{color:var(--sky);}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px;}
 .f-ink :focus-visible{outline-color:var(--sky);}
@@ -141,10 +141,13 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
   font-size:13px;font-weight:700;letter-spacing:.1em;cursor:pointer;text-align:center;
   transition:background-color var(--t-quick) var(--feed),color var(--t-quick) var(--feed);}
 .btn,.btn:hover{text-decoration:none;}
+/* Hover is for a mouse only: on a phone it stuck after a tap. A press shows the same look on every device, in place of
+   the grey tap flash (2026-12-31). */
+.btn,.nav-cta,.nav-cta-mob,.stone,.seat,.tk-cell,.tk-stub,.wh-btn,.rq-open,.rq-wa,.rq-x,.social,.post-go,.riso-go,.seal-toggle,.found-toggle,.decode-toggle,.snow-toggle{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
 .btn-v{background:var(--violet);color:var(--white);}
-.btn-v:hover{background:var(--ink);color:var(--white);}
+@media (hover:hover) and (pointer:fine){.btn-v:hover{background:var(--ink);color:var(--white);}} .btn-v:active{background:var(--ink);color:var(--white);}
 .btn-o{background:transparent;color:var(--violet);}
-.btn-o:hover{background:var(--violet);color:var(--white);}
+@media (hover:hover) and (pointer:fine){.btn-o:hover{background:var(--violet);color:var(--white);}} .btn-o:active{background:var(--violet);color:var(--white);}
 @media (prefers-reduced-motion:reduce){.btn{transition:none;}}
 
 /* nav: logotype, a keylined capsule of page links, then the one CTA ---- */
@@ -174,7 +177,7 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
     top var(--t-quick) var(--feed),left var(--t-quick) var(--feed);}
 .nav-cta::before,.nav-cta-mob::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--sky);
   transform:translate(var(--off),var(--off));transition:transform var(--t-quick) var(--feed);}
-@media (hover:hover){
+@media (hover:hover) and (pointer:fine){
   .nav-cta:hover,.nav-cta-mob:hover{background:var(--violet);top:var(--off);left:var(--off);}
   .nav-cta:hover::before,.nav-cta-mob:hover::before{transform:none;}
 }
@@ -242,10 +245,10 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .hero-actions{grid-column:2;grid-row:3;justify-self:start;
   display:flex;align-items:center;flex-wrap:wrap;gap:16px 32px;padding-bottom:4px;}
 .hero-where a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;}
-.hero-where a:hover{text-decoration-thickness:3px;}
+@media (hover:hover) and (pointer:fine){.hero-where a:hover{text-decoration-thickness:3px;}}
 .arrow-link{font-size:15px;font-weight:700;display:inline-flex;gap:8px;align-items:center;
   padding-bottom:4px;border-bottom:var(--hair);border-color:var(--violet);}
-.arrow-link:hover{text-decoration:none;border-bottom-width:3px;padding-bottom:2px;}
+@media (hover:hover) and (pointer:fine){.arrow-link:hover{text-decoration:none;border-bottom-width:3px;padding-bottom:2px;}}
 /* same 3px ink keyline as the Instagram tiles, over photo or placeholder alike */
 
 /* blocks ----------------------------------------------------- */
@@ -278,14 +281,14 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .seal-svg{width:100%;height:100%;display:block;overflow:visible;}
 /* the text layer turns round the middle of its own box, which every browser reads the same way */
 .seal-ring{position:absolute;inset:0;transform-origin:50% 50%;animation:seal-turn 60s linear infinite;}
-.seal:hover .seal-ring{animation-play-state:paused!important;}   /* hold still to read */
+@media (hover:hover) and (pointer:fine){.seal:hover .seal-ring{animation-play-state:paused!important;}}   /* hold still to read */
 .seal-ring text{font:700 20px 'Jost',sans-serif;letter-spacing:.14em;fill:var(--ink);}
 @keyframes seal-turn{to{transform:rotate(360deg);}}
 .seal-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;}
 .seal-wm{font-size:calc(var(--seal) / 10);line-height:1;}
 .seal-toggle{position:absolute;right:2%;bottom:2%;width:44px;height:44px;border-radius:9999px;padding:0;cursor:pointer;
   border:2px solid var(--violet);background:var(--page,var(--sheet));color:var(--violet);display:grid;place-items:center;}
-.seal-toggle:hover{background:var(--violet);color:var(--white);}
+@media (hover:hover) and (pointer:fine){.seal-toggle:hover{background:var(--violet);color:var(--white);}} .seal-toggle:active{background:var(--violet);color:var(--white);}
 .mv-vision h2{margin:0;}   /* no browser margin: the label must start exactly on the seal's centre line */
 .mv-vision{display:flex;flex-direction:column;gap:16px;padding-top:calc(var(--seal) * .45 - 11px);}
 .proof{font-size:clamp(32px,4.6vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-top:8px;}
@@ -553,7 +556,7 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 a.seat{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
   aspect-ratio:3/4;border:var(--key);background:var(--violet);color:var(--white);
   transition:background-color var(--t-quick) var(--feed);}
-a.seat:hover{background:var(--ink);text-decoration:none;}
+@media (hover:hover) and (pointer:fine){a.seat:hover{background:var(--ink);text-decoration:none;}} a.seat:active{background:var(--ink);text-decoration:none;}
 .seat-in{display:flex;flex-direction:column;align-items:flex-start;padding:0 9cqi;}   /* padding inside, so cqi measures the whole frame */
 .seat-wm{color:var(--sky);font-size:13cqi;line-height:1;}
 .seat-lbl{font-size:6.4cqi;letter-spacing:.04em;margin-top:11cqi;}
@@ -576,7 +579,7 @@ a.seat:hover{background:var(--ink);text-decoration:none;}
   font-weight:700;font-size:clamp(14px,1.35vw,18px);letter-spacing:.08em;text-transform:uppercase;line-height:1.15;
   cursor:pointer;color:var(--ink);text-align:center;border-radius:0;}
 .stone:first-child{margin-left:0;}
-.stone:hover{background:var(--sky);}
+@media (hover:hover) and (pointer:fine){.stone:hover{background:var(--sky);}} .stone:active{background:var(--sky);}
 .stone[aria-pressed="true"]{background:var(--citron);}   /* black on citron 18.42:1 */
 .stone:focus-visible{position:relative;z-index:1;}
 .stone.base{padding-block:clamp(24px,2.6vw,32px);font-size:clamp(18px,1.8vw,24px);}
@@ -593,7 +596,7 @@ a.seat:hover{background:var(--ink);text-decoration:none;}
 @keyframes found-fill{to{width:100%;}}
 .found-toggle{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:9999px;border:var(--hair);
   background:var(--white);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;}
-.found-toggle:hover{background:var(--ink);color:var(--white);}
+@media (hover:hover) and (pointer:fine){.found-toggle:hover{background:var(--ink);color:var(--white);}} .found-toggle:active{background:var(--ink);color:var(--white);}
 
 /* groups: the week strip over the flyer wall (prototypes/groups-2, option E, 2026-10-01) ------ */
 .gw-lbl{margin:0 0 12px;}
@@ -615,7 +618,7 @@ a.seat:hover{background:var(--ink);text-decoration:none;}
 .gw-today .gw-tag{color:var(--violet);}
 a.gw-day{background:var(--c);}
 a.gw-day:hover{text-decoration:none;}
-@media (hover:hover){a.gw-day:hover .gw-nm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}}
+@media (hover:hover) and (pointer:fine){a.gw-day:hover .gw-nm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}}
 a.gw-day[aria-current]{box-shadow:inset 0 -10px 0 var(--ink);} /* an inset ink bar, not a shadow: no offset, no blur */
 a.gw-day.gw-past{background:var(--c-past);}
 /* a week off (data/groups.ts, off): stone and grey like the holiday board's closed Sunday, the time struck */
@@ -661,7 +664,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .slip-v{font-weight:700;}
 .slip-st{display:block;margin-top:8px;}   /* venue, a clear gap, then the street (user's call, 2026-10-01) */
 .slip-map{display:inline-block;padding:2px 0;margin:-2px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;}  /* the venue opens the map */
-.slip-map:hover{text-decoration-thickness:3px;}
+@media (hover:hover) and (pointer:fine){.slip-map:hover{text-decoration-thickness:3px;}}
 /* the request slip (2026-10-20, back-of-the-flyer redesign): two ways in from the slip. WHATSAPP opens the chat;
    EMAIL turns the poster over to a short form printed in the poster's own space, and the sheet hangs straight */
 /* side by side when the column has room (phones, where the slip stacks), stacked in a narrow desktop column */
@@ -669,9 +672,9 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .rq-open{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;border:var(--key);border-radius:0;
   background:var(--white);color:var(--violet);font:inherit;font-size:12px;font-weight:700;letter-spacing:.1em;text-decoration:none;cursor:pointer;
   transition:background-color var(--t-quick) var(--feed),color var(--t-quick) var(--feed);}
-.rq-open:hover,.rq-open[aria-expanded="true"]{background:var(--violet);color:var(--white);text-decoration:none;}
+@media (hover:hover) and (pointer:fine){.rq-open:hover{background:var(--violet);color:var(--white);text-decoration:none;}} .rq-open:active,.rq-open[aria-expanded="true"]{background:var(--violet);color:var(--white);text-decoration:none;}
 .rq-wa{background:var(--violet);color:var(--white);}   /* the quicker way, so it prints solid */
-.rq-wa:hover{background:var(--ink);}
+@media (hover:hover) and (pointer:fine){.rq-wa:hover{background:var(--ink);}} .rq-wa:active{background:var(--ink);}
 .flyer.asking{z-index:2;}
 .flyer.asking .flyer-paper{animation:gw-straight var(--t-base) var(--feed) both;}
 @keyframes gw-straight{from{transform:rotate(var(--tilt));}to{transform:rotate(0deg);}}
@@ -687,7 +690,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .rq-x{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:var(--key);border-radius:0;
   background:var(--white);color:var(--violet);font:inherit;font-size:18px;font-weight:700;line-height:1;cursor:pointer;
   transition:background-color var(--t-quick) var(--feed),color var(--t-quick) var(--feed);}
-.rq-x:hover{background:var(--violet);color:var(--white);}
+@media (hover:hover) and (pointer:fine){.rq-x:hover{background:var(--violet);color:var(--white);}} .rq-x:active{background:var(--violet);color:var(--white);}
 .rq-form{flex:1;display:flex;flex-direction:column;gap:12px;}
 .rq-form[hidden]{display:none;}
 .rq-kind{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;min-width:0;}
@@ -765,7 +768,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .gw-evtab{position:absolute;z-index:3;display:block;padding:4px 8px;border:2px solid var(--ink);background:var(--neutral);color:var(--ink);
   font:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.25;text-align:left;cursor:pointer;}
 .gw-evtab.tonight{background:var(--ink);color:var(--sheet);}
-@media (hover:hover){.gw-evtab:hover{background:var(--ink);color:var(--sheet);}}
+@media (hover:hover) and (pointer:fine){.gw-evtab:hover{background:var(--ink);color:var(--sheet);}}
 
 /* What's happening: after the week strip, in its grammar (prototypes/events B3, 2026-10-01) ------ */
 .wh{position:relative;margin-top:clamp(72px,9vw,112px);}
@@ -815,7 +818,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .wh-live{margin:0 0 12px;font-size:15px;font-weight:700;}
 /* the RSVP: square-cut card stock in violet, like the site's primary buttons */
 .wh-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:16px 24px;border:var(--key);background:var(--violet);color:var(--white);font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
-.wh-btn:hover{text-decoration:none;background:var(--ink);}
+@media (hover:hover) and (pointer:fine){.wh-btn:hover{text-decoration:none;background:var(--ink);}} .wh-btn:active{text-decoration:none;background:var(--ink);}
 .wh-ask{margin-top:12px;}
 .wh-ask .tel{font-weight:700;white-space:nowrap;}
 .wh-poster{display:block;width:100%;height:auto;border:var(--key);}
@@ -977,7 +980,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .xw-blank{display:inline-flex;gap:4px;}
 .xw-blank i{width:20px;height:20px;border:3px solid currentColor;}
 .xw-go{text-decoration:underline 1px;text-underline-offset:4px;}
-.xw-btn:hover .xw-go{text-decoration-thickness:3px;}
+@media (hover:hover) and (pointer:fine){.xw-btn:hover .xw-go{text-decoration-thickness:3px;}}
 .xw-btn:focus-visible{outline:3px solid var(--violet);outline-offset:4px;}
 .xw-note{margin-top:32px;}
 .xw-this{display:grid;gap:8px;padding-bottom:24px;margin-bottom:24px;border-bottom:var(--hair);}
@@ -1052,14 +1055,14 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .qi-dom{margin:0;justify-self:end;font-size:12px;font-weight:700;letter-spacing:.24em;position:relative;z-index:1;}
 .qi-mini{background:none;border:0;padding:0;min-height:32px;justify-self:start;font:700 12px/1.2 'Jost','Futura',system-ui,sans-serif;
   letter-spacing:.14em;color:var(--violet);cursor:pointer;text-decoration:underline 1px;text-underline-offset:4px;}
-.qi-mini:hover{text-decoration-thickness:3px;}
+@media (hover:hover) and (pointer:fine){.qi-mini:hover{text-decoration-thickness:3px;}}
 .qi-mini:focus-visible{outline:3px solid var(--violet);outline-offset:4px;}
 .qi-me{grid-area:auto;margin-top:8px;}   /* not the ask slot: that opened a phantom column inside FROM and pushed the pad onto the branch */
 .qi-act{grid-area:act;display:grid;gap:12px;}
 .qi-btns{display:flex;flex-wrap:wrap;gap:8px;}
 .qi .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;}
-.qi .btn-v[aria-disabled="true"]:hover{background:var(--violet);}
-.qi .btn-o[aria-disabled="true"]:hover{background:transparent;color:var(--violet);}
+.qi .btn-v[aria-disabled="true"]:is(:hover,:active){background:var(--violet);}
+.qi .btn-o[aria-disabled="true"]:is(:hover,:active){background:transparent;color:var(--violet);}
 .qi-hint{margin:0;font-size:15px;line-height:1.45;color:var(--muted-exp);max-width:52ch;}
 .qi-out{display:grid;gap:12px;border-top:var(--key);padding-top:16px;justify-items:start;}
 .qi-out .lbl{margin:0;}
@@ -1169,7 +1172,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .social{width:44px;height:44px;border-radius:9999px;border:var(--hair);border-color:var(--sky);
   display:grid;place-items:center;}
 .f-ink a.social{color:var(--sky);}
-.f-ink a.social:hover{background:var(--sky);color:var(--ink);text-decoration:none;}
+@media (hover:hover) and (pointer:fine){.f-ink a.social:hover{background:var(--sky);color:var(--ink);text-decoration:none;}} .f-ink a.social:active{background:var(--sky);color:var(--ink);text-decoration:none;}
 .foot-lbl{color:var(--sheet);letter-spacing:.14em;margin:0;}
 /* Explore and Contact sit under the social icons, side by side */
 .foot-refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;width:100%;margin-top:clamp(20px,3vw,32px);}
@@ -1181,7 +1184,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
    The one link set inside a sentence (the church plant line) is bold, so colour is
    not the only thing marking it. */
 .foot-link{color:var(--sky);text-decoration:none;transition:color var(--t-quick) var(--feed);}
-.f-ink a.foot-link:hover,.f-ink a.foot-link:focus-visible{color:var(--green);text-decoration:none;}
+@media (hover:hover) and (pointer:fine){.f-ink a.foot-link:hover{color:var(--green);text-decoration:none;}} .f-ink a.foot-link:active,.f-ink a.foot-link:focus-visible{color:var(--green);text-decoration:none;}
 .f-ink a.foot-link[href^="mailto:"],.f-ink a.foot-link[href^="mailto:"]:hover{text-decoration:underline;
   text-decoration-thickness:1px;text-underline-offset:5px;}
 .foot-base .foot-link{font-weight:700;display:inline-block;padding:2px 0;margin:-2px 0;}   /* 24px tap target (WCAG 2.5.8); phones get 44px below */
@@ -1194,7 +1197,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 /* WCAG 2.2.2: the looping headline always has a pause control */
 .decode-toggle{position:absolute;right:0;bottom:0;z-index:1;width:44px;height:44px;border-radius:9999px;
   border:var(--hair);border-color:var(--sky);background:transparent;color:var(--sky);display:grid;place-items:center;cursor:pointer;padding:0;}
-.decode-toggle:hover{background:var(--sky);color:var(--ink);}
+@media (hover:hover) and (pointer:fine){.decode-toggle:hover{background:var(--sky);color:var(--ink);}} .decode-toggle:active{background:var(--sky);color:var(--ink);}
 
 .signup{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;}
 .signup-input{flex:1 1 240px;min-width:0;min-height:52px;padding:0 16px;border:var(--key);border-radius:0;
@@ -1232,7 +1235,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .riso.in .venue,.riso.in .streets,.riso.in .scale{opacity:1;}
 .riso .pin{transform:translateY(-60px);opacity:0;transition:transform var(--t-base) var(--feed) calc(var(--done) + 4 * var(--t-step)),opacity var(--t-quick) var(--feed) calc(var(--done) + 4 * var(--t-step));}   /* lands flat, no bounce */
 .riso.in .pin{transform:none;opacity:1;}
-.riso-map:hover .pin{transform:translateY(-6px);transition-delay:0s;}
+@media (hover:hover) and (pointer:fine){.riso-map:hover .pin{transform:translateY(-6px);transition-delay:0s;}}
 /* the walk from the parking to the door: dashes that march once the pin has landed */
 .riso .walk{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 12;opacity:0;transition:opacity var(--t-base) var(--feed) calc(30 * var(--t-step));}
 .riso.in .walk{opacity:1;animation:riso-march calc(var(--t-slow) + 4 * var(--t-step)) linear calc(30 * var(--t-step)) 3;}   /* a steady walking pace is linear, like the seal's turn */
@@ -1245,7 +1248,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
   font-size:13px;font-weight:700;letter-spacing:.1em;line-height:1.2;color:var(--violet);
   background:var(--sheet);border:3px solid var(--sheet);border-radius:0;transition:background-color var(--t-quick) var(--feed),color var(--t-quick) var(--feed);}
 /* pointing at the map lights the link too, since the map goes to the same place */
-.f-ink a.riso-go:hover,.f-ink .riso:has(.riso-map:hover) .riso-go,.f-ink .post:has(.post-card:hover) .riso-go{background:var(--violet);color:var(--white);text-decoration:none;}
+@media (hover:hover) and (pointer:fine){.f-ink a.riso-go:hover,.f-ink .riso:has(.riso-map:hover) .riso-go,.f-ink .post:has(.post-card:hover) .riso-go{background:var(--violet);color:var(--white);text-decoration:none;}} .f-ink a.riso-go:active{background:var(--violet);color:var(--white);text-decoration:none;}
 @media (prefers-reduced-motion:reduce){.riso-go{transition:none;}}
 .riso-bar{margin:16px 0 0;display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;}
 .riso-credit{font-size:12px;opacity:.75;}
@@ -1417,7 +1420,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
    bottom strip of the card carries the address and the button (user's call, the same day). */
 .post-card{--tilt:-2deg;position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:100%;height:clamp(416px,36vw,468px);
   background:var(--sheet);color:var(--ink);padding:8px;margin-top:16px;transform:rotate(var(--tilt));transition:transform var(--t-base) var(--feed);}
-.post-card:hover{transform:rotate(calc(var(--tilt) / 2)) translateY(-4px);}
+@media (hover:hover) and (pointer:fine){.post-card:hover{transform:rotate(calc(var(--tilt) / 2)) translateY(-4px);}}
 .post-card .tape{background:var(--sky);}   /* the brand blue, not the flyers' citron (user, 2026-10-19) */
 .post-photo{flex:1;min-height:0;display:block;line-height:0;}
 .post-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;}
@@ -1425,7 +1428,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .post-bar{margin:0;font-size:14px;line-height:1.4;}
 .f-ink a.post-go{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--violet);color:var(--white);
   border:3px solid var(--ink);font-size:12px;font-weight:700;letter-spacing:.1em;text-decoration:none;transition:background-color var(--t-quick) var(--feed);}
-.f-ink a.post-go:hover,.f-ink .post-card:has(.post-photo:hover) a.post-go{background:var(--ink);color:var(--white);}
+@media (hover:hover) and (pointer:fine){.f-ink a.post-go:hover,.f-ink .post-card:has(.post-photo:hover) a.post-go{background:var(--ink);color:var(--white);}} .f-ink a.post-go:active{background:var(--ink);color:var(--white);}
 .f-ink a.post-go:focus-visible{outline:3px solid var(--sky);outline-offset:3px;}
 @media (max-width:600px){.post-card{--tilt:-1.2deg;height:auto;padding:8px;} .post-photo{height:300px;flex:none;} .post-cap{padding-top:8px;}}
 /* /visit footer: the way in as a text thread (user's concept, variant C, 2026-10-20). Two DESIGN.md exceptions,
@@ -1484,7 +1487,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .ev-feat.snowy .ev-main{position:relative;}
 .snow-toggle{position:absolute;top:-12px;right:0;z-index:41;width:44px;height:44px;border-radius:9999px;
   border:var(--hair);background:var(--bible-page-exp);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;}
-.snow-toggle:hover{background:var(--sky);}
+@media (hover:hover) and (pointer:fine){.snow-toggle:hover{background:var(--sky);}} .snow-toggle:active{background:var(--sky);}
 .snow-toggle:focus-visible{outline:3px solid var(--sky);outline-offset:2px;}
 .ev-poster img{width:100%;height:auto;}
 .ev-main{display:flex;flex-direction:column;gap:16px;min-width:0;}
@@ -1495,7 +1498,7 @@ a.gw-day.gw-none{background:var(--neutral);color:var(--muted-exp);}
 .tk-cell{display:flex;flex-direction:column;gap:4px;padding:16px 20px;color:var(--ink);text-decoration:none;border-right:2px dashed var(--ink);
   transition:background-color var(--t-quick) var(--feed);}
 .tk-place{border-right:0;}
-a.tk-cell:hover{background:var(--sky);text-decoration:none;}
+@media (hover:hover) and (pointer:fine){a.tk-cell:hover{background:var(--sky);text-decoration:none;}} a.tk-cell:active{background:var(--sky);text-decoration:none;}
 a.tk-cell:focus-visible,.tk-stub:focus-visible{outline:3px solid var(--violet);outline-offset:-8px;}
 .tk-k{font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1.2;}
 .tk-big{font-size:clamp(48px,5vw,64px);font-weight:800;line-height:.9;letter-spacing:-.03em;}
@@ -1512,7 +1515,7 @@ a.tk-cell:focus-visible,.tk-stub:focus-visible{outline:3px solid var(--violet);o
 .tk-stub{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:12px 24px;
   border-top:2px dashed var(--ink);background:var(--violet);color:var(--white);font-weight:700;letter-spacing:.08em;text-decoration:none;
   transition:background-color var(--t-quick) var(--feed);}
-.tk-stub:hover{background:var(--ink);color:var(--white);text-decoration:none;}
+@media (hover:hover) and (pointer:fine){.tk-stub:hover{background:var(--ink);color:var(--white);text-decoration:none;}} .tk-stub:active{background:var(--ink);color:var(--white);text-decoration:none;}
 @media (max-width:600px){
   .tk{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);}
   .tk-cell{padding:16px;}

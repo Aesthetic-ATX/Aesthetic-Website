@@ -49,6 +49,7 @@ export default function Give() {
               src={site.giving.formUrl}
               style={{ width: "100%", height: "clamp(520px,56vw,700px)", border: 0, display: "block" }}
               loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
           <p className="sm">

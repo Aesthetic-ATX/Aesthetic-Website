@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/check-motion.mjs && node scripts/check-spacing.mjs",
+    "prebuild": "node scripts/check-motion.mjs && node scripts/check-spacing.mjs && node scripts/check-security.mjs",
+    "security": "node scripts/check-security.mjs && npm audit && npm audit signatures && node scripts/check-live-security.mjs",
     "build": "next build",
     "start": "next start"
   },
