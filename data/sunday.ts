@@ -1,7 +1,9 @@
+import { site } from "@/data/site";
+
 /**
  * This Sunday and the series after it, on the homepage (components/ThisSunday.tsx, 2026-12-31).
  * Facts come from the church's Partiful invite and its own slides; the wording is rewritten for the
- * site. Each half shows through its own date, so nothing needs editing on the day.
+ * site. Each Sunday leaves the page when its service ends, so nothing needs editing on the day.
  * Copy rules: no em dashes, and no heading that repeats the poster.
  */
 export const thisSunday = {
@@ -27,9 +29,8 @@ export const thisSunday = {
 };
 
 export const nextSeries = {
-  label: "Up next, a new series:",
-  /** The last Sunday whose title we have. The block comes down the day after. */
-  until: "2027-01-17",
+  /** The line over the weeks: before the series, on its first Sunday, between Sundays, on a later Sunday. */
+  label: { before: "Up next, a new series:", first: "Our new series starts today:", between: "Next in our series:", today: "Today in our series:" },
   title: "Move to the Rhythm Remix",
   weeks: [
     { date: "2027-01-10", title: "Press Pause", sub: "Sabbath and rest" },
@@ -43,3 +44,15 @@ export const nextSeries = {
     alt: "Series poster: Move to the Rhythm Remix, simple practices for a life with God. A desk at night with an open Bible, headphones and a hand writing in a notebook, city lights behind.",
   },
 };
+
+const [h, m] = site.serviceHours.closes.split(":").map(Number);
+
+/** The weeks of the series still to come at this moment in Austin: a Sunday goes when its service ends. */
+export const seriesWeeks = (iso: string, min: number) =>
+  nextSeries.weeks.filter((w) => iso < w.date || (iso === w.date && min < h * 60 + m));
+
+export function seriesLabel(iso: string, min: number) {
+  const { label, weeks } = nextSeries, next = seriesWeeks(iso, min)[0];
+  if (next === weeks[0]) return iso === next.date ? label.first : label.before;
+  return iso === next?.date ? label.today : label.between;
+}

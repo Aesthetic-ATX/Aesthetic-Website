@@ -6,9 +6,8 @@ import { site } from "@/data/site";
 import { visit, type Chapter } from "@/data/visit";
 import { hats } from "@/data/hats";
 import { Hats } from "@/components/Hats";
-import { HolidayBoard } from "@/components/HolidayBoard";
+import { VisitHolidays } from "@/components/HomeDates";
 import { austinToday } from "@/components/today";
-import { holidays, inRange } from "@/data/holidays";
 
 export const metadata = metaFor("visit");
 
@@ -56,7 +55,6 @@ function Ch({ ch }: { ch: Chapter }) {
 
 export default function Visit() {
   const today = austinToday();
-  const showHolidays = inRange(today, holidays.from, holidays.to);
   return (
     <div className="sec">
       <div className="wrap">
@@ -92,7 +90,7 @@ export default function Visit() {
           </header>
 
           {/* The holiday schedule while it applies (2026-12-11): newcomers check this page before they come. */}
-          {showHolidays && <div className="visit-hb"><HolidayBoard today={today} compact /></div>}
+          <VisitHolidays server={today} />
 
           {/* The page's one sky field. */}
           <div className="band sky">

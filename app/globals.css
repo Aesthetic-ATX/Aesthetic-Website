@@ -353,7 +353,6 @@ a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-o
 .gz-words,.gz>.btn{position:relative;z-index:1}.ph{z-index:0}
 .room{position:absolute;inset:calc(var(--mm)*2.3);z-index:-1;pointer-events:none}
 .room img{position:absolute;max-width:none;width:calc(var(--mm)*285);height:auto;left:calc(var(--mm)*-72);top:calc(var(--mm)*-24)}
-.room .room-line{opacity:.86}.room .room-shade{opacity:.8}
 .room.armed .room-paint{opacity:0}
 .room.play .room-paint{opacity:1;transition:opacity calc(var(--t-slow) * 1.5) var(--feed) var(--t-base)}
 /* tablets: little room beside the words, so the picture moves over and shows more of its middle */

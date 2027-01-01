@@ -13,7 +13,7 @@ export const site = {
   mission: mission,
   vision: vision,
   service: { day: "Sundays", time: "11am", doors: "10:30am" },
-  /** 24-hour times for the Church schema. The service ends by 12:30pm (user, 2026-10-12). */
+  /** 24-hour times for the Church schema. The service is one hour, then social time until 12:30pm (user, 2026-12-31). */
   serviceHours: { opens: "11:00", closes: "12:30" },
   address: {
     street: "2316 Morelos St",

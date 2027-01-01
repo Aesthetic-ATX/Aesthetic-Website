@@ -136,8 +136,8 @@ export const visit = {
     /** `owed` marks a fact the church has not given us yet. Never guessed. */
     rows: [
       { term: "WHEN", value: "Sundays at 11am, doors open at 10:30" },
-      /* How long, getting in and kids: the user's answers, 2026-12-30. */
-      { term: "HOW LONG", value: "The service is one hour" },
+      /* How long, getting in and kids: the user's answers, 2026-12-30; the social time after, 2026-12-31. */
+      { term: "HOW LONG", value: "The service is one hour, and everyone is welcome to stay and talk until 12:30" },
       /* Links to the Sapien Center pin in Google Maps, styled like "Get directions" (2026-09-23). */
       { term: "WHERE", value: "2316 Morelos St, Austin, TX 78702", href: "place" },
       /* Read off the church's parking map (2026-09-23). The map labels it "Northwest Ave"; the street's

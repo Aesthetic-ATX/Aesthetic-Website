@@ -10,12 +10,8 @@ import { VisitTeaser } from "@/components/VisitTeaser";
 import { PhoneVideo } from "@/components/PhoneVideo";
 import { PlayOnce } from "@/components/PlayOnce";
 import { HeroVideo } from "@/components/HeroVideo";
-import { HolidayBoard } from "@/components/HolidayBoard";
-import { ThisSunday } from "@/components/ThisSunday";
-import { nextSeries } from "@/data/sunday";
-import { FastingWeek } from "@/components/FastingWeek";
+import { HomeSeason, HomeSunday } from "@/components/HomeDates";
 import { austinToday } from "@/components/today";
-import { fasting, holidays, inRange } from "@/data/holidays";
 
 /** The rumor and the truth, one note each (DUMMY COPY, from the approved .docx). */
 
@@ -31,8 +27,6 @@ export const revalidate = 3600;
 export default function Home() {
   const today = austinToday();
   const showSeries = !seriesOver(today);
-  const showHolidays = inRange(today, holidays.from, holidays.to);
-  const showFasting = inRange(today, fasting.from, fasting.to);
   // No preload() for the hero (removed 2026-10-28): every page prefetches "/" for the nav, and the
   // prefetch carried the hint, so each page downloaded this photo at high priority. The <picture> is
   // in the first HTML with fetchPriority high, which the browser's preload scanner already finds.
@@ -81,16 +75,7 @@ export default function Home() {
 
       {/* Holiday schedule (2026-12-11): straight after the hero while the window is open, because it is
           time-sensitive (Dec 14 to Jan 3), then the Week of Prayer & Fasting strip (Jan 4 to 10). */}
-      {showHolidays && (
-        <section className="sec sec-holidays" id="holidays">
-          <div className="wrap"><HolidayBoard today={today} /></div>
-        </section>
-      )}
-      {showFasting && (
-        <section className="sec sec-holidays" id="fasting">
-          <div className="wrap"><FastingWeek today={today} /></div>
-        </section>
-      )}
+      <HomeSeason server={today} />
 
       {/* About preview, "God is an artist" (2026-12-14, the user's pick: prototypes/home-anim.html, option 1
           "Coming into focus", after the rumors notes repeated /about). Psalm 27:4 is where John's aim comes
@@ -115,11 +100,7 @@ export default function Home() {
       </PlayOnce>
 
       {/* This Sunday and the series after it (2026-12-31), below About at the user's ask. */}
-      {today <= nextSeries.until && (
-        <section className="sec sec-sunday" id="sunday">
-          <div className="wrap"><ThisSunday today={today} /></div>
-        </section>
-      )}
+      <HomeSunday server={today} />
 
       {/* The current series (2026-10-19, replaced the weekly message card; a crossword for Good
           Company, 2026-11-09; the signed invitation for The Quest, 2026-12-08). Above the tagline so the newest thing on the page comes first. Left out between series. */}

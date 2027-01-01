@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { nextSeries, thisSunday } from "@/data/sunday";
+import { nextSeries, seriesLabel, seriesWeeks, thisSunday } from "@/data/sunday";
 import { site } from "@/data/site";
 import { UntilServiceEnds } from "@/components/UntilServiceEnds";
 
@@ -12,8 +12,8 @@ const day = (iso: string) =>
  * paper, wide at the foot; the user's reference) lie a few degrees off true on a flat warm ground. The message's own question is the headline, because the
  * poster already says the title and the date. Static. Words and dates: data/sunday.ts.
  */
-export function ThisSunday({ today }: { today: string }) {
-  const s = thisSunday, n = nextSeries;
+export function ThisSunday({ today, min }: { today: string; min: number }) {
+  const s = thisSunday, n = nextSeries, weeks = seriesWeeks(today, min);
   const onTheDay = today === s.date;
   const showNow = today <= s.date;
   return (
@@ -38,13 +38,13 @@ export function ThisSunday({ today }: { today: string }) {
           </span>
         </UntilServiceEnds>
       )}
-      {today <= n.until && (
+      {weeks.length > 0 && (
         <section className="ts-next" aria-labelledby="ts-next-title">
           <div className="ts-then">
-            <p className="ts-lead">{n.label}</p>
+            <p className="ts-lead">{seriesLabel(today, min)}</p>
             <h2 className="sr-only" id="ts-next-title">{n.title}</h2>
             <ol className="ts-weeks">
-              {n.weeks.map((w) => (
+              {weeks.map((w) => (
                 <li key={w.date}>
                   <time dateTime={w.date}>{day(w.date)}</time>
                   <b>{w.title}</b>

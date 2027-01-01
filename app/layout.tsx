@@ -5,7 +5,6 @@ import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { DevotionalsBand } from "@/components/DevotionalsBand";
 import { HolidayNotice } from "@/components/HolidayNotice";
-import { fasting, inRange } from "@/data/holidays";
 import { austinToday } from "@/components/today";
 import { eventsPageOn } from "@/data/pages";
 import { Footer } from "@/components/Footer";
@@ -62,8 +61,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <a className="skip" href="#main">Skip to content</a>
         <Nav showEvents={eventsPageOn(austinToday())} />
-        <HolidayNotice />
-        {inRange(austinToday(), fasting.bandFrom, fasting.to) && <DevotionalsBand />}
+        <HolidayNotice server={austinToday()} />
+        <DevotionalsBand server={austinToday()} />
         <main id="main">{children}</main>
         <Footer />
         {/* Vercel Web Analytics (2026-09-29): cookieless page views, so no consent banner */}
